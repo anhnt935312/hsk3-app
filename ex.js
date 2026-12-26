@@ -476,6 +476,65 @@ M("9. A：你（ ）去别的城市工作吗？ B：经理已经问过我了，�
 M("10. A：这么多工作今天做不完了，（ ）明天再说。 B：行，明天我和你一起把这些做完。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],2,"只能明天再说 = đành để mai tính. 只能 = chỉ có thể, đành.")
 ]}
 ];
+const MA12=["A 是啊，每天都热得不想出门，还是房间里凉快。","B 李老师把雨伞借给我了，咱们一起走吧。","C 希望越来越多的人关注这个问题。","D 不一定，去年一次也没下。","E 当然。我们先坐公交车，然后换地铁。","F 医生也这么说，但是我已经习惯了。"];
+const MB12=["A 变成","B 刚才","C 常常","D 关注","E 鞋","F 地方"];
+EX[12]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("我去（ ）公室找李老师。 Chọn chữ đúng:",["办","为"],0,"“办公室” (bàngōngshì) = văn phòng. 办 có hai chấm hai bên, nét gọn. 为 (wèi) có thêm nét chấm ở trên: 为了, 为什么."),
+M("（ ）了得到好成绩，我要认真复习。 Chọn chữ đúng:",["为","办"],0,"“为了” (wèile) = để, vì. 为 có nét chấm bên trên và nét móc. Nhớ: 办 = làm (办法), 为 = vì (为什么)."),
+M("“着”trong 着急 đọc là gì?",["zháo","zhe"],0,"着急 (zháojí) = sốt ruột, lo lắng. 着 đọc zháo khi nghĩa là “bị, chạm tới” như 着急, 着凉."),
+M("“着”trong 坐着喝茶 đọc là gì?",["zháo","zhe"],1,"坐着 (zuòzhe) = đang ngồi. 着 sau động từ chỉ trạng thái kéo dài, đọc nhẹ zhe.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 季节、四季、春天、夏天、秋天、冬天、刮风、下雨、下雪、阴、晴、冷、热、凉快、冰、变、变化、变成、伞、雨伞、雨衣、开花、街、花园、公园、园、船、地方。Gõ chữ Hán vào ô.",items:[
+F("这些树都（___）了，公园更漂亮了。",["开花"],"树/花开花了 = đã nở hoa. 开花 (kāihuā) là động từ. Công viên càng đẹp hơn."),
+F("我喜欢一年有（___）、春夏秋冬都不一样的城市。",["四季"],"一年有四季 = một năm có bốn mùa. 四季 (sìjì), liệt kê “春夏秋冬”."),
+F("这条（___）不太长，旁边都是高高的树，夏天在这里走凉快极了。",["街"],"这条街 = con phố này. 条 là lượng từ của đường/phố. 街 (jiē) = phố."),
+F("这些树现在是绿色的，秋天就会（___）红色或者黄色。",["变成"],"变成 (biànchéng) = biến thành. 秋天就会变成红色 = mùa thu sẽ chuyển sang màu đỏ."),
+F("听说那个（___）环境特别好，旁边还有一个大花园。",["地方"],"那个地方 = nơi đó. 地方 (dìfang) = chỗ, nơi. 环境好 = môi trường tốt.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 这里冬天常下雪吗？",MA12,3,"Hỏi mùa đông có hay tuyết không → “Không chắc, năm ngoái chưa lần nào.” 不一定 = chưa chắc."),
+M("12. 雨越下越大，一会儿怎么回家？",MA12,1,"Mưa càng lúc càng lớn, lát về nhà sao? → “Cô Lý đã cho tôi mượn ô, mình cùng đi nhé.” 把…借给我."),
+M("13. 最近天气太热，空调都快要卖完了。",MA12,0,"Trời nóng, điều hòa sắp bán hết → “Đúng, nóng đến không muốn ra khỏi nhà, ở trong phòng mát hơn.” 凉快 = mát."),
+M("14. 环境越来越差，我们得想想办法。",MA12,2,"Môi trường ngày càng tệ → “Hy vọng ngày càng nhiều người quan tâm vấn đề này.” 关注 = quan tâm, chú ý."),
+M("15. 虽然夏天运动完很热，但是你也不应该马上喝很多冰水。",MA12,5,"Lời khuyên đừng uống nhiều nước đá ngay → “Bác sĩ cũng nói vậy, nhưng mình quen rồi.” 习惯了 = quen rồi.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 变成 · B 刚才 · C 常常 · D 关注 · E 鞋 · F 地方 (E 鞋 không dùng).",items:[
+M("16. 这个花园很安静，我吃完早饭（ ）一个人来这里走走。",MB12,2,"常常一个人来 = thường một mình đến. 常常 + động từ, diễn tả hành động lặp lại."),
+M("17. （ ）还晴天呢，怎么突然就下起雨来了？",MB12,1,"刚才还晴天 = ban nãy còn nắng cơ mà. 刚才 (gāngcái) chỉ khoảng thời gian vừa qua."),
+M("18. 他每天早上都看新闻，非常（ ）天气的变化。",MB12,3,"关注天气的变化 = quan tâm sự thay đổi thời tiết. Ngày nào cũng xem tin tức."),
+M("19. A：你在这儿住了好几年了，早就习惯了吧？ B：是的。这里已经（ ）我的第二个家了，我会一直住下去。",MB12,0,"变成我的第二个家 = trở thành nhà thứ hai của tôi. 变成 + danh từ."),
+M("20. A：咱们找个（ ）休息一会儿吧，雨可能要下起来了。 B：好。前面有一家咖啡店，马上就到了。",MB12,5,"找个地方休息 = tìm chỗ nghỉ. B gợi ý quán cà phê phía trước — đúng là một “địa điểm”.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 今天早上一出门，我就发现比昨天冷得多。走了一会儿天突然黑了，我马上决定回家去拿雨伞了。——今天早上的天气怎么样？",["A 下雨了","B 一直阴天","C 比昨天冷多了"],2,"“比昨天冷得多” = lạnh hơn hôm qua nhiều → C. Trời “突然黑了” rồi mới tính mang ô, nên chưa chắc đã mưa (A sai)."),
+M("22. 下了好几天的雨，今天下午终于出太阳了，天气很舒服。我和朋友一起去公园走了走，公园里的花都开了，来看花的人挺多的。——他为什么和朋友一起去公园？",["A 天气很舒服","B 公园里人不多","C 想找凉快的地方"],0,"Mưa mấy ngày, chiều nay có nắng, “天气很舒服” nên đi công viên. Người xem hoa khá đông (B sai); trời dễ chịu chứ không nóng (C sai)."),
+M("23. （这张照片很有意思，是我跟同学们爬山的时候照的。那天我们爬完山就住在山上了。虽然是夏天，但太阳下山以后天气特别冷，风也很大。别的同学或者带了长裤，或者带了大衣，我只穿了一条短裤和一件衬衫。因为太冷了，同学们把雨衣都借给了我。你看，照片上就我一个人穿着好几件雨衣。）那天山上的天气怎么样？",["A 很热","B 下雨了","C 太阳下山后很冷"],2,"“太阳下山以后天气特别冷” → C. Là mùa hè nhưng ban đêm trên núi lạnh. Không nói trời mưa (B sai)."),
+M("24. （同一段文章）同学们为什么把雨衣借给他？",["A 因为拍照有意思","B 因为他没带大衣","C 因为他雨衣丢了"],1,"Bạn khác mang quần dài hoặc áo khoác, còn anh chỉ có quần short và áo sơ mi → “太冷了” nên cho mượn áo mưa; tức là anh không mang áo ấm → B.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 今天（___）刮得很大，我们别去坐船了。  (fēng)",["风"],"刮风 (guāfēng) = nổi gió. 风 là hình con trùng trong gió (虫 bên trong)."),
+F("26. 这几年住下来，我最喜欢的（___）节还是秋天。  (jì)",["季"],"季节 (jìjié) = mùa. 季 gồm 禾 (lúa) + 子 (con): mùa vụ."),
+F("27. 秋天来了，天气变（___）快了。  (liáng)",["凉"],"变凉快了 = trở nên mát mẻ. 凉 (liáng) có bộ 冫 (băng) bên trái: lạnh, mát.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: cô gái che ô dưới mưa) Dùng 刚才 đặt câu.","刚才","刚才还是晴天，现在就下雨了。","刚才 = ban nãy, vừa rồi. Nói về một thời điểm trong quá khứ rất gần."),
+T("29. (Hình: người đàn ông ngồi đọc sách ở công viên mùa thu) Dùng 常常 đặt câu.","常常","他常常来公园看书。","常常 = thường xuyên. Đứng trước động từ."),
+T("30. (Hình: cô gái vén rèm nhìn ra thành phố mưa) Dùng 关注 đặt câu.","关注","她每天都关注天气的变化。","关注 = quan tâm theo dõi. 关注 + danh từ: 关注天气, 关注新闻.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 刮 · B 季节 · C 把 · D 借 · E 地方. Nhóm 2 (6-10): A 刚才 · B 关注 · C 变成 · D 常常 · E 变.",items:[
+M("1. 突然（ ）起风来了，可能会下雨。",["A 刮","B 季节","C 把","D 借","E 地方"],0,"刮起风来 = nổi gió lên. 刮风 là cụm cố định, 起来 chỉ bắt đầu."),
+M("2. 我在昨天拍照的（ ）等你，别走错了。",["A 刮","B 季节","C 把","D 借","E 地方"],4,"昨天拍照的地方 = nơi hôm qua chụp ảnh. Mệnh đề + 的 + 地方."),
+M("3. 这（ ）雨伞不大不小，可以放在书包里。",["A 刮","B 季节","C 把","D 借","E 地方"],2,"这把雨伞 = cái ô này. 把 (bǎ) là lượng từ của vật có tay cầm: 一把雨伞."),
+M("4. 我把这件雨衣（ ）给你吧，我开车不需要穿。",["A 刮","B 季节","C 把","D 借","E 地方"],3,"借给你 = cho bạn mượn. 把…借给…, như bài trước. Lái xe thì không cần mặc."),
+M("5. 这个（ ）北京不冷不热，很多人都在这个时候来旅游。",["A 刮","B 季节","C 把","D 借","E 地方"],1,"这个季节 = mùa này. Mùa Bắc Kinh “không lạnh không nóng” nên nhiều người du lịch."),
+M("6. A：这里的冬天（ ）下雪吗？ B：不是，每年就二月雪最多。",["A 刚才","B 关注","C 变成","D 常常","E 变"],3,"常常下雪吗 = hay có tuyết không? B đáp “không, chỉ tháng hai nhiều nhất”."),
+M("7. A：（ ）下大雨了，天气凉快了很多。 B：没错，每天都能这么凉快就好了。",["A 刚才","B 关注","C 变成","D 常常","E 变"],0,"刚才下大雨了 = ban nãy mưa to, nên trời mát hơn."),
+M("8. A：这几天天气不好，我怕下午的飞机会晚点。 B：放心吧，我一直在（ ）天气，下午是晴天。",["A 刚才","B 关注","C 变成","D 常常","E 变"],1,"我一直在关注天气 = tôi luôn theo dõi thời tiết. 关注 + 天气."),
+M("9. A：这里以前是一片草地，现在（ ）了学校和医院。 B：是啊，变化真大，都不认识了。",["A 刚才","B 关注","C 变成","D 常常","E 变"],2,"现在变成了学校和医院 = bây giờ biến thành trường học và bệnh viện."),
+M("10. A：下了一晚上的雪，外面全都（ ）白了。 B：是的，太漂亮了！我是第一次见到这么大的雪，咱们出去看看吧。",["A 刚才","B 关注","C 变成","D 常常","E 变"],4,"变白了 = trở nên trắng. 变 + tính từ + 了; còn 变成 phải đi với danh từ, ở đây theo sau là tính từ 白 nên dùng 变.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
