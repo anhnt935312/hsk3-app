@@ -237,12 +237,12 @@ const tach=w=>{const cs=[...w[0]];const rows=cs.map(c=>`<span class="zh" style="
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v9</b></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v10</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
   h+=`<div class="card"><h1 style="font-size:16px">Lộ trình theo tuần</h1><table>`+PLAN.map(p=>`<tr><td><b>${p[0]}</b><br><span class="meta">${p[1]}</span></td><td>${p[2]}</td></tr>`).join("")+`</table></div>`;
-  $("app").innerHTML=h;bindBanner();
+  $("app").innerHTML=h;bindBanner();if($("rfr"))$("rfr").onclick=async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(W.some(w=>w[3]===n)){curBai=n;vBai()}else alert("Bài "+n+" sắp có, đang được thêm.")})}
 function vBaiDetail(n){
   const ws=W.filter(w=>w[3]===n),L=LES[n],G=GR[n];
