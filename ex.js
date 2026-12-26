@@ -832,6 +832,67 @@ M("9. A：今天下午的会议跟留学生（ ）吗？ B：没有，留学生�
 M("10. A：中国的很多城市历史都很长，（ ）北京、南京、西安。 B：谢谢，我打算夏天先去西安看一看。",G17b,1,"比如 = ví dụ như. Dùng để nêu ví dụ minh họa.")
 ]}
 ];
+const MA18=["A 希望你这次能坚持下去。","B 谢谢你想着我，那我就收下了。","C 是的，她变得比以前更懂得关心别人了。","D 这个星期我都有时间，可以带你到处看看。","E 当然。我们先坐公交车，然后换地铁。","F 我的笔记本电脑坏了，里面有很多重要的东西。"];
+const MB18=["A 学期","B 阿姨","C 完成","D 节日","E 鞋","F 大概"];
+const G18a=["A 刚","B 总","C 起","D 收","E 见面"];
+const G18b=["A 完成","B 坚持","C 发生","D 怎样","E 大概"];
+EX[18]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("春节是中国最重要的（ ）。 Chọn chữ đúng (ngày lễ):",["日","目"],0,"节日 (jiérì) = ngày lễ. 日 = mặt trời/ngày, hình chữ nhật hẹp, nét ngang giữa không chạm hai bên. 目 (mắt) cao hơn, có hai nét ngang bên trong."),
+M("你要表演什么节（ ）？ Chọn chữ đúng (tiết mục):",["日","目"],1,"节目 (jiémù) = tiết mục, chương trình. 目 = mắt, có HAI nét ngang bên trong; 日 chỉ có một."),
+M("“得”trong 得到 đọc là gì?",["dé","děi","de"],0,"得到 (dédào) = đạt được, nhận được. 得 nghĩa “được, đạt” đọc dé (thanh 2). 懂得 cũng đọc dé + de (dǒngde)."),
+M("“得”trong 我每年都得去上海 đọc là gì?",["dé","děi","de"],1,"得去 (děi qù) = phải đi. 得 nghĩa “phải” đọc děi (thanh 3).")
+]},
+{t:"2. Từ vựng: điền từ vào chỗ trống",note:"Từ cho sẵn: 收下、春节/过节、以下、怎样、见面… Gõ chữ Hán vào ô.",items:[
+F("谢谢您的礼物，那我就（___）下了。",["收"],"收下 = nhận lấy (quà). 收 (shōu) = nhận, thu. Nói “vậy tôi xin nhận”."),
+F("（___）的时候，北方人都要吃饺子。",["春节","过节","过年","新年"],"Người miền Bắc Trung Quốc ăn sủi cảo dịp Tết. Sách gợi ý 过节; 春节/过年 cũng hợp nghĩa."),
+F("六岁（___）的孩子和六十岁以上的老人都不用买票。",["以下"],"以下 (yǐxià) = trở xuống, dưới. Đối lập với 以上 (trở lên)."),
+F("就要过春节了，你们打算怎样（___）？",["过"],"过春节 = đón Tết. 怎样过 = đón thế nào."),
+F("去年我去朋友家做客，那是我第一次跟他的家人（___）。",["见面"],"跟…见面 = gặp mặt…. 见面 (jiànmiàn) = gặp nhau.")
+]},
+{t:"3. Đọc hiểu: ghép câu",items:[
+M("11. 从明天起，我要每天出去跑步。",MA18,0,"Từ mai tôi sẽ chạy bộ mỗi ngày → “Hy vọng lần này bạn kiên trì được.” 坚持下去 = kiên trì tiếp tục."),
+M("12. 你看起来很难过，发生什么事了？",MA18,5,"Hỏi sao buồn thế → “Laptop của mình hỏng, bên trong có nhiều thứ quan trọng.” Đây là lý do buồn."),
+M("13. 新年快乐，这是我给你准备的礼物。",MA18,1,"Tặng quà năm mới → “Cảm ơn bạn nghĩ đến mình, vậy mình xin nhận.” 收下."),
+M("14. 女儿上学后，老师和同学对她的影响很大。",MA18,2,"Con gái đi học, thầy bạn ảnh hưởng nhiều → “Đúng, con bé biết quan tâm người khác hơn trước.” 懂得 = biết, hiểu."),
+M("15. 我刚来留学不久，对这里的环境还不太了解。",MA18,3,"Mới đi du học, chưa hiểu môi trường → “Tuần này mình rảnh, đưa bạn đi xem khắp nơi.” 到处看看.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 学期 · B 阿姨 · C 完成 · D 节日 · E 鞋 · F 大概 (E 鞋 không dùng).",items:[
+M("16. 黄叔叔和李（ ）已经结婚15年了。",MB18,1,"叔叔 (chú) đi với 阿姨 (cô, dì) → 黄叔叔和李阿姨, vợ chồng."),
+M("17. 经理说我们这个月的工作（ ）得特别好。",MB18,2,"工作完成得特别好 = công việc hoàn thành rất tốt. 完成 + 得 + bổ ngữ trạng thái."),
+M("18. 今天是这个（ ）的最后一天，明天就放假了。",MB18,0,"学期 (xuéqī) = học kỳ. Ngày cuối học kỳ, mai nghỉ lễ."),
+M("19. A：你汉语说得真好，学了多长时间了？ B：（ ）有三年了吧。",MB18,5,"大概 (dàgài) = khoảng, chừng. “Chừng ba năm rồi.”"),
+M("20. A：老师，（ ）快乐！这是我们班同学送您的礼物。 B：谢谢大家。",MB18,3,"节日快乐 = chúc mừng ngày lễ. Học sinh tặng quà thầy cô nhân dịp lễ.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 西瓜是夏天最常见的水果，这个季节的西瓜又大又甜，而且很便宜，一斤才一两块钱。——一斤西瓜多少钱？",["A 十块钱","B 一两块钱","C 十几块钱"],1,"“一斤才一两块钱” = một cân chỉ 1-2 tệ → B."),
+M("22. 我女儿是去年冬天出生的，到今年12月9日就一岁了……——关于他女儿，可以知道什么？",["A 已经一岁了","B 今天过生日","C 是12月出生的"],2,"Sinh mùa đông năm ngoái, đến 9/12 năm nay tròn 1 tuổi → sinh vào 12 (mùa đông) → C. Hiện chưa tròn 1 tuổi nên A sai."),
+M("23. 张叔叔，我刚才给您打电话，您没接……公司要开一个重要的会议，我们都得参加，所以我会晚到一会儿。——他为什么现在不跟张叔叔见面？",["A 不想去","B 要开会","C 想喝饮料"],1,"“公司要开一个重要的会议” → phải họp → B."),
+M("24. （同一段文章）他让张叔叔做什么？",["A 回家","B 等等他","C 参加会议"],1,"“就点杯饮料，等我一会儿” = gọi ly nước, đợi tôi một lát → B.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 这家公司（___）展得很快，越来越有名了。  (fā)",["发"],"发展 (fāzhǎn) = phát triển. 发 (fā)."),
+F("26. 小李（___）毕业就得到了一个出国工作的机会。  (gāng)",["刚"],"刚毕业 = vừa tốt nghiệp. 刚 (gāng) = vừa mới."),
+F("27. 妈妈（___）为我结婚的事情着急，可对我来说，现在工作更重要。  (zǒng)",["总"],"总 (zǒng) = luôn luôn. 妈妈总为…着急 = mẹ cứ luôn sốt ruột vì…")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: người kéo vali ở sân bay) Dùng 出发 đặt câu.","出发","他明天早上八点出发去北京。","出发 (chūfā) = xuất phát, khởi hành."),
+T("29. (Hình: người đang chơi tennis) Dùng 坚持 đặt câu.","坚持","他每天都坚持打网球。","坚持 (jiānchí) = kiên trì. 坚持 + động từ."),
+T("30. (Hình: người làm việc bên máy tính, giơ tay vui mừng) Dùng 完成 đặt câu.","完成","他终于完成了今天的工作。","完成 (wánchéng) = hoàn thành. 完成 + công việc.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 刚 · B 总 · C 起 · D 收 · E 见面. Nhóm 2 (6-10): A 完成 · B 坚持 · C 发生 · D 怎样 · E 大概.",items:[
+M("1. 我（ ）来中国几个月，还没在中国过过春节。",G18a,0,"刚来 = vừa mới đến. 刚 + động từ."),
+M("2. 这是我给您和叔叔准备的小礼物，请您（ ）下。",G18a,3,"请您收下 = xin ông/bà nhận cho. 收下 + quà."),
+M("3. 过年的时候，小孩子（ ）会收到大人给的红包。",G18a,1,"总会收到 = thế nào cũng nhận được. 总 = luôn luôn."),
+M("4. 从上个月（ ），妈妈就开始为春节做准备了。",G18a,2,"从…起 = kể từ…. 从上个月起 = từ tháng trước."),
+M("5. 春节的时候只要有时间，就一定要跟小时候的朋友们（ ）。",G18a,4,"跟朋友们见面 = gặp bạn bè. 只要…就… = hễ… thì…"),
+M("6. A：你想（ ）过今年的春节？ B：我好几年没回爸爸妈妈家了，今年打算回去过节。",G18b,3,"怎样过 = đón thế nào. B trả lời kế hoạch về nhà."),
+M("7. A：这一年（ ）了很多开心的事。 B：希望明年更好。",G18b,2,"发生了很多开心的事 = đã xảy ra nhiều chuyện vui. 发生 = xảy ra."),
+M("8. A：你今年怎么过春节？ B：我回家住（ ）三四天，然后出去旅游。",G18b,4,"大概三四天 = khoảng ba bốn ngày. 大概 + số lượng."),
+M("9. A：快12点了，你是不是想睡觉了？ B：我一定要（ ）到12点，新的一年开始以后再睡觉。",G18b,1,"坚持到12点 = kiên trì đến 12 giờ. 坚持 + 到 + thời điểm."),
+M("10. A：新年就要到了，可是今年的目标还没（ ）呢。",G18b,0,"目标还没完成 = mục tiêu chưa hoàn thành. 还没 + 完成.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
