@@ -712,6 +712,65 @@ M("9. A：我选什么课好呢？ B：你可以（ ）自己的兴趣来选择�
 M("10. A：你对这座城市（ ）多少？ B：我只知道这里有很多好吃的，别的还不太清楚。",["A 了解","B 经过","C 可是","D 根据","E 平时"],0,"你对…了解多少 = bạn hiểu về … bao nhiêu? 对 + đối tượng + 了解.")
 ]}
 ];
+const MA16=["A 一般来说，它吃饱了的话就睡觉了。","B 医院就在前面那条街上，带它去看看吧。","C 不是，这是我去中国西南看大熊猫的时候照的。","D 它一边动一边听，它能听见我们听不见的声音。","E 当然。我们先坐公交车，然后换地铁。","F 公园和动物园我都想去。"];
+const MB16=["A 其实","B 好像","C 关于","D 认得","E 鞋","F 身边"];
+EX[16]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("今天关门了，只（ ）明天再去。 Chọn chữ đúng:",["能","熊"],0,"“只能” (zhǐ néng) = chỉ có thể, đành. 能 phần dưới chỉ có hai nét móc 匕匕. 熊 (gấu) thêm bốn chấm 灬 ở dưới."),
+M("大（ ）猫可爱极了。 Chọn chữ đúng:",["熊","能"],0,"“大熊猫” (dàxióngmāo) = gấu trúc. 熊 = gấu, có bốn chấm 灬 bên dưới (như bàn chân gấu). 能 = có thể, không có bốn chấm."),
+M("“长”trong 校长 đọc là gì?",["zhǎng","cháng"],0,"校长 (xiàozhǎng) = hiệu trưởng. Khi 长 là “người đứng đầu, lớn lên” thì đọc zhǎng (thanh 3)."),
+M("“长”trong 夏天白天很长 đọc là gì?",["zhǎng","cháng"],1,"很长 (hěn cháng) = rất dài. Nghĩa “dài” đọc cháng (thanh 2).")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 大熊猫、牛、羊、鸡、狗、猫、鸟、动物、动物园、国宝、头、可爱、脏、饱、野生、奇怪、嘴、脸、脚、眼睛、养、张、照顾、喜爱、认得。Gõ chữ Hán vào ô.",items:[
+F("你看，那些（___）在草地上吃草呢。",["牛","羊","牛羊"],"Ở bãi cỏ, ăn cỏ → bò, cừu (牛 hoặc 羊 đều hợp). Sách gốc gợi ý 牛羊 vì cả hai ăn cỏ."),
+F("动物园里有很多可爱的（___）。",["动物"],"动物 (dòngwù) = động vật. 可爱的动物 = những con vật đáng yêu."),
+F("听见我们的话，他的（___）马上变红了。",["脸"],"脸变红 = mặt đỏ lên (vì ngại). 脸 (liǎn) = mặt."),
+F("虽然（___）小猫有点儿难，但是我还是想试试。",["养"],"养小猫 = nuôi mèo con. 养 (yǎng) = nuôi (cũng 养花, 养狗)."),
+F("外面下雨了，地上挺脏的，你给小狗洗洗（___）吧。",["脚"],"Mưa, đất bẩn → rửa chân cho cún: 洗洗脚. 脚 (jiǎo) = chân (bàn chân).")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 这张照片是在北京动物园照的吗？",MA16,2,"Hỏi ảnh chụp ở sở thú Bắc Kinh à? → “Không, chụp khi mình đi Tây Nam Trung Quốc xem gấu trúc.” 西南 = tây nam."),
+M("12. 你怎么知道它还想吃东西？",MA16,0,"Hỏi sao biết nó còn muốn ăn → “Thông thường ăn no là nó ngủ.” 一般来说 = nói chung, thường thì."),
+M("13. 它看上去有点儿奇怪，半天没动了。",MA16,1,"Nó trông lạ, nửa ngày không cử động → “Bệnh viện ở ngay con phố phía trước, đưa nó đi khám đi.” 带它去看看."),
+M("14. 这个周末你想去哪儿玩？",MA16,5,"Hỏi cuối tuần muốn đi đâu → “Công viên và sở thú mình đều muốn đi.” 都想去."),
+M("15. 这只小狗真可爱，它的耳朵为什么一直动？",MA16,3,"Hỏi sao tai cún cứ động → “Nó vừa động vừa nghe, nghe được âm thanh mà ta không nghe được.” 一边…一边…")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 其实 · B 好像 · C 关于 · D 认得 · E 鞋 · F 身边 (E 鞋 không dùng).",items:[
+M("16. 大家都以为他的工作不累，（ ）他每天早上五点多就起床，去照顾这些小动物。",MB16,0,"其实 = thực ra. Ai cũng tưởng không mệt, thực ra anh dậy từ hơn 5 giờ. Ý nghĩa đối lập."),
+M("17. 我看了一个（ ）大熊猫的节目，现在非常想去动物园看大熊猫。",MB16,2,"关于大熊猫的节目 = chương trình về gấu trúc. 关于 + chủ đề + 的 + danh từ."),
+M("18. 虽然我不能每天在它（ ），但是一有时间我就回家看它。",MB16,5,"在它身边 = ở bên cạnh nó. 身边 (shēnbiān) = bên cạnh mình."),
+M("19. A：前面那只猫（ ）你家的猫。 B：不是，那是我邻居的猫。",MB16,1,"好像 = hình như. “Con mèo kia hình như là mèo nhà bạn.” B đáp “không phải”."),
+M("20. A：你家的狗看见你以后为什么一直叫？ B：我离开家时间太久了，它已经不（ ）我了。",MB16,3,"不认得我了 = không nhận ra tôi nữa. 认得 (rènde) = nhận ra, biết.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 这几只小鸟现在什么都不会做，只会张着嘴等吃的，差不多一个星期以后才能用眼睛看这个世界。——小鸟现在怎么样？",["A 会自己找吃的","B 能看清楚东西","C 只会等着吃东西"],2,"“只会张着嘴等吃的” = chỉ biết há mỏ chờ ăn → C. Một tuần sau mới nhìn được nên B sai."),
+M("22. 这种鱼很奇怪，嘴像鸟一样，长长的，还有两只大大的眼睛，它在水里游的时候，一会儿快一会儿慢，好像在做游戏。——这种鱼：",["A 喜欢做游戏","B 游得一直很快","C 看起来很奇怪"],2,"Mở đầu: “这种鱼很奇怪” → trông rất lạ → C. “好像在做游戏” chỉ là so sánh (A sai); bơi lúc nhanh lúc chậm (B sai)."),
+M("23. （丽丽发现她的小猫好像生病了，它一直在沙发上，不吃东西也不愿意动。丽丽很担心，决定带它去家附近的动物医院看看。到了医院门口，她才知道医院冬天比夏天早关门一个小时，现在医生都下班了。丽丽只能先把小猫带回家照顾，明天早上再带它去看医生。）丽丽带小猫去医院时，发现：",["A 医生很忙","B 小猫病好了","C 医院关门了"],2,"“现在医生都下班了”, “早关门一个小时” → bệnh viện đã đóng cửa → C."),
+M("24. （同一段文章）丽丽什么时候再带小猫去医院？",["A 今天晚上","B 明天早上","C 明天中午"],1,"“明天早上再带它去看医生” → sáng mai → B.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 它已经吃（___）了，现在在我脚边睡觉呢。  (bǎo)",["饱"],"吃饱了 = ăn no rồi. 饱 có bộ 饣 (ăn) bên trái."),
+F("26. 我妹妹从小就喜欢小动（___），她一直想养一条小狗。  (wù)",["物"],"动物 (dòngwù) = động vật. 物 có bộ 牜 (bò) bên trái."),
+F("27. 这只小鸟一直（___）着嘴，等着吃东西。  (zhāng)",["张"],"张着嘴 = há miệng. 张 (zhāng) là động từ “há, mở”; cũng là lượng từ 一张纸.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: cậu bé ôm chú chó, người dính đầy bùn) Dùng 脏 đặt câu.","脏","小狗和孩子都玩得身上很脏。","脏 (zāng) = bẩn. 身上很脏 = người rất bẩn. Trái nghĩa: 干净."),
+T("29. (Hình: người phụ nữ rửa mặt bên chậu) Dùng 脸 đặt câu.","脸","她早上起来先洗脸。","脸 = mặt. 洗脸 = rửa mặt."),
+T("30. (Hình: người chăm sóc đàn chó trên bãi cỏ) Dùng 照顾 đặt câu.","照顾","她每天都照顾这些小狗。","照顾 = chăm sóc. 照顾 + người/vật. 照顾小动物.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 照顾 · B 张 · C 饱 · D 奇怪 · E 脏. Nhóm 2 (6-10): A 认得 · B 关于 · C 其实 · D 一般 · E 半天.",items:[
+M("1. 小猫看到妈妈后马上（ ）开嘴要吃的。",["A 照顾","B 张","C 饱","D 奇怪","E 脏"],1,"张开嘴 = há miệng ra. 张 + 开 + 嘴."),
+M("2. 这个电影介绍了怎么（ ）离开爸爸妈妈的小动物。",["A 照顾","B 张","C 饱","D 奇怪","E 脏"],0,"怎么照顾小动物 = làm sao chăm sóc con vật nhỏ. 照顾 (zhàogù)."),
+M("3. 这只大熊猫没吃（ ），你看它还在找吃的东西呢。",["A 照顾","B 张","C 饱","D 奇怪","E 脏"],2,"没吃饱 = chưa ăn no. 没吃饱, 还在找吃的 → vế sau xác nhận."),
+M("4. 这个饭馆的桌子这么（ ），碗也不干净，咱们换一家吧。",["A 照顾","B 张","C 饱","D 奇怪","E 脏"],4,"桌子这么脏 = bàn bẩn thế này, bát cũng không sạch → nên đổi quán."),
+M("5. 这只鸟好像飞不起来，而且吃东西的时候看起来也很（ ）。",["A 照顾","B 张","C 饱","D 奇怪","E 脏"],3,"看起来很奇怪 = trông rất lạ. Con chim không bay được nên “lạ”."),
+M("6. A：小王，你在找什么？ B：我的手机不见了，我找了（ ）也没找到。",["A 认得","B 关于","C 其实","D 一般","E 半天"],4,"找了半天也没找到 = tìm cả buổi mà không thấy. 半天 = rất lâu."),
+M("7. A：你想借哪本书？ B：我忘了名字，是一本（ ）动物的书。",["A 认得","B 关于","C 其实","D 一般","E 半天"],1,"一本关于动物的书 = một cuốn sách về động vật. 关于 + chủ đề + 的."),
+M("8. A：这只小猫在小区里好几天了，是不是找不到家了？ B：我（ ）它，这是我邻居的小猫。",["A 认得","B 关于","C 其实","D 一般","E 半天"],0,"我认得它 = tôi nhận ra nó. “Đây là mèo nhà hàng xóm.”"),
+M("9. A：你周末带孩子做什么？ B：如果天气好，我（ ）带孩子去公园里玩。",["A 认得","B 关于","C 其实","D 一般","E 半天"],3,"我一般带孩子去公园 = tôi thường đưa con ra công viên. 一般 = thường, nói chung."),
+M("10. A：你怎么又去动物园了？ B：（ ）我也不想去，但是妈妈希望我和弟弟一起去。",["A 认得","B 关于","C 其实","D 一般","E 半天"],2,"其实我也不想去，但是… = thực ra tôi cũng không muốn đi, nhưng … Cấu trúc nhượng bộ.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
