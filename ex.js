@@ -771,6 +771,67 @@ M("9. A：你周末带孩子做什么？ B：如果天气好，我（ ）带孩�
 M("10. A：你怎么又去动物园了？ B：（ ）我也不想去，但是妈妈希望我和弟弟一起去。",["A 认得","B 关于","C 其实","D 一般","E 半天"],2,"其实我也不想去，但是… = thực ra tôi cũng không muốn đi, nhưng … Cấu trúc nhượng bộ.")
 ]}
 ];
+const MA17=["A 是的，大家都很喜欢她。","B 公司遇到的难题终于被我解决了。","C 对，前面过马路，马路西边就是。","D 不好意思，我查对了，可写错了。","E 当然。我们先坐公交车，然后换地铁。","F 我同意。只有这样，才能把事情做好。"];
+const MB17=["A 前天","B 有关","C 常见","D 国家","E 鞋","F 可"];
+const G17a=["A 常见","B 方向","C 回答","D 难题","E 同意"];
+const G17b=["A 到处","B 比如","C 继续","D 有关","E 认为"];
+EX[17]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("我点了一份（ ）卖。 Chọn chữ đúng (giao đồ ăn):",["外","处"],0,"外卖 (wàimài) = đồ ăn giao tận nơi. 外 = bên ngoài. 处 có thêm nét 夂 ở trên và 卜 khác, hay gặp trong 到处, 好处."),
+M("年轻时我喜欢到（ ）旅游。 Chọn chữ đúng:",["外","处"],1,"到处 (dàochù) = khắp nơi. 处 đọc chù khi là “nơi, chỗ”."),
+M("“为”trong 为了 đọc là gì?",["wèi","wéi"],0,"为了 (wèile) = để, vì. Khi nghĩa là “vì, để” thì đọc wèi (thanh 4)."),
+M("“为”trong 认为 đọc là gì?",["wèi","wéi"],1,"认为 (rènwéi) = cho rằng. Khi là “cho là, làm” thì đọc wéi (thanh 2).")
+]},
+{t:"2. Từ vựng: điền từ vào chỗ trống",note:"Từ cho sẵn: 害怕、哭、难题、容易、生气… Gõ chữ Hán vào ô.",items:[
+F("因为姐姐（___）狗，所以我们家没有养狗。",["害怕"],"害怕 (hàipà) = sợ. Chị sợ chó nên nhà không nuôi."),
+F("她打了妹妹几下，妹妹就（___）起来了。",["哭"],"哭起来 = bật khóc. 哭 (kū) = khóc; V + 起来 chỉ bắt đầu hành động."),
+F("我遇到了一个（___），你能帮我解决一下吗？",["难题"],"难题 (nántí) = vấn đề khó. 遇到难题 → nhờ giải quyết 解决."),
+F("这些题不难，但是（___）做错，大家最好认真一些。",["容易"],"容易 (róngyì) = dễ. 容易做错 = dễ làm sai. Ở đây có nghĩa “dễ xảy ra”."),
+F("他把我的词典拿走了，也没有告诉我一声，真让人（___）。",["生气"],"让人生气 = khiến người ta tức giận. 生气 (shēngqì).")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你今天怎么这么高兴？",MA17,1,"Hỏi sao vui thế → “Vấn đề khó của công ty cuối cùng đã được mình giải quyết.” 被 = bị động."),
+M("12. 张先生做事很认真，我认为我们要向他学习。",MA17,5,"Nói nên học theo ông Trương → “Tôi đồng ý. Chỉ có vậy mới làm tốt việc.” 同意 = đồng ý."),
+M("13. 那个小女孩儿真是又聪明又可爱！",MA17,0,"Khen cô bé thông minh đáng yêu → “Đúng vậy, ai cũng rất thích em ấy.”"),
+M("14. 你不是查词典了吗？怎么还写错了？",MA17,3,"Hỏi tra từ điển rồi sao vẫn sai → “Xin lỗi, mình tra đúng rồi nhưng viết sai.” 可 = nhưng."),
+M("15. 您好，请问去动物园是往这个方向走吗？",MA17,2,"Hỏi đường đi sở thú có đúng hướng này không → “Đúng, phía trước qua đường, phía tây là tới.” 方向 = hướng.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 前天 · B 有关 · C 常见 · D 国家 · E 鞋 · F 可 (E 鞋 không dùng).",items:[
+M("16. 这件衬衫大小合适，（ ）颜色我不喜欢。",MB17,5,"可 = nhưng (khẩu ngữ). Cỡ vừa nhưng màu không thích → ý đối lập."),
+M("17. 虽然这些花很（ ），但是我不知道它们的名字。",MB17,2,"常见 (chángjiàn) = thường gặp. Hoa rất thường gặp mà không biết tên."),
+M("18. 现在很多人不常做饭了，这可能和人们工作越来越忙（ ）。",MB17,1,"和…有关 = có liên quan tới…. 和工作忙有关."),
+M("19. A：你是来自哪个（ ）的留学生？ B：我是法国人。",MB17,3,"哪个国家 = nước nào. B trả lời là người Pháp."),
+M("20. 不好意思，（ ）借了你的伞，昨天忘记还给你了。",MB17,0,"前天借了伞，昨天忘还 → trước đó, dùng 前天 (hôm kia).")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 我认为，一个人做事的时候，虽然聪明和认真都很重要，但是只有相信自己，才能真正把事情做好。——他认为要想把事情做好，什么最重要？",["A 聪明","B 认真","C 相信自己"],2,"“只有相信自己，才能…” → quan trọng nhất là tin vào bản thân. 聪明, 认真 chỉ là “cũng quan trọng”."),
+M("22. 王老师告诉我一个学习汉语、了解中国的好办法，就是读中文报纸……——王老师介绍的方法是什么？",["A 去中国旅游","B 读中文报纸","C 多写课本上的句子"],1,"“就是读中文报纸” → B."),
+M("23. 妈妈让我和弟弟学游泳。弟弟一个星期就能自己游了，可我一个月还没学会……——谁学会游泳了？",["A 我","B 妈妈","C 弟弟"],2,"“弟弟一个星期就能自己游了” → em trai biết bơi; “我一个月还没学会”."),
+M("24. （同一段文章）妈妈认为学游泳什么最重要？",["A 多练习","B 认真听别人讲","C 多看别人怎么游"],0,"“只有到水里多练习，才能真正学会游泳” → luyện tập nhiều. Nghe/xem người khác “是学不会的”.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 你先慢慢（___）前走，我买好票就去找你。  (xiàng)",["向"],"向前走 = đi về phía trước. 向 (xiàng) = hướng về."),
+F("26. 年轻的时候，我一有机会就到（___）旅游。  (chù)",["处"],"到处 (dàochù) = khắp nơi."),
+F("27. 这句话是什么意思？哪位同学来回（___）一下？  (dá)",["答"],"回答 (huídá) = trả lời. 答 có bộ 竹 (tre) ở trên.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: chàng trai mải xem điện thoại, cô gái bên cạnh khó chịu) Dùng 生气 đặt câu.","生气","他一直玩手机，女朋友很生气。","生气 = tức giận. 很生气 / 让人生气."),
+T("29. (Hình: cô gái cầm tờ giấy vui vẻ) Dùng 容易 đặt câu.","容易","这次考试很容易，她很高兴。","容易 = dễ. 很容易 / 容易 + động từ."),
+T("30. (Hình: nhóm du học sinh đi cùng nhau) Dùng 留学 đặt câu.","留学","他们都是来中国留学的学生。","留学 (liúxué) = du học. 来中国留学 = sang Trung Quốc du học.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 常见 · B 方向 · C 回答 · D 难题 · E 同意. Nhóm 2 (6-10): A 到处 · B 比如 · C 继续 · D 有关 · E 认为.",items:[
+M("1. 在生活中，因为不认真做错事情是很（ ）的。",G17a,0,"很常见的 = rất thường gặp. Làm sai vì không cẩn thận là chuyện hay gặp."),
+M("2. 我认为大学的时候就应该选好以后工作的（ ）。",G17a,1,"工作的方向 = hướng đi công việc. 选方向 = chọn hướng."),
+M("3. 他说的话我一句也不（ ），你也不要受他的影响。",G17a,4,"一句也不同意 = một câu cũng không đồng ý. 一…也不 = không… chút nào."),
+M("4. 这个问题我还没想清楚怎么（ ）他。",G17a,2,"回答他 = trả lời anh ấy. 回答 + người/câu hỏi."),
+M("5. 对我来说，怎么让父母同意我的选择是一个（ ）。",G17a,3,"一个难题 = một vấn đề khó. Lượng từ 个 + 难题."),
+M("6. A：已经下课了，同学们都走了吗？ B：没有，还有几个人在（ ）问李老师问题。",G17b,2,"还在继续问 = vẫn đang tiếp tục hỏi. 继续 + động từ."),
+M("7. A：你为什么（ ）找我？有什么急事？ B：我要告诉你一件很重要的事。",G17b,0,"到处找我 = tìm tôi khắp nơi. 到处 = khắp nơi, đứng trước động từ."),
+M("8. A：你觉得中文难学吗？ B：我（ ）汉字有点儿难，但是也非常有意思。",G17b,4,"我认为 = tôi cho rằng. 认为 + mệnh đề."),
+M("9. A：今天下午的会议跟留学生（ ）吗？ B：没有，留学生都不用参加。",G17b,3,"跟…有关吗 = có liên quan tới… không? 有关 đi với 跟/和."),
+M("10. A：中国的很多城市历史都很长，（ ）北京、南京、西安。 B：谢谢，我打算夏天先去西安看一看。",G17b,1,"比如 = ví dụ như. Dùng để nêu ví dụ minh họa.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
