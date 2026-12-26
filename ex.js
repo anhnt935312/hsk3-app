@@ -240,6 +240,65 @@ M("9. A：网上的房子太多了，我还没有（ ）去看哪一个。 B：�
 M("10. 苹果两斤，八块；香蕉四斤，十二块。（ ）二十块。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],0,"8 + 12 = 20 → 一共二十块 = tổng cộng 20 tệ.")
 ]}
 ];
+const MA8=["A 我知道，咱们两点半以前走就行。","B 好的，我少吃一点儿。","C 她们都喜欢这么说，因为关心我们。","D 我记住了，我一定不会吃错的。","E 当然。我们先坐公交车，然后换地铁。","F 有个好的习惯，身体一定会越来越好的。"];
+const MB8=["A 其他","B 常","C 注意","D 心里","E 鞋","F 担心"];
+EX[8]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("你出院以后（ ）息一个星期。 Chọn chữ đúng:",["休","体"],0,"“休息” (xiūxi) = nghỉ ngơi. 休 = người 亻 dựa vào cây 木 để nghỉ. Còn 体 = người 亻 + 本, nghĩa là cơ thể."),
+M("弟弟去（ ）育馆看比赛了。 Chọn chữ đúng:",["体","休"],0,"“体育馆” (tǐyùguǎn) = nhà thi đấu. 体 (tǐ) có 本 bên phải; 休 có 木 bên phải. Nhớ thêm 身体 = cơ thể."),
+M("“教”trong 教室 đọc là gì?",["jiào","jiāo"],0,"教室 (jiàoshì) = phòng học. Khi là danh từ (giáo, lớp học) đọc thanh 4: jiào."),
+M("“教”trong 教你打羽毛球 đọc là gì?",["jiào","jiāo"],1,"教你 (jiāo nǐ) = dạy bạn. Khi là động từ “dạy” đọc thanh 1: jiāo.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 腿、耳朵、牙、牙刷、洗澡、健康、胖、瘦、感冒、发烧、疼、生病、看病、检查、住院、出院、开药、药、病人、心里、担心、开心、关心、习惯、注意、方法。Gõ chữ Hán vào ô.",items:[
+F("我们都知道早睡早起是一个好（___）。",["习惯"],"好习惯 = thói quen tốt. 习惯 (xíguàn) vừa là thói quen vừa là “quen với”."),
+F("如果吃完这几种（___）以后还不舒服，你就再来医院。",["药"],"这几种药 = mấy loại thuốc này. 种 là lượng từ “loại”, đi trước danh từ 药."),
+F("医生给你检查完才能告诉你什么时候（___）。",["出院"],"出院 (chūyuàn) = ra viện. Trái nghĩa 住院 (nhập viện). Bác sĩ khám xong mới nói khi nào xuất viện."),
+F("他什么运动都不喜欢，也不注意健康，真让我（___）。",["担心"],"让我担心 = làm tôi lo lắng. 担心 (dānxīn) = lo. Người không vận động thì dễ khiến người khác lo."),
+F("最近天气热，我每天上班以前都要（___）。",["洗澡"],"洗澡 (xǐzǎo) = tắm. Trời nóng nên trước khi đi làm đều tắm.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你不能再吃冰激凌了，吃多了会不舒服。",MA8,1,"Lời khuyên “đừng ăn kem nữa” → đáp “Được, mình sẽ ăn ít lại.” 少吃一点儿 = ăn ít đi."),
+M("12. 明天下午三点要去医院做检查。",MA8,0,"Báo lịch đi khám → đáp “Tôi biết, mình đi trước 2 giờ rưỡi là được.” 以前 = trước (mốc giờ)."),
+M("13. 我差不多运动了半年，现在健康多了。",MA8,5,"“Tập khoảng nửa năm, khỏe hơn nhiều” → “Có thói quen tốt thì sức khỏe sẽ ngày càng tốt.” 越来越 = càng ngày càng."),
+M("14. 这种药饭前吃，那种药饭后吃。",MA8,3,"Dặn uống thuốc loại nào trước/sau bữa ăn → đáp “Em nhớ rồi, nhất định không uống nhầm.” 记住 = nhớ kỹ."),
+M("15. 我妈妈常说，多吃饭身体才能健康。",MA8,2,"Nói về lời mẹ hay dặn → “Các bà mẹ đều thích nói vậy, vì quan tâm đến chúng ta.” 关心 = quan tâm.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 其他 · B 常 · C 注意 · D 心里 · E 鞋 · F 担心 (E 鞋 không dùng).",items:[
+M("16. 医生说吃药的时候要（ ）时间和方法。",MB8,2,"注意时间和方法 = chú ý thời gian và cách uống. 注意 (zhùyì) + danh từ."),
+M("17. 你别（ ），我没事，睡一觉就好了。",MB8,5,"别担心 = đừng lo. Người nói “tôi không sao” để trấn an."),
+M("18. 虽然她没说，但我知道她（ ）一定很难过。",MB8,3,"她心里一定很难过 = trong lòng cô ấy chắc buồn lắm. 心里 = trong lòng (không nói ra)."),
+M("19. A：我发现你（ ）来体育馆跑步。 B：对，我每天下课以后都来跑一个小时步。",MB8,1,"常来 = hay đến. 常 (cháng) = thường. B xác nhận “mỗi ngày đều đến”."),
+M("20. A：除了羽毛球以外，你还喜欢（ ）运动吗？ B：我什么运动都喜欢。",MB8,0,"其他运动 = các môn thể thao khác. 除了…以外，还…其他… = ngoài … ra còn … khác.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 前几天妈妈发烧了，这几天她头疼，也没睡好。今天早上妈妈去医院了，医生给她开了药，让她多休息。——妈妈为什么去医院？",["A 一直不舒服","B 孩子生病了","C 今天发烧了"],0,"Mẹ sốt mấy hôm trước, mấy hôm nay đau đầu và ngủ không ngon → “vẫn luôn khó chịu”. Sốt là chuyện “前几天”, không phải hôm nay (C sai)."),
+M("22. 张先生感冒以后没有去医院，他吃了两天药，今天觉得身体好多了。他准备明天去上班。——关于张先生，可以知道什么？",["A 感冒了","B 去医院了","C 明天不上班"],0,"Ông Trương bị cảm (感冒). “没有去医院” nên B sai; “准备明天去上班” nên C sai."),
+M("23. （我爸爸以前不太喜欢运动，喜欢吃肉、喝饮料，今年他突然胖了不少。检查身体的时候医生告诉他，如果再胖下去，就会生病。最近他开始每天早上跑步，晚上也不吃太多。他现在不但自己运动，而且还常告诉我们要注意健康。）爸爸为什么开始跑步？",["A 他喜欢运动","B 他不想生病","C 家人让他跑步"],1,"Bác sĩ nói “nếu còn béo thêm sẽ bị bệnh” → bố chạy bộ vì không muốn bệnh. Trước đây ông không thích vận động (A sai)."),
+M("24. （同一段文章）关于爸爸，可以知道什么？",["A 生病了","B 不吃肉了","C 开始注意健康了"],2,"“他现在不但自己运动，而且还常告诉我们要注意健康” → ông bắt đầu chú ý sức khỏe. Chưa bị bệnh; chỉ “晚上不吃太多”, không phải bỏ thịt.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 我一直很担（___）爷爷的身体。  (xīn)",["心"],"担心 (dānxīn) = lo lắng. 心 = tim, lòng."),
+F("26. 虽然问题有很多，但是方（___）更多。  (fǎ)",["法"],"方法 (fāngfǎ) = phương pháp, cách. 法 có bộ 氵 (nước) bên trái."),
+F("27. 医生说我不能吃这种药，（___）他的药都可以吃。  (qí)",["其"],"其他 (qítā) = khác. “其他的药” = các thuốc khác.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: hai em nhỏ đứng cạnh nhau, cao gần bằng nhau) Dùng 差不多 đặt câu.","差不多","他们两个差不多高。","差不多 = gần như, xấp xỉ. 差不多高 = cao ngang nhau; 差不多一个月 = khoảng một tháng."),
+T("29. (Hình: nhiệt kế đo nhiệt độ) Dùng 发烧 đặt câu.","发烧","我昨天晚上发烧了，头也很疼。","发烧 = sốt. 发烧了 = bị sốt. Có 发高烧/发低烧."),
+T("30. (Hình: cả nhà ba người chạy bộ) Dùng 健康 đặt câu.","健康","他们一家人常常跑步，身体很健康。","健康 = khỏe mạnh. 身体健康, 注意健康.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 开 · B 得 · C 种 · D 关心 · E 方法. Nhóm 2 (6-10): A 注意 · B 突然 · C 差不多 · D 其他 · E 以后.",items:[
+M("1. 李医生特别（ ）病人。",["A 开","B 得","C 种","D 关心","E 方法"],3,"关心病人 = quan tâm bệnh nhân. 特别 + 关心."),
+M("2. 医生说你下个星期（ ）回来检查一下。",["A 开","B 得","C 种","D 关心","E 方法"],1,"得 (děi) = phải. 得回来检查 = phải quay lại khám. Chú ý 得 đọc děi khi nghĩa là “phải”."),
+M("3. 您一直很健康，有什么好的锻炼（ ）吗？",["A 开","B 得","C 种","D 关心","E 方法"],4,"锻炼方法 = phương pháp tập luyện. 有什么好的…方法吗 = có cách nào hay không."),
+M("4. 如果你的病好了，医生就不会给你（ ）药了。",["A 开","B 得","C 种","D 关心","E 方法"],0,"开药 = kê thuốc. 开 (kāi) ở đây là “kê, mở (đơn)”. 医生给你开药."),
+M("5. 感冒的时候能吃这（ ）药吗？你再问一下医生。",["A 开","B 得","C 种","D 关心","E 方法"],2,"这种药 = loại thuốc này. 种 (zhǒng) = loại, thứ."),
+M("6. A：你什么时候能出院？ B：可能两天（ ），我还需要做几个检查。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],4,"两天以后 = hai ngày nữa/sau hai ngày. 以后 đứng sau khoảng thời gian."),
+M("7. A：你是不是生病了？ B：是，我昨天晚上（ ）头疼、发烧，吃完药好多了。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],1,"突然头疼、发烧 = đột nhiên đau đầu, sốt. 突然 (tūrán) = đột ngột."),
+M("8. A：你的腿可以走路，但是还不能运动。 B：我知道了，我会（ ）的。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],0,"我会注意的 = tôi sẽ chú ý. Lời đáp quen thuộc khi được dặn dò."),
+M("9. A：刘医生，您下个星期来医院吗？ B：我下个星期一不来，（ ）时间都在。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],3,"星期一不来，其他时间都在 = thứ Hai không đến, các thời gian khác đều có mặt."),
+M("10. A：你疼了多长时间了？ B：有时候疼，有时候不疼，（ ）一个月吧。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],2,"差不多一个月 = khoảng chừng một tháng (ước lượng).")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
