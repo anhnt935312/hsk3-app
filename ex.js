@@ -417,6 +417,65 @@ M("9. A：我高中的时候没遇到好老师，所以成绩越来越差。 B�
 M("10. A：这次你数学考试考了100分，你是怎么做到的？ B：做完以后，我又（ ）地检查了一遍。",["A 认真","B 复习","C 提高","D 要求","E 当然"],0,"认真地检查了一遍 = kiểm tra cẩn thận một lượt. 认真地 + động từ.")
 ]}
 ];
+const MA11=["A 对我来说，开心最重要。","B 我想我会把他们接到我这儿。","C 啊，不好意思，那应该在哪儿开会？","D 是的，生活很方便，环境也不错，我很满意。","E 当然。我们先坐公交车，然后换地铁。","F 901室或902室都行，现在里面都有我的同事。"];
+const MB11=["A 城市","B 邮箱","C 机会","D 办法","E 鞋","F 后天"];
+EX[11]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("我妈妈看起来非常年（ ）。 Chọn chữ đúng:",["轻","经"],0,"“年轻” (niánqīng) = trẻ. 轻 có bộ 车 (xe) bên trái, nghĩa gốc là “nhẹ”. 经 có bộ 纟 (sợi tơ)."),
+M("你最近怎么（ ）常请假？ Chọn chữ đúng:",["经","轻"],0,"“经常” (jīngcháng) = thường xuyên. 经 có bộ 纟 (tơ). Còn 经理 = giám đốc. Nhớ: 年轻 (轻), 经常/经理 (经)."),
+M("“地”trong 地点 đọc là gì?",["dì","de"],0,"地点 (dìdiǎn) = địa điểm. 地 là danh từ (đất, nơi chốn) đọc dì."),
+M("“地”trong 高兴地说 đọc là gì?",["dì","de"],1,"高兴地说 (gāoxìng de shuō) = vui vẻ nói. 地 sau tính từ để bổ nghĩa cho động từ, đọc nhẹ de.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 公司、工作、会议、开会、会、办公室、会议室、笔记本电脑、声音、邮箱、邮件、解决、请假、休假、上班、下班、经理、同事、城市、市、机会。Gõ chữ Hán vào ô.",items:[
+F("你说什么？我怎么听不到（___）了。",["声音"],"听不到声音了 = không nghe thấy tiếng nữa. 声音 (shēngyīn) = âm thanh, giọng."),
+F("经理不在（___）里，他去洗手间了。",["办公室"],"经理不在办公室里 = giám đốc không có trong văn phòng. 办公室 là nơi làm việc."),
+F("这个问题太难了，公司里谁都没办法（___）。",["解决"],"没办法解决 = không có cách giải quyết. 解决问题 là cụm cố định."),
+F("我下个星期（___），打算去北京旅游。",["休假"],"休假 (xiūjià) = nghỉ phép. Kế hoạch đi du lịch nên xin nghỉ phép tuần sau."),
+F("请大家到第一会议室，我们十点（___）。",["开会"],"开会 (kāihuì) = họp. 到第一会议室，十点开会 = tới phòng họp 1, 10 giờ họp.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 小王，你把会议地点写错了。",MA11,2,"Bị báo ghi sai địa điểm họp → “Ồ, xin lỗi, vậy nên họp ở đâu?” 把…写错了 = viết sai …"),
+M("12. 看来你很喜欢这个小区。",MA11,3,"“Có vẻ bạn thích khu này” → “Vâng, sống tiện, môi trường cũng tốt, mình rất hài lòng.” 看来 = có vẻ như."),
+M("13. 请问，我把笔记本送到哪儿？",MA11,5,"Hỏi đem laptop đến đâu → “Phòng 901 hoặc 902 đều được, trong đó có đồng nghiệp của tôi.” 或 = hoặc."),
+M("14. 你找工作的时候，最关心什么？",MA11,0,"Hỏi quan tâm gì nhất khi tìm việc → “Đối với tôi, vui vẻ là quan trọng nhất.” 对我来说 = đối với tôi."),
+M("15. 你会为家人离开这里，回到他们住的城市吗？",MA11,1,"Hỏi có vì gia đình rời nơi này không → “Mình nghĩ sẽ đón họ đến chỗ mình.” 把他们接到我这儿 = đón họ đến chỗ tôi.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 城市 · B 邮箱 · C 机会 · D 办法 · E 鞋 · F 后天 (E 鞋 không dùng).",items:[
+M("16. 我今天得到了一个去上海工作的（ ），特别开心。",MB11,2,"得到一个机会 = nhận được một cơ hội. 一个机会 là cụm trong bài."),
+M("17. 我（ ）就休假了，这两天做不完这个工作，您还是让别人做吧。",MB11,5,"后天就休假了 = ngày kia là nghỉ phép rồi. Hai ngày không làm xong nên nhờ người khác."),
+M("18. 他们都收到公司发的邮件了，我的（ ）里怎么没有？",MB11,1,"我的邮箱里 = trong hòm thư của tôi. 邮箱 chứa 邮件."),
+M("19. A：你去过哪些（ ）？ B：我才来中国三个星期，除了北京，哪儿都没去过。",MB11,0,"去过哪些城市 = đã đến những thành phố nào. B đáp “ngoài Bắc Kinh chưa đi đâu”."),
+M("20. A：会议室的电脑坏了，你有什么（ ）吗？ B：我去拿办公室的笔记本电脑吧，看看能不能接上。",MB11,3,"有什么办法吗 = có cách nào không? B đưa ra cách giải quyết: lấy laptop.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 我最愿意教小学生，因为孩子的世界很简单，跟他们在一起，我觉得自己年轻了很多。——他为什么喜欢教小孩子？",["A 他现在很年轻","B 教的东西很简单","C 孩子的世界很简单"],2,"“因为孩子的世界很简单” → C. Đây là lý do trực tiếp. A, B chỉ là chi tiết lệch ý."),
+M("22. 今天会议上经理说的那两个办法，虽然同事们都觉得第一个好，但我觉得第二个更好，因为它能更快地解决问题。——关于第二个办法，可以知道什么？",["A 同事们觉得好","B 不能解决问题","C 能更快解决问题"],2,"“第二个更好，因为它能更快地解决问题” → C. Đồng nghiệp chọn cách thứ nhất (A sai)."),
+M("23. （请大家安静一下，听我说。我们明天早上七点在宾馆门口见，一起坐汽车去高铁站。大家今晚就把行李准备好，明早离开前一定要再认真检查一下，别忘了自己的东西。我会为大家准备好早饭，明天六点带过来。大家可以在宾馆里吃，或者到了高铁站再吃，但是不能在汽车上吃。）大家应该什么时候把行李准备好？",["A 今天晚上","B 明早6:00","C 明早7:00"],0,"“大家今晚就把行李准备好” = tối nay phải chuẩn bị xong hành lý. 7 giờ là lúc gặp nhau, 6 giờ là lúc đem bữa sáng."),
+M("24. （同一段文章）大家不能在哪儿吃早饭？",["A 宾馆里","B 汽车上","C 高铁站里"],1,"“但是不能在汽车上吃” = không được ăn trên xe. Có thể ăn trong khách sạn hoặc ở ga.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 你说话（___）音大一点儿好吗？我听不清楚。  (shēng)",["声"],"声音 (shēngyīn) = âm thanh, giọng. “Bạn nói to chút được không? Mình nghe không rõ.”"),
+F("26. 不好意思，我不太舒服，想请（___）回去休息一下。  (jià)",["假"],"请假 (qǐngjià) = xin nghỉ. 请假回去休息 = xin nghỉ về nghỉ ngơi."),
+F("27. 张经理，我（___）您不在市里，给您打个电话，问一下您在哪儿。  (pà)",["怕"],"怕 (pà) = sợ, e rằng. “Tôi e giám đốc không ở trong thành phố nên gọi hỏi.” 怕 có bộ 忄 (tâm).")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: toàn cảnh thành phố từ trên cao) Dùng 城市 đặt câu.","城市","上海是一个很大的城市。","城市 = thành phố. 大城市 = thành phố lớn."),
+T("29. (Hình: đôi nam nữ ngồi xem điện thoại ở công viên) Dùng 声音 đặt câu.","声音","手机的声音太小了，我听不清楚。","声音 = âm thanh. 声音大/小 = tiếng to/nhỏ."),
+T("30. (Hình: phòng họp, laptop trên bàn) Dùng 笔记本 (电脑) đặt câu.","笔记本","会议室里有一台笔记本电脑。","笔记本电脑 = laptop. Lượng từ thường dùng: 一台. (笔记本 một mình còn có thể là cuốn vở.)")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 发 · B 怕 · C 为 · D 或者 · E 机会. Nhóm 2 (6-10): A 办法 · B 解决 · C 只能 · D 离开 · E 愿意.",items:[
+M("1. 这是同事们（ ）你准备的礼物。",["A 发","B 怕","C 为","D 或者","E 机会"],2,"为你准备 = chuẩn bị cho bạn. 为 + người + động từ."),
+M("2. 下班以前我得把这封邮件（ ）给大家。",["A 发","B 怕","C 为","D 或者","E 机会"],0,"发邮件给大家 = gửi email cho mọi người. 把 + 邮件 + 发给 + người."),
+M("3. 今天好几个人请假了，我们明天（ ）后天再开会吧。",["A 发","B 怕","C 为","D 或者","E 机会"],3,"明天或者后天 = ngày mai hoặc ngày kia. 或者 dùng trong câu khẳng định để nối các lựa chọn."),
+M("4. 每次开会我都不说话，因为我总是（ ）说错话。",["A 发","B 怕","C 为","D 或者","E 机会"],1,"怕说错话 = sợ nói sai. 怕 + động từ."),
+M("5. 这次去上海开会是个好（ ），你可以多认识一些新同事。",["A 发","B 怕","C 为","D 或者","E 机会"],4,"一个好机会 = một cơ hội tốt. Gặp đồng nghiệp mới là cơ hội."),
+M("6. A：你为什么要（ ）现在的公司？ B：对我来说，多跟家人在一起比工作更重要。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],3,"离开公司 = rời công ty. Lý do: ở bên gia đình quan trọng hơn."),
+M("7. A：工作中遇到不能（ ）的问题，你怎么办？ B：请同事帮忙，多跟他们学习。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],1,"不能解决的问题 = vấn đề không giải quyết được. Rồi nhờ đồng nghiệp giúp."),
+M("8. A：每次遇到问题，他都会帮我们一起想（ ）。 B：所以大家都喜欢和他做朋友。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],0,"一起想办法 = cùng nghĩ cách. 想办法 là cụm cố định."),
+M("9. A：你（ ）去别的城市工作吗？ B：经理已经问过我了，我还没想好呢。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],4,"你愿意…吗 = bạn có muốn/sẵn lòng … không. Hỏi ý nguyện chuyển thành phố làm việc."),
+M("10. A：这么多工作今天做不完了，（ ）明天再说。 B：行，明天我和你一起把这些做完。",["A 办法","B 解决","C 只能","D 离开","E 愿意"],2,"只能明天再说 = đành để mai tính. 只能 = chỉ có thể, đành.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
