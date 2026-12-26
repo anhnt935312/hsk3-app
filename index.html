@@ -239,7 +239,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v16</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v17</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -256,7 +256,7 @@ function vBaiDetail(n){
   $("app").innerHTML=h;
   $("bk").onclick=()=>{curBai=0;vBai()};
   $("rv").onclick=()=>{S.lesson=n;save();Q=[];cur=null;tab="the";go()};
-  $("tp").onclick=()=>{S.lesson=n;save();GQ=[];gw=null;tab="go";go()};
+  $("tp").onclick=()=>{S.lesson=n;save();gw=null;tab="go";go()};
   document.querySelectorAll("[data-sp]").forEach(e=>e.onclick=()=>speak(e.dataset.sp))}
 
 /* ====== TAB 1: ÔN THẺ (giãn cách) ====== */
@@ -290,24 +290,72 @@ function vThe(){
 }
 
 /* ====== TAB 2: LUYỆN GÕ ====== */
-let GQ=[],gw=null,gans=false,gscore={r:0,n:0};
+let gw=null,gans=false,gscore={r:0,n:0};
+/* --- Buổi luyện ngắn: mỗi buổi N từ, lưu trong S.gs --- */
+const GSIZES=[[10,"10"],[15,"15"],[20,"20"],[0,"Tất cả"]];
+function gs(){S.gs=S.gs||{};const g=S.gs;if(g.size===undefined)g.size=15;g.ses=g.ses||{};g.wr=g.wr||{};g.hist=g.hist||{};return g}
+const gKey=()=>sub+"|"+S.lesson;
+function gBuild(words){/* words: mảng từ cho buổi */
+  const g=gs(),k=gKey();g.ses[k]={w:words.map(x=>x[0]),i:0,res:{},fin:0};save();return g.ses[k]}
+function gPick(){
+  const g=gs(),k=gKey(),p=pool(),wr=g.wr[k]||[],h=g.hist[k]||{};
+  const A=shuffle(p.filter(w=>wr.includes(w[0])));
+  const B=p.filter(w=>!wr.includes(w[0])&&!h[w[0]]);
+  const C=p.filter(w=>!wr.includes(w[0])&&h[w[0]]).sort((x,y)=>h[x[0]]-h[y[0]]);
+  let L=[...A,...B,...C];if(g.size)L=L.slice(0,g.size);
+  return shuffle(L)}
+function gSes(){const g=gs(),k=gKey();let s=g.ses[k];
+  if(s){/* bỏ từ không còn trong bài (vd. đã xóa) */const ws=s.w.filter(x=>W.some(y=>y[0]===x));if(ws.length!==s.w.length||!ws.length){s=null}}
+  return s||gBuild(gPick())}
+const gWords=s=>s.w.map(x=>W.find(y=>y[0]===x));
+function gRec(w,ok){const g=gs(),k=gKey(),s=g.ses[k];if(!s)return;s.res[w[0]]=ok?1:0;(g.hist[k]=g.hist[k]||{})[w[0]]=Date.now();save()}
+function gGood(w){good(w,true);gRec(w,true)}
+function gBad(w){bad(w);gRec(w,false)}
+function gFinish(s){const g=gs(),k=gKey();s.fin=1;const wr=new Set(g.wr[k]||[]);
+  s.w.forEach(x=>{if(s.res[x]===0)wr.add(x);else if(s.res[x]===1)wr.delete(x)});g.wr[k]=[...wr];save()}
 function vGo(){
   let h=chips()+`<div class="seg">${[["vh","Việt → Hán"],["hp","Hán → Pinyin"],["tn","Trắc nghiệm"]].map(s=>`<button data-s="${s[0]}" class="${sub===s[0]?"on":""}">${s[1]}</button>`).join("")}</div>`;
   $("app").innerHTML=h+`<div id="gbody"></div>`;bindChips(()=>{gw=null;vGo()});
-  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sub=b.dataset.s;gw=null;gscore={r:0,n:0};vGo()});
-  gNext()}
-function gNext(){
-  if(!GQ.length)GQ=shuffle(pool().slice());gw=GQ.pop();gans=false;gRender()}
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sub=b.dataset.s;gw=null;vGo()});
+  gNext(true)}
+function gSummary(s){
+  const ws=gWords(s),n=ws.length,r=ws.filter(w=>s.res[w[0]]===1).length,bad_=ws.filter(w=>s.res[w[0]]!==1);
+  const g=gs(),left=pool().filter(w=>!(g.hist[gKey()]||{})[w[0]]).length;
+  $("gbody").innerHTML=`<div class="card"><div class="meta center">Hết buổi luyện</div><div class="big center" style="font-size:44px;margin:6px 0">${r}/${n}</div><p class="center meta" style="margin:0 0 8px">${bad_.length?"Còn "+bad_.length+" từ cần luyện lại":"Đúng hết, giỏi lắm! 🎉"}</p>
+  ${bad_.length?`<div style="margin:8px 0">`+bad_.map(w=>`<div class="wrow"><div class="h zh">${w[0]}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`:""}
+  <div class="row">${bad_.length?`<button class="ghost" id="rt">🔁 Luyện lại từ sai (${bad_.length})</button>`:""}<button id="nxs">Buổi tiếp theo →</button></div>
+  <p class="meta center">${left?"Còn "+left+" từ chưa luyện ở phần này.":"Đã luyện hết các từ ở phần này, buổi sau sẽ ôn lại từ cũ."}</p></div>`;
+  window.scrollTo(0,0);
+  $("nxs").onclick=()=>{gBuild(gPick());gw=null;vGo()};
+  if($("rt"))$("rt").onclick=()=>{gBuild(shuffle(bad_.slice()));gw=null;vGo()}}
+function gNext(first){
+  const s=gSes();
+  if(!first){s.i++;save()}
+  /* bỏ qua từ đã trả lời (khi mở lại buổi dở) */
+  while(s.i<s.w.length&&s.res[s.w[s.i]]!==undefined)s.i++;
+  if(s.i>=s.w.length){if(!s.fin)gFinish(s);gSummary(s);return}
+  gw=W.find(y=>y[0]===s.w[s.i]);gans=false;
+  const ws=gWords(s);gscore={r:ws.filter(w=>s.res[w[0]]===1).length,n:Object.keys(s.res).length};
+  gRender()}
+function gBar(){
+  const s=gSes(),n=s.w.length,g=gs(),done=Object.keys(s.res).length,pct=Math.round(done/n*100);
+  return`<div class="card" style="padding:10px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Từ thứ ${Math.min(s.i+1,n)}/${n}</b><span class="meta">Đúng ${gscore.r}/${gscore.n}</span></div>
+  <div style="height:8px;background:#eadfd8;border-radius:4px;margin:8px 0;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--ok,#2f9e5b)"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="meta">Mỗi buổi:</span><span>${GSIZES.map(z=>`<button class="chip ${g.size===z[0]?"on":""}" data-gz="${z[0]}" style="min-height:32px;padding:2px 10px">${z[1]}</button>`).join("")}</span><button class="ghost" id="gend" style="min-height:32px;padding:2px 10px;font-size:13px">Kết thúc buổi</button></div></div>`}
+function gBind(){
+  document.querySelectorAll("[data-gz]").forEach(b=>b.onclick=()=>{const g=gs();g.size=+b.dataset.gz;const s=gSes();
+    if(!Object.keys(s.res).length)gBuild(gPick());save();gw=null;vGo()});
+  const e=$("gend");if(e)e.onclick=()=>{const s=gSes();if(Object.keys(s.res).length){s.i=s.w.length;gFinish(s);gSummary(s)}else{gBuild(gPick());gw=null;vGo()}}}
 function gRender(){
-  const w=gw,b=$("gbody"),sc=`<p class="meta center">Đúng ${gscore.r}/${gscore.n}</p>`;
+  const w=gw,b=$("gbody"),sc="";
   if(sub==="vh"){
     b.innerHTML=`<div class="card"><div class="meta">Gõ chữ Hán cho nghĩa này (${[...w[0]].length} chữ)</div><div class="mean" style="margin:8px 0 2px"><b>${w[2]}</b></div><div class="py">${w[1]}</div>
     <div class="sp"></div><input type="text" id="inp" lang="zh-CN" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Gõ bằng bàn phím tiếng Trung…">
     <div class="row"><button class="ghost" id="skip">Không biết</button><button id="chk">Chấm</button></div><div id="out"></div></div>${sc}
     <p class="meta center">Chưa có bàn phím tiếng Trung? Cài đặt → Cài đặt chung → Bàn phím → Thêm bàn phím mới → Tiếng Trung giản thể (Pinyin).</p>`;
-    const chk=()=>{if(gans)return;const v=$("inp").value.replace(/\s/g,"");if(!v)return;gans=true;gscore.n++;const ok=v===w[0];if(ok){gscore.r++;good(w,true)}else bad(w);result(ok)};
+    const chk=()=>{if(gans)return;const v=$("inp").value.replace(/\s/g,"");if(!v)return;gans=true;gscore.n++;const ok=v===w[0];if(ok){gscore.r++;gGood(w)}else gBad(w);result(ok)};
     $("chk").onclick=()=>gans?gNext():chk();
-    $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;bad(w);result(false)};
+    $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;gBad(w);result(false)};
     function result(ok){$("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"}<span class="zh">${w[0]}</span>Hán Việt: <b>${hvOf(w[0])}</b></div>`;$("chk").textContent="Tiếp →";speak(w[0])}
   }else if(sub==="hp"){
     b.innerHTML=`<div class="card"><div class="meta">Gõ pinyin (có thể ghi số thanh: ni3hao3, hoặc bỏ thanh điệu)</div><div class="big zh ${[...w[0]].length>2?"mid":""}">${w[0]}</div>
@@ -318,23 +366,24 @@ function gRender(){
     const chk=()=>{if(gans)return;const v=$("inp").value;if(!v.trim())return;gans=true;gscore.n++;
       const a=pyNorm(w[1]),u=pyNorm(v);let ok=a.base===u.base,note="";
       if(ok&&u.tones.length){if(u.tones.join()!==a.tones.join()){ok=false;note="Đúng âm nhưng sai thanh điệu."}}else if(ok)note="(Bạn chưa ghi thanh điệu — lần sau thử ghi cả thanh.)";
-      if(ok){gscore.r++;good(w,true)}else bad(w);
+      if(ok){gscore.r++;gGood(w)}else gBad(w);
       $("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"} ${note}<br><b>${w[1]}</b> — ${w[2]}</div>`;$("chk").textContent="Tiếp →";speak(w[0])};
     $("chk").onclick=()=>gans?gNext():chk();
-    $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;bad(w);$("out").innerHTML=`<div class="res bad"><b>${w[1]}</b> — ${w[2]}<br>Hán Việt: ${hvOf(w[0])}</div>`;$("chk").textContent="Tiếp →"};
+    $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;gBad(w);$("out").innerHTML=`<div class="res bad"><b>${w[1]}</b> — ${w[2]}<br>Hán Việt: ${hvOf(w[0])}</div>`;$("chk").textContent="Tiếp →"};
   }else{
     const p=pool(),wr=shuffle(W.filter(x=>x[0]!==w[0]&&[...x[0]].length===[...w[0]].length)).slice(0,3);
     const o=shuffle([w,...(wr.length>=3?wr:wr.concat(shuffle(W.filter(x=>x[0]!==w[0]&&!wr.includes(x))).slice(0,3-wr.length)))]);
     b.innerHTML=`<div class="card center"><div class="meta">Chọn đúng mặt chữ</div><div class="mean" style="margin-top:6px"><b>${w[2]}</b></div><div class="meta">${w[1]}</div>
     <div class="opts">${o.map(x=>`<button class="opt zh" data-w="${x[0]}">${x[0]}</button>`).join("")}</div><div id="out"></div></div>${sc}`;
-    b.querySelectorAll(".opt").forEach(bt=>bt.onclick=()=>{if(gans)return;gans=true;gscore.n++;const ok=bt.dataset.w===w[0];if(ok){gscore.r++;good(w,true)}else bad(w);
+    b.querySelectorAll(".opt").forEach(bt=>bt.onclick=()=>{if(gans)return;gans=true;gscore.n++;const ok=bt.dataset.w===w[0];if(ok){gscore.r++;gGood(w)}else gBad(w);
       b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.w===w[0])x.classList.add("good");else if(x===bt)x.classList.add("wrong")});
       $("out").innerHTML=`<div class="hint">Hán Việt: <b>${hvOf(w[0])}</b></div><div class="row"><button id="nx">Tiếp →</button></div>`;$("nx").onclick=gNext;speak(w[0])})}
+  b.insertAdjacentHTML("afterbegin",gBar());gBind();
   const ip=$("inp");if(ip)ip.focus();
 }
 document.addEventListener("keydown",e=>{
   if(e.key==="Enter"||/^[1-4]$/.test(e.key)){
-    if(!$("gbody")||e.isComposing||e.keyCode===229||e.repeat)return;
+    if(!$("gbody")||$("nxs")||e.isComposing||e.keyCode===229||e.repeat)return;
     if(e.key==="Enter"){e.preventDefault();if(gans)gNext();else if(sub!=="tn"&&$("chk"))$("chk").click()}
     else if(sub==="tn"&&!gans){const o=document.querySelectorAll(".opt")[+e.key-1];if(o){e.preventDefault();o.click()}}
   }
