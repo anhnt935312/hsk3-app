@@ -535,6 +535,65 @@ M("9. A：这里以前是一片草地，现在（ ）了学校和医院。 B：�
 M("10. A：下了一晚上的雪，外面全都（ ）白了。 B：是的，太漂亮了！我是第一次见到这么大的雪，咱们出去看看吧。",["A 刚才","B 关注","C 变成","D 常常","E 变"],4,"变白了 = trở nên trắng. 变 + tính từ + 了; còn 变成 phải đi với danh từ, ở đây theo sau là tính từ 白 nên dùng 变.")
 ]}
 ];
+const MA13=["A 这些都是我去过的地方。","B 谢谢，我很喜欢这位画家。","C 不好意思，可能是糖放多了。","D 好的，没想到天气越来越冷了。","E 当然。我们先坐公交车，然后换地铁。","F 那是张先生和王女士，他们是夫妻。"];
+const MB13=["A 请客","B 感到","C 不同","D 放心","E 鞋","F 来自"];
+EX[13]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("他说的意思你听明（ ）了吗？ Chọn chữ đúng:",["白","自"],0,"“明白” (míngbai) = hiểu. 白 (trắng) chỉ có một nét chấm ở trên. 自 (tự) có thêm một nét ngang ở trên nữa, như 自己, 来自."),
+M("大家好，我来（ ）英国。 Chọn chữ đúng:",["自","白"],0,"“来自” (láizì) = đến từ. 自 có nét ngang thêm trên đầu so với 白. Còn 自行车 = xe đạp."),
+M("“只”trong 一只 (一只大一只小) đọc là gì?",["zhī","zhǐ"],0,"一只 (yì zhī) = một chiếc, một con. Khi 只 là lượng từ thì đọc zhī (thanh 1). Ví dụ: 一只鞋."),
+M("“只”trong 只能 đọc là gì?",["zhī","zhǐ"],1,"只能 (zhǐ néng) = chỉ có thể, đành phải. Khi 只 là phó từ “chỉ” thì đọc zhǐ (thanh 3).")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 请客、做客、客人、邻居、夫妻、丈夫、妻子、老、欢迎、礼物、酒、咖啡、茶、饮料、菜、糖、杯子、盘子、晚会、聊天儿、地图、南方、北方、东方、西方、来自。Gõ chữ Hán vào ô.",items:[
+F("邻居常常来我家跟我（___）。",["聊天儿","聊天"],"跟我聊天儿 = trò chuyện với tôi. 聊天儿 (liáotiānr) là động từ ly hợp: 聊聊天儿."),
+F("欢迎你们来我家（___），快请进。",["做客"],"来我家做客 = đến nhà tôi làm khách. 做客 (zuòkè) = đến thăm nhà người khác."),
+F("谢谢你们来参加我的生日（___）。",["晚会"],"生日晚会 = tiệc sinh nhật buổi tối. Cụm có trong bảng cụm từ: 生日晚会."),
+F("我来自中国（___），那里冬天特别冷。",["北方"],"中国北方 = miền Bắc Trung Quốc. “Mùa đông rất lạnh” hợp với phương Bắc."),
+F("今天我（___），大家多点点儿、多吃点儿，别客气。",["请客"],"今天我请客 = hôm nay tôi mời (tôi trả tiền). 请客 (qǐngkè) = đãi khách; đi với 别客气.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 那边的两个人是谁？",MA13,5,"Hỏi hai người kia là ai → “Đó là ông Trương và bà Vương, họ là vợ chồng.” 夫妻 = vợ chồng."),
+M("12. 你把蛋糕做得太甜了。",MA13,2,"Chê bánh quá ngọt → xin lỗi: “Xin lỗi, có lẽ đường bỏ nhiều.” 糖 = đường."),
+M("13. 你的地图上怎么有这么多红点？",MA13,0,"Hỏi sao bản đồ có nhiều chấm đỏ → “Đây đều là những nơi mình từng đến.” 去过的地方."),
+M("14. 我觉得你们家的这些画太漂亮了。",MA13,1,"Khen những bức tranh đẹp → “Cảm ơn, mình rất thích họa sĩ này.” 画家 = họa sĩ."),
+M("15. 明天有雪，出去的话，就再加一件衣服吧。",MA13,3,"Dặn mai có tuyết thì mặc thêm áo → “Được, không ngờ trời càng lúc càng lạnh.” 没想到… = không ngờ.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 请客 · B 感到 · C 不同 · D 放心 · E 鞋 · F 来自 (E 鞋 không dùng).",items:[
+M("16. 我在比赛中得到了好成绩，（ ）特别快乐。",MB13,1,"感到特别快乐 = cảm thấy đặc biệt vui. 感到 (gǎndào) + tính từ cảm xúc."),
+M("17. 老师，我有一个问题：这两个词有什么（ ）？",MB13,2,"有什么不同 = có gì khác nhau. 不同 (bùtóng) = khác nhau."),
+M("18. 大家好，我（ ）英国，欢迎你们有时间去旅游。",MB13,5,"我来自英国 = tôi đến từ nước Anh. 来自 + nơi chốn."),
+M("19. A：今天我（ ），您想吃什么就点什么。 B：您太客气了，我吃什么都可以。",MB13,0,"今天我请客 = hôm nay tôi mời. “Muốn ăn gì cứ gọi” là câu của người đãi khách."),
+M("20. A：下课后，别忘了把这些书放回办公室去。 B：好的，李老师，您（ ）吧。",MB13,3,"您放心吧 = cô cứ yên tâm. Đáp lại lời dặn đừng quên.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 喂，我才看见您的电话，刚才我去楼下接几位客人，没带手机。您找我有什么事？——他正在做什么？",["A 打电话","B 接客人","C 往楼下走"],0,"Anh đang nghe/gọi lại điện thoại: “我才看见您的电话…您找我有什么事?” Việc đón khách đã xảy ra “刚才” (ban nãy), nên giờ là đang nói chuyện điện thoại → A. (Câu này dễ nhầm.)"),
+M("22. 你写作业以前先复习笔记吗？小安跟你不同，她是遇到不会做的题再看笔记。——小安是怎么做的？",["A 先复习","B 先写作业","C 边看笔记边写作业"],1,"Tiểu An khác bạn: gặp bài không biết làm mới xem ghi chép → làm bài trước, xem ghi chép khi cần → B."),
+M("23. （明天晚上公司有一个晚会，小丽很想参加，但是她找不到合适的衣服，需要买一条新裙子。小丽希望同事明天有时间的话，能和她一起去买，但是同事明天白天要去开会，没有时间去商场，只能和小丽在晚会上见了。）小丽明天做什么？",["A 买衣服","B 去开会","C 和朋友吃饭"],0,"Tiểu Lệ cần mua váy mới; mai cô muốn đi mua cùng đồng nghiệp → ngày mai làm việc: mua quần áo. Người đi họp là đồng nghiệp (B sai)."),
+M("24. （同一段文章）关于同事，可以知道什么？",["A 要去参加晚会","B 没有合适的衣服","C 要跟小丽去买裙子"],0,"“只能和小丽在晚会上见了” → đồng nghiệp sẽ dự tiệc tối. Ban ngày phải họp nên không đi mua cùng (C sai).")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 我下周休假，打算去（___）方旅游。  (nán)",["南"],"南方 (nánfāng) = miền Nam. 南 trông như cái tháp có hai ô bên dưới."),
+F("26. 五个人点四个菜有点儿少，再（___）两个吧。  (jiā)",["加"],"再加两个 = gọi thêm hai món nữa. 加 = thêm, gồm 力 + 口."),
+F("27. 今天是我的生日，这是妈妈送我的生日（___）物。  (lǐ)",["礼"],"礼物 (lǐwù) = quà tặng. 礼 có bộ 礻 (thị: cúng lễ) bên trái.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: gia đình tặng quà cho chủ nhà ở cửa) Dùng 做客 đặt câu.","做客","周末我们去朋友家做客，还带了水果。","做客 = đến chơi nhà làm khách. 去…家做客."),
+T("29. (Hình: người phụ nữ rửa đĩa) Dùng 盘子 đặt câu.","盘子","她在厨房洗盘子。","盘子 = cái đĩa. Lượng từ: 一个盘子. 洗盘子 = rửa đĩa."),
+T("30. (Hình: ba cô gái trò chuyện ở quán cà phê) Dùng 聊天儿 đặt câu.","聊天","她们在咖啡店里一边喝咖啡一边聊天儿。","聊天儿 = trò chuyện. 一边……一边…… = vừa … vừa …")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 加 · B 放 · C 请客 · D 做客 · E 聊天儿. Nhóm 2 (6-10): A 不同 · B 直到 · C 来自 · D 感到 · E 放心. Câu 10: dùng 不同.",items:[
+M("1. 我们一边吃饭一边（ ），时间过得很快。",["A 加","B 放","C 请客","D 做客","E 聊天儿"],4,"一边吃饭一边聊天儿 = vừa ăn vừa trò chuyện. 一边…一边… đi với hai động từ."),
+M("2. 咱们只点了一个鸡肉，再（ ）几个肉菜吧。",["A 加","B 放","C 请客","D 做客","E 聊天儿"],0,"再加几个肉菜 = gọi thêm vài món thịt. 加 = thêm. (Trùng với bài viết chữ 加.)"),
+M("3. 谢谢小王今天（ ），下周你们都去我家，我给大家做饭吃。",["A 加","B 放","C 请客","D 做客","E 聊天儿"],2,"谢谢小王今天请客 = cảm ơn Tiểu Vương hôm nay đãi. Tuần sau mình lại mời cơm → thể hiện sự đáp lễ."),
+M("4. 在南方的一些城市，你去别人家（ ）的时候会先喝茶。",["A 加","B 放","C 请客","D 做客","E 聊天儿"],3,"去别人家做客的时候 = khi đến nhà người khác làm khách. Cụm 去…家做客."),
+M("5. 桌子上（ ）着一些饮料，你们想喝什么就拿，跟在自己家一样。",["A 加","B 放","C 请客","D 做客","E 聊天儿"],1,"桌子上放着饮料 = trên bàn đặt sẵn đồ uống. 放着 = để/đặt (trạng thái kéo dài)."),
+M("6. A：昨天的生日晚会玩得怎么样？ B：玩得太开心了，（ ）十一点我才回家。",["A 不同","B 直到","C 来自","D 感到","E 放心"],1,"直到十一点我才回家 = mãi đến 11 giờ tôi mới về. 直到…才…"),
+M("7. A：你去外国人家做客，会不会（ ）不太习惯？ B：第一次是有一点儿，但是慢慢就习惯了。",["A 不同","B 直到","C 来自","D 感到","E 放心"],3,"会不会感到不太习惯 = có thấy không quen không? 感到 + cảm giác."),
+M("8. A：你的同学们是哪国人？ B：他们都（ ）不同的地方，大家的文化也不一样。",["A 不同","B 直到","C 来自","D 感到","E 放心"],2,"他们都来自不同的地方 = họ đều đến từ những nơi khác nhau. 来自 + 不同的地方."),
+M("9. A：现在你可以（ ）了，吃的喝的都准备好了。 B：我怕他们吃不习惯我做的菜。",["A 不同","B 直到","C 来自","D 感到","E 放心"],4,"你可以放心了 = bây giờ bạn có thể yên tâm rồi. B vẫn còn lo."),
+M("10. A：你们国家过生日和这里过生日有什么（ ）？ B：差不多。我们也是先吃饭，再一起吃蛋糕。",["A 不同","B 直到","C 来自","D 感到","E 放心"],0,"有什么不同 = có gì khác. B đáp “差不多” (gần giống) → hợp với hỏi về sự khác biệt.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
