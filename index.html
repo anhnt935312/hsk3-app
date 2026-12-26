@@ -54,7 +54,7 @@ textarea{font-size:13px;min-height:90px}
 .seg button{flex:1;min-height:40px;padding:8px 4px;font-size:14px;background:transparent;color:var(--muted);border-radius:10px}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + var(--sb))}
-nav button{flex:1;background:transparent;color:var(--muted);min-height:54px;padding:4px;font-size:12px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button{flex:1;background:transparent;color:var(--muted);min-height:54px;padding:4px 2px;font-size:11.5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px}
 nav button i{font-style:normal;font-size:22px}
 nav button.on{color:var(--accent);background:var(--soft)}
 .wrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -67,6 +67,11 @@ nav button.on{color:var(--accent);background:var(--soft)}
 .banner{background:var(--soft);border:1px solid #f5c9b0;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14.5px}
 .banner button{min-height:36px;padding:6px 12px;margin-top:8px;font-size:14px}
 .sp{height:6px}
+.lcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin-bottom:10px;padding:14px}
+.lcard .n{font-size:26px;font-weight:700;color:var(--accent);min-width:38px}
+.lcard.lock{opacity:.5}
+.gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.tip{background:#f2f0ff;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 </style>
 </head>
 <body>
@@ -98,13 +103,62 @@ const W=[
 ["打扫","dǎsǎo","dọn dẹp",3],["搬家","bānjiā","chuyển nhà",3],["办","bàn","làm, xử lý",3],
 ["信用卡","xìnyòngkǎ","thẻ tín dụng",3],["还","huán","trả lại",3],["听说","tīngshuō","nghe nói",3],
 ["银行","yínháng","ngân hàng",3],["才","cái","mới (muộn)",3],["纸","zhǐ","giấy",3],["搬","bān","khiêng, chuyển",3],
-["需要","xūyào","cần",3]
+["需要","xūyào","cần",3],
+["假期","jiàqī","kỳ nghỉ",4],["海","hǎi","biển",4],["草原","cǎoyuán","thảo nguyên",4],["主意","zhǔyi","ý kiến, ý tưởng",4],
+["骑","qí","cưỡi, đạp (xe)",4],["马","mǎ","ngựa",4],["羊","yáng","cừu, dê",4],["月亮","yuèliang","mặt trăng",4],
+["一定","yídìng","nhất định, chắc chắn",4],["刻","kè","15 phút (một khắc)",4],["起飞","qǐfēi","cất cánh",4],
+["宾馆","bīnguǎn","khách sạn",4],["特别","tèbié","đặc biệt; rất",4],["别的","biéde","cái khác, người khác",4],
+["一样","yíyàng","giống nhau",4],["牛","niú","bò",4],["相机","xiàngjī","máy ảnh",4],["欢迎","huānyíng","chào đón",4],
+["司机","sījī","tài xế",4],["晚点","wǎndiǎn","trễ giờ (tàu, xe, máy bay)",4],["久","jiǔ","lâu",4],
+["除了","chúle","ngoài ra, trừ",4],["以外","yǐwài","ngoài, ngoại trừ",4],["先","xiān","trước, trước tiên",4],
+["一直","yìzhí","suốt, luôn",4],["干净","gānjìng","sạch sẽ",4],["满意","mǎnyì","hài lòng",4],
+["总是","zǒngshì","luôn luôn",5],["终于","zhōngyú","cuối cùng thì",5],["爬","pá","leo, trèo",5],["山","shān","núi",5],
+["锻炼","duànliàn","tập thể dục",5],["照","zhào","chụp (ảnh)",5],["鞋","xié","giày",5],["大衣","dàyī","áo khoác dài",5],
+["拍照","pāizhào","chụp ảnh",5],["感兴趣","gǎn xìngqù","hứng thú, quan tâm",5],["照相","zhàoxiàng","chụp ảnh",5],
+["难看","nánkàn","xấu, khó coi",5],["比较","bǐjiào","so sánh; tương đối",5],["水平","shuǐpíng","trình độ",5],
+["太阳","tàiyáng","mặt trời",5],["树","shù","cây",5],["干","gàn","làm",5],["电","diàn","điện",5],
+["收到","shōudào","nhận được",5],["封","fēng","lá (lượng từ cho thư)",5],["邮件","yóujiàn","email",5],
+["难过","nánguò","buồn",5],["哈哈","hāhā","haha (tiếng cười)",5],["音乐","yīnyuè","âm nhạc",5],
+["兴趣","xìngqù","sở thích, hứng thú",5],["会","huì","buổi tụ họp, buổi họp",5],["结束","jiéshù","kết thúc",5],
+["该","gāi","nên, phải (đã đến lúc)",6],["打算","dǎsuàn","dự định",6],["高铁","gāotiě","tàu cao tốc",6],
+["行","xíng","được, ổn",6],["路口","lùkǒu","ngã tư",6],["小心","xiǎoxīn","cẩn thận",6],["迟到","chídào","đến muộn",6],
+["红绿灯","hónglǜdēng","đèn giao thông",6],["后来","hòulái","sau đó, về sau",6],["急","jí","vội, sốt ruột",6],
+["如果","rúguǒ","nếu",6],["以前","yǐqián","trước đây",6],["耳机","ěrjī","tai nghe",6],
+["充电宝","chōngdiànbǎo","sạc dự phòng",6],["常用","chángyòng","thường dùng",6],["越","yuè","càng",6],
+["分开","fēnkāi","tách ra, chia ra",6],["检查","jiǎnchá","kiểm tra",6],["刷","shuā","quẹt, quét",6],
+["检票","jiǎnpiào","soát vé",6],["电梯","diàntī","thang máy",6],["放假","fàngjià","nghỉ lễ, nghỉ học",6],
+["沙发","shāfā","sofa",6],["安静","ānjìng","yên tĩnh",6],["选择","xuǎnzé","lựa chọn",6],["必须","bìxū","phải, bắt buộc",6],
+["北京南站","Běijīng Nán Zhàn","ga Bắc Kinh Nam",6]
 ];
 /* Âm Hán Việt từng chữ (do Claude soạn — có thể sai, báo để sửa) */
-const HV={"以":"dĩ","为":"vi","像":"tượng","长":"trường","身":"thân","高":"cao","米":"mễ","瘦":"sấu","接":"tiếp","行":"hành","李":"lý","丢":"—","箱":"tương","子":"tử","号":"hiệu","码":"mã","好":"hảo","重":"trọng","要":"yếu","着":"trứ","急":"cấp","护":"hộ","照":"chiếu","服":"phục","务":"vụ","台":"đài","应":"ứng","该":"cai","站":"trạm","中":"trung","间":"gian","短":"đoản","头":"đầu","发":"phát","年":"niên","轻":"khinh","现":"hiện","不":"bất","见":"kiến","带":"đới","帮":"bang","助":"trợ","片":"phiến","菜":"thái","单":"đơn","又":"hựu","饿":"ngạ","渴":"khát","客":"khách","气":"khí","饮":"ẩm","料":"liệu","久":"cửu","员":"viên","双":"song","筷":"khoái","勺":"chước","碗":"uyển","马":"mã","上":"thượng","热":"nhiệt","情":"tình","尝":"thường","记":"ký","用":"dụng","鸡":"kê","张":"trương","选":"tuyển","外":"ngoại","卖":"mại","方":"phương","便":"tiện","蛋":"đản","糕":"cao","只":"chỉ","面":"diện","简":"giản","初":"sơ","咱":"—","们":"môn","换":"hoán","房":"phòng","小":"tiểu","区":"khu","环":"hoàn","境":"cảnh","挺":"đĩnh","空":"không","调":"điều","洗":"tẩy","衣":"y","机":"cơ","层":"tầng","花":"hoa","园":"viên","灯":"đăng","关":"quan","冰":"băng","卫":"vệ","生":"sinh","打":"đả","扫":"tảo","搬":"bàn","家":"gia","办":"biện","信":"tín","卡":"tạp","还":"hoàn","听":"thính","说":"thuyết","银":"ngân","行":"hành","才":"tài","纸":"chỉ","需":"nhu"};
+const HV={"以":"dĩ","为":"vi","像":"tượng","长":"trường","身":"thân","高":"cao","米":"mễ","瘦":"sấu","接":"tiếp","行":"hành","李":"lý","丢":"—","箱":"tương","子":"tử","号":"hiệu","码":"mã","好":"hảo","重":"trọng","要":"yếu","着":"trứ","急":"cấp","护":"hộ","照":"chiếu","服":"phục","务":"vụ","台":"đài","应":"ứng","该":"cai","站":"trạm","中":"trung","间":"gian","短":"đoản","头":"đầu","发":"phát","年":"niên","轻":"khinh","现":"hiện","不":"bất","见":"kiến","带":"đới","帮":"bang","助":"trợ","片":"phiến","菜":"thái","单":"đơn","又":"hựu","饿":"ngạ","渴":"khát","客":"khách","气":"khí","饮":"ẩm","料":"liệu","久":"cửu","员":"viên","双":"song","筷":"khoái","勺":"chước","碗":"uyển","马":"mã","上":"thượng","热":"nhiệt","情":"tình","尝":"thường","记":"ký","用":"dụng","鸡":"kê","张":"trương","选":"tuyển","外":"ngoại","卖":"mại","方":"phương","便":"tiện","蛋":"đản","糕":"cao","只":"chỉ","面":"diện","简":"giản","初":"sơ","咱":"—","们":"môn","换":"hoán","房":"phòng","小":"tiểu","区":"khu","环":"hoàn","境":"cảnh","挺":"đĩnh","空":"không","调":"điều","洗":"tẩy","衣":"y","机":"cơ","层":"tầng","花":"hoa","园":"viên","灯":"đăng","关":"quan","冰":"băng","卫":"vệ","生":"sinh","打":"đả","扫":"tảo","搬":"bàn","家":"gia","办":"biện","信":"tín","卡":"tạp","还":"hoàn","听":"thính","说":"thuyết","银":"ngân","行":"hành","才":"tài","纸":"chỉ","需":"nhu","假":"giả","期":"kỳ","海":"hải","草":"thảo","原":"nguyên","主":"chủ","意":"ý","骑":"kỵ","羊":"dương","月":"nguyệt","亮":"lượng","一":"nhất","定":"định","刻":"khắc","起":"khởi","飞":"phi","宾":"tân","馆":"quán","特":"đặc","别":"biệt","的":"đích","样":"dạng","牛":"ngưu","相":"tương","欢":"hoan","迎":"nghênh","司":"tư","晚":"vãn","点":"điểm","除":"trừ","了":"liễu","先":"tiên","直":"trực","净":"tịnh","满":"mãn","总":"tổng","是":"thị","终":"chung","于":"vu","爬":"—","山":"sơn","锻":"đoán","炼":"luyện","鞋":"hài","大":"đại","拍":"phách","感":"cảm","兴":"hứng","趣":"thú","难":"nan","看":"khán","比":"tỉ","较":"giảo","水":"thủy","平":"bình","太":"thái","阳":"dương","树":"thụ","干":"can","电":"điện","收":"thu","到":"đáo","封":"phong","邮":"bưu","件":"kiện","过":"quá","哈":"—","音":"âm","乐":"nhạc","会":"hội","结":"kết","束":"thúc","算":"toán","铁":"thiết","路":"lộ","口":"khẩu","心":"tâm","迟":"trì","红":"hồng","绿":"lục","后":"hậu","来":"lai","如":"như","果":"quả","前":"tiền","耳":"nhĩ","充":"sung","宝":"bảo","常":"thường","越":"việt","分":"phân","开":"khai","检":"kiểm","查":"tra","刷":"loát","票":"phiếu","梯":"thê","放":"phóng","沙":"sa","安":"an","静":"tĩnh","择":"trạch","必":"tất","须":"tu","南":"nam","北":"bắc","京":"kinh"};
 const HVW={"以为":"dĩ vi","好像":"hảo tượng","应该":"ưng cai","服务台":"phục vụ đài"};
 /* Thành phần chữ (để nhớ) */
-const COMP={"还":"bộ 辶 (đi) + 不 (bất)","换":"bộ 扌 (tay) + 奂 (hoán)","搬":"bộ 扌 (tay) + 般 (ban)","办":"力 (sức) + hai chấm: dùng sức làm việc","饿":"bộ 饣 (ăn) + 我 (ngã): ta thiếu ăn","渴":"bộ 氵 (nước) + 曷 (hạt): thiếu nước","瘦":"bộ 疒 (bệnh) + 叟","碗":"bộ 石 (đá) + 宛","筷":"bộ 竹 (tre) + 快 (khoái)","糕":"bộ 米 (gạo) + 羔","鸡":"又 + 鸟 (điểu: chim)","灯":"bộ 火 (lửa) + 丁","冰":"bộ 冫 (băng) + 水 (thủy)","洗":"bộ 氵 (nước) + 先 (tiên)","扫":"bộ 扌 (tay) + 彐","打":"bộ 扌 (tay) + 丁 (đinh)","接":"bộ 扌 (tay) + 妾","护":"bộ 扌 (tay) + 户 (hộ)","简":"bộ 竹 (tre) + 间 (gian)","纸":"bộ 纟 (tơ) + 氏 (thị)","银":"bộ 钅 (kim loại) + 艮","记":"bộ 讠 (lời nói) + 己 (kỷ)","选":"bộ 辶 (đi) + 先 (tiên)","空":"bộ 穴 (hang) + 工 (công)","调":"bộ 讠 (lời nói) + 周 (chu)","层":"尸 + 云 (vân)","咱":"bộ 口 (miệng) + 自 (tự)","们":"bộ 亻 (người) + 门 (môn)","像":"bộ 亻 (người) + 象 (tượng)","饮":"bộ 饣 (ăn) + 欠 (khiếm)","房":"户 (hộ: cửa) + 方 (phương)","挺":"bộ 扌 (tay) + 廷 (đình)","环":"bộ 王 (ngọc) + 不 (bất)","境":"bộ 土 (đất) + 竟 (cánh)","长":"zhǎng = lớn lên / cháng = dài (2 âm!)"};
+const COMP={"还":"bộ 辶 (đi) + 不 (bất)","换":"bộ 扌 (tay) + 奂 (hoán)","搬":"bộ 扌 (tay) + 般 (ban)","办":"力 (sức) + hai chấm: dùng sức làm việc","饿":"bộ 饣 (ăn) + 我 (ngã): ta thiếu ăn","渴":"bộ 氵 (nước) + 曷 (hạt): thiếu nước","瘦":"bộ 疒 (bệnh) + 叟","碗":"bộ 石 (đá) + 宛","筷":"bộ 竹 (tre) + 快 (khoái)","糕":"bộ 米 (gạo) + 羔","鸡":"又 + 鸟 (điểu: chim)","灯":"bộ 火 (lửa) + 丁","冰":"bộ 冫 (băng) + 水 (thủy)","洗":"bộ 氵 (nước) + 先 (tiên)","扫":"bộ 扌 (tay) + 彐","打":"bộ 扌 (tay) + 丁 (đinh)","接":"bộ 扌 (tay) + 妾","护":"bộ 扌 (tay) + 户 (hộ)","简":"bộ 竹 (tre) + 间 (gian)","纸":"bộ 纟 (tơ) + 氏 (thị)","银":"bộ 钅 (kim loại) + 艮","记":"bộ 讠 (lời nói) + 己 (kỷ)","选":"bộ 辶 (đi) + 先 (tiên)","空":"bộ 穴 (hang) + 工 (công)","调":"bộ 讠 (lời nói) + 周 (chu)","层":"尸 + 云 (vân)","咱":"bộ 口 (miệng) + 自 (tự)","们":"bộ 亻 (người) + 门 (môn)","像":"bộ 亻 (người) + 象 (tượng)","饮":"bộ 饣 (ăn) + 欠 (khiếm)","房":"户 (hộ: cửa) + 方 (phương)","挺":"bộ 扌 (tay) + 廷 (đình)","环":"bộ 王 (ngọc) + 不 (bất)","境":"bộ 土 (đất) + 竟 (cánh)","长":"zhǎng = lớn lên / cháng = dài (2 âm!)","骑":"bộ 马 (ngựa) + 奇 (kỳ)","馆":"bộ 饣 (ăn) + 官 (quan)","爬":"爪 (móng vuốt) + 巴 (ba)","锻":"bộ 钅 (kim loại) + 段 (đoạn)","炼":"bộ 火 (lửa) + 东 (đông)","鞋":"bộ 革 (da) + 圭","拍":"bộ 扌 (tay) + 白 (bạch)","树":"bộ 木 (cây) + 对 (đối)","检":"bộ 木 (cây) + 佥","铁":"bộ 钅 (kim loại) + 失 (thất)","迟":"bộ 辶 (đi) + 尺 (xích)","绿":"bộ 纟 (tơ) + 录 (lục)","沙":"bộ 氵 (nước) + 少 (thiểu)","静":"青 (thanh) + 争 (tranh)","梯":"bộ 木 (cây) + 弟 (đệ)","欢":"又 + 欠 (khiếm)","净":"bộ 冫 (băng) + 争 (tranh)","难":"又 + 隹 (chuy)"};
+/* Danh sách 18 bài; "ready" = đã có dữ liệu trong app */
+const LES={1:["我们去机场接你们","Chúng ta ra sân bay đón các bạn"],2:["你们想吃什么就点什么","Các bạn muốn ăn gì thì gọi món đó"],3:["这个小区挺好的","Khu dân cư này khá tốt"],
+4:["这家宾馆跟别的都不一样","Khách sạn này không giống những chỗ khác"],5:["这样的照片才好看","Ảnh thế này mới đẹp"],6:["高铁上还可以点外卖","Trên tàu cao tốc còn có thể gọi đồ ăn"]};
+for(let i=7;i<=18;i++)LES[i]=null;
+/* Phần giảng ngữ pháp: [mẫu câu, giải thích, [[câu Hán, nghĩa Việt],...], mẹo] */
+const GR={
+4:[
+["一……也/都 + 不/没……","Phủ định hoàn toàn: \"không … nào cả / chẳng … chút nào\". Đặt \"一 + lượng từ + danh từ\" trước 也/都, rồi tới 不 hoặc 没. Khi vị ngữ là tính từ thì dùng \"一点儿也/都 + 不/没 + tính từ\".",[["她一件衣服都不想买。","Cô ấy không muốn mua cái áo nào cả."],["我一个中国电影也没看过。","Tôi chưa xem bộ phim Trung Quốc nào."],["我一点儿东西也不想吃。","Tôi chẳng muốn ăn chút gì."],["草原一点儿也不冷。","Thảo nguyên không lạnh chút nào."],["他们一点儿也没着急。","Họ không sốt ruột chút nào."]],"Có 也/都 ở sau là bắt buộc. Thiếu 也/都 thì câu không còn nghĩa \"không … nào cả\"."],
+["A 跟 B 一样(+ tính từ)","So sánh (9): A và B giống nhau. Muốn nói giống ở mặt nào thì thêm tính từ sau 一样. Phủ định: đặt 不 trước 一样, tức \"A 跟 B 不一样\".",[["这个房间跟那个房间一样大。","Căn phòng này to bằng căn phòng kia."],["他买的新手机跟我的一样。","Điện thoại mới anh ấy mua giống của tôi."],["这家宾馆跟别的都不一样。","Khách sạn này không giống những chỗ khác."]],"Người Việt hay nói \"A giống B\". Trong tiếng Trung phải có đủ \"跟\" và \"一样\"."],
+["除了……(以外)，……都/还/也……","Hai cách dùng. (1) Loại trừ: ngoài A ra thì tất cả còn lại đều như nhau, dùng 都. (2) Bổ sung: ngoài A ra còn có thêm B, dùng 还 hoặc 也. 以外 có thể bỏ.",[["除了我以外，大家都在玩手机。","Ngoài tôi ra, mọi người đều đang chơi điện thoại."],["除了这个汉字，别的汉字我都会写。","Trừ chữ này ra, các chữ khác tôi đều biết viết."],["除了这个行李箱以外，还有别的东西吗？","Ngoài chiếc vali này ra còn đồ gì khác không?"],["除了唱歌以外，他也喜欢跳舞。","Ngoài hát ra, anh ấy cũng thích nhảy."]],"Mẹo nhớ: 都 = phần còn lại giống nhau (loại trừ). 还/也 = cộng thêm (bổ sung). Chủ ngữ đứng đầu câu hoặc ngay trước 还/也."]
+],
+5:[
+["Tính từ + 得很","Bổ ngữ mức độ (2): 得很 đặt sau tính từ để nói mức độ rất cao. Dùng nhiều trong văn nói.",[["现在天气好得很。","Bây giờ thời tiết đẹp lắm."],["房间里面热得很。","Trong phòng nóng cực kỳ."],["我觉得爬山累得很。","Tôi thấy leo núi mệt lắm."]],"Không nói \"很好得很\". Đã dùng 得很 thì bỏ 很 phía trước."],
+["Lượng từ lặp lại: 张张 / 个个 / 天天","Lặp lại lượng từ để nhấn mạnh mọi thành viên trong nhóm đều có đặc điểm đó, phía sau thường có 都. Nghĩa giống \"每 + lượng từ\".",[["这些照片张张都非常好看。","Những bức ảnh này tấm nào cũng rất đẹp. (= 每张照片都非常好看)"],["这些苹果个个都很大。","Những quả táo này quả nào cũng to."],["我想出去拍照，但是天天下雨。","Tôi muốn ra ngoài chụp ảnh nhưng ngày nào cũng mưa."]],"Cách nhận: 张张/个个/天天 + 都. Thiếu 都 người bản xứ nghe sẽ thấy thiếu."],
+["Câu tồn hiện (3): nơi chốn + động từ + bổ ngữ + số lượng + người/vật","Diễn tả có người hoặc vật xuất hiện hoặc biến mất ở một nơi. Trật tự: nơi chốn, động từ, bổ ngữ xu hướng hoặc kết quả, (了/过), số lượng, người hoặc vật.",[["后边走过去两个人。","Phía sau có hai người đi qua."],["前面开过来很多车。","Phía trước có rất nhiều xe chạy tới."],["楼上下来了几个人。","Từ trên lầu có mấy người đi xuống."]],"Người/vật xuất hiện nằm CUỐI câu và thường là chưa xác định (hai người, nhiều xe)."],
+["V₁ + 了 …… 就 + V₂","Câu rút gọn: hành động 1 vừa xong thì hành động 2 diễn ra ngay. Nếu hành động 2 cũng đã xảy ra thì cuối câu thêm 了.",[["你听完了音乐会就来我家吃饭。","Nghe xong buổi hòa nhạc thì anh đến nhà tôi ăn cơm."],["我吃了早饭就去学校了。","Tôi ăn sáng xong là đi học luôn."],["昨天我们下了课就回家了。","Hôm qua tan học xong là chúng tôi về nhà."]],"Hai động từ cùng một chủ ngữ, nối bằng 就. Nghĩa Việt: \"…xong là …\"."]
+],
+6:[
+["该……了","Đã đến lúc phải làm một việc gì đó. Hay dùng trong văn nói.",[["咱们该买去上海的票了。","Chúng ta nên mua vé đi Thượng Hải rồi."],["八点了，该上课了。","Tám giờ rồi, đến giờ vào học rồi."],["已经很晚了，我该睡觉了。","Muộn rồi, tôi phải đi ngủ thôi."]],"该 ở đây là \"đến lúc\", khác với 应该 (nên, lẽ ra). Câu kết thúc bằng 了."],
+["如果……，就……","Câu giả thiết: vế đầu (sau 如果) là điều giả sử, vế sau (sau 就) là kết quả. Chủ ngữ của vế sau đặt TRƯỚC 就.",[["如果没走错，二十分钟以前就到了。","Nếu không đi nhầm thì hai mươi phút trước đã đến rồi."],["如果你需要帮忙，就给我打电话。","Nếu bạn cần giúp, hãy gọi điện cho tôi."],["如果有时间，我就去上海玩几天。","Nếu có thời gian, tôi sẽ đi Thượng Hải chơi vài ngày."]],"Sai thường gặp: \"就 + chủ ngữ\". Đúng là \"chủ ngữ + 就\"."],
+["越来越……","Càng ngày càng …, chỉ sự thay đổi theo thời gian. Sau 越来越 là tính từ hoặc động từ tâm lý (喜欢, 想…). Không thêm phó từ mức độ như 很 trước tính từ đó.",[["前面的人越来越多。","Phía trước người càng ngày càng đông."],["我越来越喜欢这里的生活了。","Tôi càng ngày càng thích cuộc sống ở đây."],["她越来越高，也越来越漂亮了。","Cô ấy càng ngày càng cao, cũng càng ngày càng xinh."]],"Không nói \"越来越很多\". Cuối câu thường có 了."]
+]};
+const PLAN=[["Tuần 1","22-27/12","Ôn và lấp chữ Bài 1-3",[1,2,3]],["Tuần 2","29/12-3/1","Bài 4 và Bài 5",[4,5]],["Tuần 3","5-10/1","Bài 6 và ôn Bài 1-6",[6]],["Tuần 4","12-17/1","Bài 7 và Bài 8",[7,8]],["Tuần 5","19-24/1","Bài 9 và Bài 10 (câu 把)",[9,10]],["Tuần 6","26-31/1","Đề thi thử HSK3",[]],["Tuần 7-10","Dự kiến","Bài 11-18, mỗi tuần 2 bài",[11,12,13,14,15,16,17,18]]];
+
 const hvOf=w=>HVW[w]||[...w].map(c=>HV[c]||"?").join(" ");
 const key=w=>w[0];
 
@@ -135,17 +189,42 @@ function pyNorm(s){
 }
 
 /* ====== GIAO DIỆN CHUNG ====== */
-let tab="the",sub="vh";
-const TABS=[["the","📇","Ôn thẻ"],["go","⌨️","Luyện gõ"],["viet","✍️","Viết tay"],["so","📒","Sổ từ"]];
+let tab="bai",sub="vh",curBai=0;
+const TABS=[["bai","📚","Bài học"],["the","📇","Ôn thẻ"],["go","⌨️","Luyện gõ"],["viet","✍️","Viết tay"],["so","📒","Sổ từ"]];
 function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" data-t="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join("");
   $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;go()})}
-function chips(){return`<div class="top">`+[[0,"Tất cả"],[1,"Bài 1"],[2,"Bài 2"],[3,"Bài 3"]].map(l=>`<button class="chip ${S.lesson===l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")+`</div>`}
+const AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b);
+function chips(){return`<div class="top">`+[[0,"Tất cả"],...AV.map(n=>[n,"Bài "+n])].map(l=>`<button class="chip ${S.lesson===l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")+`</div>`}
 function bindChips(f){document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;save();f()})}
-function go(){renderNav();({the:vThe,go:vGo,viet:vViet,so:vSo})[tab]();window.scrollTo(0,0)}
+function go(){renderNav();({bai:vBai,the:vThe,go:vGo,viet:vViet,so:vSo})[tab]();window.scrollTo(0,0)}
 const standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
 function banner(){return(!standalone&&!S.hideBanner)?`<div class="banner">📲 Để dùng như app: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) của Safari → <b>Thêm vào Màn hình chính</b>. Sau đó mở từ biểu tượng HSK3, dùng được cả khi không có mạng.<br><button class="ghost" id="hb">Đã hiểu</button></div>`:""}
 function bindBanner(){const b=$("hb");if(b)b.onclick=()=>{S.hideBanner=1;save();go()}}
 const tach=w=>{const cs=[...w[0]];const rows=cs.map(c=>`<span class="zh" style="font-size:22px">${c}</span> = <b>${HV[c]||"?"}</b>${COMP[c]?` <small style="display:inline;color:var(--muted)">(${COMP[c]})</small>`:""}`);return rows.join("<br>")};
+
+
+/* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
+function vBai(){
+  if(curBai)return vBaiDetail(curBai);
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa 🔒 sẽ được thêm theo từng đợt.</p>`;
+  for(let n=1;n<=18;n++){
+    const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
+    h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
+  h+=`<div class="card"><h1 style="font-size:16px">Lộ trình theo tuần</h1><table>`+PLAN.map(p=>`<tr><td><b>${p[0]}</b><br><span class="meta">${p[1]}</span></td><td>${p[2]}</td></tr>`).join("")+`</table></div>`;
+  $("app").innerHTML=h;bindBanner();
+  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(W.some(w=>w[3]===n)){curBai=n;vBai()}else alert("Bài "+n+" sắp có, đang được thêm.")})}
+function vBaiDetail(n){
+  const ws=W.filter(w=>w[3]===n),L=LES[n],G=GR[n];
+  let h=`<button class="ghost" id="bk" style="min-height:44px;padding:8px 14px;margin-bottom:10px">‹ Danh sách bài</button><h1>Bài ${n}${L?": <span class='zh'>"+L[0]+"</span>":""}</h1>${L?`<p class="meta">${L[1]}</p>`:""}
+  <div class="row" style="margin:0 0 14px"><button id="rv">Ôn thẻ bài này</button><button class="ghost" id="tp">Luyện gõ</button></div>`;
+  if(G){h+=`<h1 style="font-size:17px">Phần giảng ngữ pháp</h1>`+G.map((g,i)=>`<div class="card gp"><h3 class="zh">${i+1}. ${g[0]}</h3><p>${g[1]}</p>`+g[2].map(e=>`<div class="ex" data-sp="${e[0]}"><div class="zh">${e[0]} 🔊</div><div class="meta">${e[1]}</div></div>`).join("")+(g[3]?`<div class="tip">💡 ${g[3]}</div>`:"")+`</div>`).join("")}
+  else h+=`<div class="card"><p class="meta">Phần giảng ngữ pháp Bài ${n} sẽ được chuyển vào đây ở đợt sau. Hiện bạn học từ vựng của bài này trước.</p></div>`;
+  h+=`<h1 style="font-size:17px">Từ vựng (${ws.length})</h1><div class="card" style="padding:4px 16px">`+ws.map(w=>`<div class="wrow" data-sp="${w[0]}"><div class="h zh" style="font-size:26px;min-width:90px">${w[0]}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`;
+  $("app").innerHTML=h;
+  $("bk").onclick=()=>{curBai=0;vBai()};
+  $("rv").onclick=()=>{S.lesson=n;save();Q=[];cur=null;tab="the";go()};
+  $("tp").onclick=()=>{S.lesson=n;save();GQ=[];gw=null;tab="go";go()};
+  document.querySelectorAll("[data-sp]").forEach(e=>e.onclick=()=>speak(e.dataset.sp))}
 
 /* ====== TAB 1: ÔN THẺ (giãn cách) ====== */
 let Q=[],cur=null,fl=false,hv1=false,hv2=false,hinted=false,done=0,free=false;
