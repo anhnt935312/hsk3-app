@@ -594,6 +594,65 @@ M("9. A：现在你可以（ ）了，吃的喝的都准备好了。 B：我怕�
 M("10. A：你们国家过生日和这里过生日有什么（ ）？ B：差不多。我们也是先吃饭，再一起吃蛋糕。",["A 不同","B 直到","C 来自","D 感到","E 放心"],0,"有什么不同 = có gì khác. B đáp “差不多” (gần giống) → hợp với hỏi về sự khác biệt.")
 ]}
 ];
+const MA14=["A 我有一个，不常用，我借给你吧。","B 我也不知道，我有事很早就离开了。","C 我的电脑打不开那个视频，怎么办？","D 我昨天去找了，这几本书都被别人借走了。","E 当然。我们先坐公交车，然后换地铁。","F 一本介绍中国历史和文化的电子书。"];
+const MB14=["A 最好","B 忘记","C 怎么办","D 面前","E 鞋","F 有些"];
+EX[14]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("（ ）说你们要表演一个节目。 Chọn chữ đúng:",["听","诉"],0,"“听说” (tīngshuō) = nghe nói. 听 có bộ 口 (miệng) bên trái. 诉 có bộ 讠 (lời nói) bên trái, dùng trong 告诉."),
+M("老师告（ ）我们明天不上课。 Chọn chữ đúng:",["诉","听"],0,"“告诉” (gàosu) = nói cho biết. 诉 có bộ 讠 (ngôn) bên trái. Còn 听 là nghe (bộ 口)."),
+M("“相”trong 相信 đọc là gì?",["xiāng","xiàng"],0,"相信 (xiāngxìn) = tin tưởng. 相 đọc thanh 1: xiāng khi nghĩa là “lẫn nhau”."),
+M("“相”trong 照相 đọc là gì?",["xiāng","xiàng"],1,"照相 (zhàoxiàng) = chụp ảnh. 相 nghĩa là “ảnh, hình”, đọc thanh 4: xiàng.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 留学生、校长、名人、班级、节、网站、视频、报纸、电子书、词典、字典、图书馆、语言、故事、表演、节目、新年、难听、好听。Gõ chữ Hán vào ô.",items:[
+F("爷爷喜欢每天一边吃早饭，一边读（___）。",["报纸"],"读报纸 = đọc báo. Cụm 读报纸 có trong bảng. Vừa ăn sáng vừa đọc báo."),
+F("李老师上课的时候讲了一个有意思的（___），我们听得很开心。",["故事"],"讲故事 = kể chuyện. Cụm 讲故事 có trong bảng."),
+F("我没看视频，我在看昨天从图书馆网站上借的一本（___）。",["电子书"],"一本电子书 = một cuốn sách điện tử. Mượn từ trang web thư viện nên là sách điện tử."),
+F("今天我只上了一（___）课就回家了。",["节"],"一节课 = một tiết học. 节 (jié) là lượng từ cho tiết học."),
+F("这个节目介绍了一位中国的（___），几乎每个中国人都认识他。",["名人"],"一位名人 = một người nổi tiếng. “Hầu như ai cũng biết” là đặc điểm của người nổi tiếng.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你在看什么呢？",MA14,5,"Hỏi đang xem gì → “Một cuốn sách điện tử giới thiệu lịch sử và văn hóa Trung Quốc.”"),
+M("12. 这本词典太旧了，我想买个电子词典。",MA14,0,"Nói muốn mua từ điển điện tử → “Mình có một cái, ít dùng, cho bạn mượn.” 借给你."),
+M("13. 昨天的新年晚会是几点结束的？",MA14,1,"Hỏi buổi tiệc kết thúc lúc mấy giờ → “Mình cũng không biết, có việc nên rời đi rất sớm.”"),
+M("14. 老师说先看视频，再开始写作业。",MA14,2,"Thầy bảo xem video trước → “Máy tính mình không mở được video đó, làm sao đây?” 打不开 = không mở được."),
+M("15. 你不用去书店，图书馆有这些书。",MA14,3,"Bảo không cần ra hiệu sách, thư viện có → “Hôm qua mình đi tìm rồi, mấy cuốn này đều bị người khác mượn mất.” 被…借走了 (cấu trúc bị động).")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 最好 · B 忘记 · C 怎么办 · D 面前 · E 鞋 · F 有些 (E 鞋 không dùng).",items:[
+M("16. 昨天的作业我（ ）写了，老师会不会不高兴？",MB14,1,"忘记写了 = quên viết (bài). 忘记 (wàngjì) + động từ/tân ngữ."),
+M("17. 来看我们表演节目的人太多了，我们都（ ）紧张。",MB14,5,"有些紧张 = hơi căng thẳng. 有些 + tính từ (mức độ nhẹ, hơi)."),
+M("18. 昨天的晚会上，我第一次在同学们（ ）跳了一个舞。",MB14,3,"在同学们面前 = trước mặt các bạn. 在 + người + 面前."),
+M("19. A：我借的那本书不见了，（ ）？ B：我刚才还看见了，我跟你一块儿去教室里找找。",MB14,2,"“…，怎么办?” = làm sao đây? Sách mất nên lo; B đề nghị cùng đi tìm."),
+M("20. A：我想学好中文，你有什么好办法？ B：你（ ）每天读一会儿中文书，或者看一些中文视频。",MB14,0,"你最好… = tốt nhất bạn nên… Dùng để đưa lời khuyên.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 我们班的新年晚会很有意思，有很多节目。除了同学们表演了节目，老师们也一起跳了一个舞。——关于新年晚会，可以知道什么？",["A 节目不多","B 老师唱歌了","C 晚会有意思"],2,"“新年晚会很有意思” → C. “有很多节目” nên A sai; thầy cô nhảy múa chứ không hát (B sai)."),
+M("22. 我的汉语词典被弟弟拿走了，老师让我们用词典学汉字，我现在不知道怎么办。——他遇到什么问题了？",["A 他不想写作业","B 老师不让用词典","C 词典被弟弟拿走了"],2,"“我的汉语词典被弟弟拿走了” → từ điển bị em lấy đi → C. Thầy bảo dùng từ điển (B sai)."),
+M("23. （我们学校的图书馆很大，有很多种语言的书，中文书是最多的。有的书我们可以借回家看，有的书只能在图书馆里看。现在越来越多的学生喜欢看电子书，所以图书馆的网站上也准备了很多电子书。学生不用来图书馆，在家里打开电脑或者手机就可以借到自己想看的书。）关于图书馆，可以知道：",["A 比较小","B 有不少中文书","C 书都可以借回家"],1,"“中文书是最多的” → có nhiều sách tiếng Trung → B. Thư viện lớn (A sai); “有的书只能在图书馆里看” nên không phải sách nào cũng mượn về (C sai)."),
+M("24. （同一段文章）学生可以怎么借电子书？",["A 去书店借","B 去图书馆借","C 自己在网站上借"],2,"“不用来图书馆，在家里打开电脑或者手机就可以借到” → tự mượn trên website → C.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 老师一直相（___）我们能学好中文。  (xìn)",["信"],"相信 (xiāngxìn) = tin tưởng. 信 gồm 亻 (người) + 言 (lời): lời người đáng tin."),
+F("26. 我很喜欢听妈妈讲我小时候的（___）事。  (gù)",["故"],"故事 (gùshi) = câu chuyện. 故 có 古 + 攵."),
+F("27. 那个女生在电影里表演得特别好，所以她（___）大家记住了。  (bèi)",["被"],"被 (bèi) là chữ bị động: 她被大家记住了 = cô ấy được mọi người nhớ đến. 被 có bộ 衤 (áo).")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: nhóm học sinh cùng học ở thư viện) Dùng 一块儿 đặt câu.","一块儿","我们几个人一块儿在图书馆学习。","一块儿 = cùng nhau (như 一起). 跟…一块儿 + động từ."),
+T("29. (Hình: các diễn viên đứng thành hàng sau buổi diễn) Dùng 最后 đặt câu.","最后","最后，大家一起走上台，向观众表示谢谢。","最后 = cuối cùng. Đứng đầu câu hoặc trước động từ."),
+T("30. (Hình: hai bạn nữ cùng làm bài tập) Dùng 忘记 đặt câu.","忘记","她忘记带笔了，只好向同学借。","忘记 = quên. 忘记 + động từ/tân ngữ: 忘记带笔. 只好 = đành phải.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 故事 · B 最好 · C 有些 · D 一块儿 · E 表演. Nhóm 2 (6-10): A 最后 · B 面前 · C 相信 · D 留学生 · E 忘记.",items:[
+M("1. 你今天看起来（ ）难过，遇到什么问题了？",["A 故事","B 最好","C 有些","D 一块儿","E 表演"],2,"有些难过 = hơi buồn. 有些 + tính từ."),
+M("2. 图书馆的这本书我已经看完了，我很喜欢这个（ ）。",["A 故事","B 最好","C 有些","D 一块儿","E 表演"],0,"喜欢这个故事 = thích câu chuyện này. Sách thường kể chuyện."),
+M("3. 她读不懂中文报纸，你（ ）把那个新闻给她讲一下。",["A 故事","B 最好","C 有些","D 一块儿","E 表演"],1,"你最好… = tốt nhất bạn nên … Đưa lời khuyên về việc giảng tin tức cho cô ấy."),
+M("4. 网站上已经可以看到晚会的视频了，咱们（ ）看吧。",["A 故事","B 最好","C 有些","D 一块儿","E 表演"],3,"咱们一块儿看吧 = chúng ta cùng xem nhé. 一块儿 = cùng nhau."),
+M("5. 她学过（ ），可以跟你们一起准备这个节目。",["A 故事","B 最好","C 有些","D 一块儿","E 表演"],4,"学过表演 = đã học diễn xuất → có thể cùng chuẩn bị tiết mục. 表演 (biǎoyǎn) = biểu diễn."),
+M("6. A：你要（ ）自己，这次一定能比上次更好！ B：谢谢你，我会努力的。",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],2,"你要相信自己 = bạn phải tin vào bản thân. Mẫu quen thuộc cuối bài."),
+M("7. A：我刚才想说什么？突然就（ ）了。 B：你再想想，我们刚才在说运动会的事情。",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],4,"突然就忘记了 = đột nhiên quên mất. B nhắc “nghĩ lại xem, đang nói chuyện hội thao”."),
+M("8. A：你们学校的（ ）多吗？ B：越来越多，今年有三千多人。",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],3,"留学生 (liúxuéshēng) = du học sinh. “三千多人” là số lượng du học sinh."),
+M("9. A：你唱歌唱得那么好听，为什么没参加昨天的晚会？ B：我不喜欢在很多人（ ）表演。",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],1,"在很多人面前表演 = biểu diễn trước nhiều người. 在…面前."),
+M("10. A：这次考试你考得怎么样？ B：我已经很努力了，希望（ ）的成绩能好一些！",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],0,"最后的成绩 = thành tích cuối cùng. Hy vọng điểm tổng kết khá hơn.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
