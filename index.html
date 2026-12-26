@@ -239,7 +239,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v18</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v19</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -375,9 +375,13 @@ function gRender(){
     const o=shuffle([w,...(wr.length>=3?wr:wr.concat(shuffle(W.filter(x=>x[0]!==w[0]&&!wr.includes(x))).slice(0,3-wr.length)))]);
     b.innerHTML=`<div class="card center"><div class="meta">Chọn đúng mặt chữ</div><div class="mean" style="margin-top:6px"><b>${w[2]}</b></div><div class="meta">${w[1]}</div>
     <div class="opts">${o.map(x=>`<button class="opt zh" data-w="${x[0]}">${x[0]}</button>`).join("")}</div><div id="out"></div></div>${sc}`;
-    b.querySelectorAll(".opt").forEach(bt=>bt.onclick=()=>{if(gans)return;gans=true;gscore.n++;const ok=bt.dataset.w===w[0];if(ok){gscore.r++;gGood(w)}else gBad(w);
-      b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.w===w[0])x.classList.add("good");else if(x===bt)x.classList.add("wrong")});
-      $("out").innerHTML=`<div class="hint">Hán Việt: <b>${hvOf(w[0])}</b></div><div class="row"><button id="nx">Tiếp →</button></div>`;$("nx").onclick=gNext;speak(w[0])})}
+    let tried=false;
+    b.querySelectorAll(".opt").forEach(bt=>bt.onclick=()=>{if(gans||bt.disabled)return;const ok=bt.dataset.w===w[0];
+      if(!ok){if(!tried){tried=true;gscore.n++;gBad(w)}bt.disabled=true;bt.classList.add("wrong");return}
+      if(!tried){gscore.n++;gscore.r++;gGood(w)}
+      gans=true;b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.w===w[0])x.classList.add("good")});
+      $("out").innerHTML=`<div class="hint">Hán Việt: <b>${hvOf(w[0])}</b></div><div class="row"><button id="nx">Tiếp →</button></div>`;$("nx").onclick=gNext;speak(w[0]);
+      setTimeout(()=>{if(gw===w&&gans)gNext()},700)})}
   b.insertAdjacentHTML("afterbegin",gBar());gBind();
   const ip=$("inp");if(ip)ip.focus();
 }
