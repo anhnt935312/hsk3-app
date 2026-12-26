@@ -73,7 +73,7 @@ nav button.on{color:var(--accent);background:var(--soft)}
 .gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.tip{background:#f2f0ff;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 
-.tp{cursor:pointer;-webkit-touch-callout:none}
+.tp{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tp i.c{font-style:normal;border-radius:4px}
 .tp i.c:active{background:#ffe2d1}
 #lk{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid var(--accent);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 16px calc(14px + var(--sb));max-height:75vh;overflow:auto;display:none}
@@ -237,7 +237,7 @@ const tach=w=>{const cs=[...w[0]];const rows=cs.map(c=>`<span class="zh" style="
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp.</p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v9</b></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -425,7 +425,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 const refAV=()=>{AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b)};refAV();
 
 go();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}))}
 </script>
 </body>
 </html>
