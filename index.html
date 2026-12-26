@@ -239,7 +239,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v15</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v16</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -306,9 +306,9 @@ function gRender(){
     <div class="row"><button class="ghost" id="skip">Không biết</button><button id="chk">Chấm</button></div><div id="out"></div></div>${sc}
     <p class="meta center">Chưa có bàn phím tiếng Trung? Cài đặt → Cài đặt chung → Bàn phím → Thêm bàn phím mới → Tiếng Trung giản thể (Pinyin).</p>`;
     const chk=()=>{if(gans)return;const v=$("inp").value.replace(/\s/g,"");if(!v)return;gans=true;gscore.n++;const ok=v===w[0];if(ok){gscore.r++;good(w,true)}else bad(w);result(ok)};
-    $("chk").onclick=()=>gans?gNext():chk();$("inp").onkeydown=e=>{if(e.key==="Enter")$("chk").click()};
+    $("chk").onclick=()=>gans?gNext():chk();
     $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;bad(w);result(false)};
-    function result(ok){$("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"}<span class="zh">${w[0]}</span>Hán Việt: <b>${hvOf(w[0])}</b></div>`;$("chk").textContent="Tiếp →";$("inp").blur();speak(w[0])}
+    function result(ok){$("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"}<span class="zh">${w[0]}</span>Hán Việt: <b>${hvOf(w[0])}</b></div>`;$("chk").textContent="Tiếp →";speak(w[0])}
   }else if(sub==="hp"){
     b.innerHTML=`<div class="card"><div class="meta">Gõ pinyin (có thể ghi số thanh: ni3hao3, hoặc bỏ thanh điệu)</div><div class="big zh ${[...w[0]].length>2?"mid":""}">${w[0]}</div>
     <div class="center"><button class="ghost" id="h" style="min-height:44px;padding:8px 16px">💡 Âm Hán Việt</button></div><div id="hh"></div><div class="sp"></div>
@@ -319,8 +319,8 @@ function gRender(){
       const a=pyNorm(w[1]),u=pyNorm(v);let ok=a.base===u.base,note="";
       if(ok&&u.tones.length){if(u.tones.join()!==a.tones.join()){ok=false;note="Đúng âm nhưng sai thanh điệu."}}else if(ok)note="(Bạn chưa ghi thanh điệu — lần sau thử ghi cả thanh.)";
       if(ok){gscore.r++;good(w,true)}else bad(w);
-      $("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"} ${note}<br><b>${w[1]}</b> — ${w[2]}</div>`;$("chk").textContent="Tiếp →";$("inp").blur();speak(w[0])};
-    $("chk").onclick=()=>gans?gNext():chk();$("inp").onkeydown=e=>{if(e.key==="Enter")$("chk").click()};
+      $("out").innerHTML=`<div class="res ${ok?"good":"bad"}">${ok?"✓ Đúng!":"✗ Chưa đúng"} ${note}<br><b>${w[1]}</b> — ${w[2]}</div>`;$("chk").textContent="Tiếp →";speak(w[0])};
+    $("chk").onclick=()=>gans?gNext():chk();
     $("skip").onclick=()=>{if(gans)return;gans=true;gscore.n++;bad(w);$("out").innerHTML=`<div class="res bad"><b>${w[1]}</b> — ${w[2]}<br>Hán Việt: ${hvOf(w[0])}</div>`;$("chk").textContent="Tiếp →"};
   }else{
     const p=pool(),wr=shuffle(W.filter(x=>x[0]!==w[0]&&[...x[0]].length===[...w[0]].length)).slice(0,3);
@@ -330,7 +330,15 @@ function gRender(){
     b.querySelectorAll(".opt").forEach(bt=>bt.onclick=()=>{if(gans)return;gans=true;gscore.n++;const ok=bt.dataset.w===w[0];if(ok){gscore.r++;good(w,true)}else bad(w);
       b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.w===w[0])x.classList.add("good");else if(x===bt)x.classList.add("wrong")});
       $("out").innerHTML=`<div class="hint">Hán Việt: <b>${hvOf(w[0])}</b></div><div class="row"><button id="nx">Tiếp →</button></div>`;$("nx").onclick=gNext;speak(w[0])})}
+  const ip=$("inp");if(ip)ip.focus();
 }
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||/^[1-4]$/.test(e.key)){
+    if(!$("gbody")||e.isComposing||e.keyCode===229||e.repeat)return;
+    if(e.key==="Enter"){e.preventDefault();if(gans)gNext();else if(sub!=="tn"&&$("chk"))$("chk").click()}
+    else if(sub==="tn"&&!gans){const o=document.querySelectorAll(".opt")[+e.key-1];if(o){e.preventDefault();o.click()}}
+  }
+});
 
 /* ====== TAB 3: VIẾT TAY ====== */
 let vw=null,vstep=1,vInk=null;
