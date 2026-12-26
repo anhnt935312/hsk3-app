@@ -239,7 +239,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v17</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Bài khóa (课文) chưa có trong app, mới có từ vựng và giảng ngữ pháp. <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v18</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -292,8 +292,8 @@ function vThe(){
 /* ====== TAB 2: LUYỆN GÕ ====== */
 let gw=null,gans=false,gscore={r:0,n:0};
 /* --- Buổi luyện ngắn: mỗi buổi N từ, lưu trong S.gs --- */
-const GSIZES=[[10,"10"],[15,"15"],[20,"20"],[0,"Tất cả"]];
-function gs(){S.gs=S.gs||{};const g=S.gs;if(g.size===undefined)g.size=15;g.ses=g.ses||{};g.wr=g.wr||{};g.hist=g.hist||{};return g}
+const GSIZES=[[0,"Cả bài"],[10,"10"],[15,"15"],[20,"20"]];
+function gs(){S.gs=S.gs||{};const g=S.gs;if(g.size===undefined||g.v!==2){g.size=0;g.v=2}g.ses=g.ses||{};g.wr=g.wr||{};g.hist=g.hist||{};return g}
 const gKey=()=>sub+"|"+S.lesson;
 function gBuild(words){/* words: mảng từ cho buổi */
   const g=gs(),k=gKey();g.ses[k]={w:words.map(x=>x[0]),i:0,res:{},fin:0};save();return g.ses[k]}
@@ -341,7 +341,7 @@ function gBar(){
   const s=gSes(),n=s.w.length,g=gs(),done=Object.keys(s.res).length,pct=Math.round(done/n*100);
   return`<div class="card" style="padding:10px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Từ thứ ${Math.min(s.i+1,n)}/${n}</b><span class="meta">Đúng ${gscore.r}/${gscore.n}</span></div>
   <div style="height:8px;background:#eadfd8;border-radius:4px;margin:8px 0;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--ok,#2f9e5b)"></div></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="meta">Mỗi buổi:</span><span>${GSIZES.map(z=>`<button class="chip ${g.size===z[0]?"on":""}" data-gz="${z[0]}" style="min-height:32px;padding:2px 10px">${z[1]}</button>`).join("")}</span><button class="ghost" id="gend" style="min-height:32px;padding:2px 10px;font-size:13px">Kết thúc buổi</button></div></div>`}
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="meta">Số từ mỗi vòng:</span><span>${GSIZES.map(z=>`<button class="chip ${g.size===z[0]?"on":""}" data-gz="${z[0]}" style="min-height:32px;padding:2px 10px">${z[1]}</button>`).join("")}</span><button class="ghost" id="gend" style="min-height:32px;padding:2px 10px;font-size:13px">Kết thúc buổi</button></div></div>`}
 function gBind(){
   document.querySelectorAll("[data-gz]").forEach(b=>b.onclick=()=>{const g=gs();g.size=+b.dataset.gz;const s=gSes();
     if(!Object.keys(s.res).length)gBuild(gPick());save();gw=null;vGo()});
