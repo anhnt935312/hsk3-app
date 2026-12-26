@@ -1,5 +1,10 @@
 /* BÀI TẬP (chấm đúng/sai + chữa). Đáp án do máy soạn, có thể sai. */
 const EX={};
+/* trợ giúp soạn đề */
+const M=(q,o,a,w)=>({type:"mc",q,o,a,w}),F=(q,a,w)=>({type:"fill",q,a,w}),T=(q,key,model,w)=>({type:"sent",q,key,model,w});
+const MA=["A 不好意思，我的没电了。","B 我要去旅游，你呢？","C 这里不好看，我们去那边吧。","D 不好意思，我在听音乐，没听见。","E 当然。我们先坐公交车，然后换地铁。","F 除了爬山以外，别的我都不喜欢。"];
+const MB=["A 总是","B 兴趣","C 锻炼","D 照相","E 鞋","F 难过"];
+
 EX[4]=[
 {t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
 {type:"mc",q:"飞机票我（ ）经买好了。 Chọn chữ đúng:",o:["已","己"],a:0,w:"“已经” (yǐjīng) = đã, rồi. Chữ 已 có nét cuối khép kín ở trên. Còn 己 (jǐ) hở phía trên và chỉ gặp trong 自己 (tự mình)."},
@@ -56,6 +61,64 @@ EX[4]=[
 {type:"mc",q:"8. A：除了要买几个纸箱，还买（ ）东西吗？ B：没有了，谢谢你帮我买。",o:["A 一直","B 一样","C 一定","D 欢迎","E 别的"],a:4,w:"还买别的东西吗 = còn mua đồ khác nữa không. 别的 + 东西."},
 {type:"mc",q:"9. A：喂，小李，这边天气不好，我们还没起飞呢。 B：没关系，我会（ ）在机场等您。",o:["A 一直","B 一样","C 一定","D 欢迎","E 别的"],a:0,w:"一直在机场等您 = cứ chờ ở sân bay suốt (cho tới khi anh đến)."},
 {type:"mc",q:"10. A：行李准备好了，你看看还需要带什么东西？ B：（ ）别忘了带护照。",o:["A 一直","B 一样","C 一定","D 欢迎","E 别的"],a:2,w:"一定别忘了 = nhất định đừng quên. 一定 nhấn mạnh lời dặn."}
+]}
+];
+
+EX[5]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("今天是一个大（ ）天。 Chọn chữ đúng:",["晴","情"],0,"“晴天” = trời nắng. 晴 có bộ 日 (mặt trời) bên trái. 情 có bộ 忄 (tâm) bên trái, nghĩa là tình cảm."),
+M("这个服务员很热（ ）。 Chọn chữ đúng:",["情","晴"],0,"“热情” = nhiệt tình. 情 có bộ 忄 (tâm/lòng): chuyện của tình cảm. Nhớ: 日 → 晴天, 忄 → 热情."),
+M("“乐”trong 快乐 đọc là gì?",["lè","yuè"],0,"快乐 (kuàilè) = vui vẻ, 乐 đọc lè. Câu: 她看起来快乐得很。"),
+M("“乐”trong 音乐 đọc là gì?",["lè","yuè"],1,"音乐 (yīnyuè) = âm nhạc, 乐 đọc yuè. Tương tự 音乐会 (yīnyuèhuì) = buổi hòa nhạc.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 爬、山、锻炼、运动、音乐、音乐会、电视、电影、照、照片、拍照、照相、相机、信、邮件、电话、写、收到、打、封。Gõ chữ Hán vào ô.",items:[
+F("（___）没电了，只能用手机拍照了。",["相机"],"Không có điện nên chỉ dùng điện thoại chụp ảnh → thứ hết pin ở đây là 相机 (máy ảnh)."),
+F("今天天气好，我们一起去（___）山吧。",["爬"],"Leo núi là 爬山 (pá shān). 爬 = leo, trèo."),
+F("外面出太阳了，我出去（___）几张照片。",["拍"],"拍照片 = chụp ảnh (拍 + 照片). 拍 là động từ “chụp, vỗ”. Cũng nói 拍张照."),
+F("你喜欢听音乐吗？我有两张（___）的票。",["音乐会"],"Vé thì là vé của buổi hòa nhạc: 音乐会的票. Hỏi “thích nghe nhạc không?” rồi mời đi nghe hòa nhạc."),
+F("我收到了两（___）邮件——公司的和银行的。",["封"],"Lượng từ của thư/email là 封: 一封信, 一封邮件.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你对什么运动感兴趣？",MA,5,"Hỏi “bạn hứng thú với môn thể thao nào?” → “Ngoài leo núi ra, các môn khác tôi đều không thích.” (除了…以外 = ngoài … ra)"),
+M("12. 你站在树前面，我给你拍张照。",MA,2,"Người chụp ảnh bảo đứng trước cây. Đáp lại: “Chỗ này không đẹp, mình qua bên kia đi.” (đang bàn chuyện chọn chỗ chụp)"),
+M("13. 我能用你的手机打个电话吗？",MA,0,"Mượn điện thoại gọi → “Xin lỗi, điện thoại của tôi hết pin rồi.” (没电了 = hết điện/pin)"),
+M("14. 终于考完了，你假期要做什么？",MA,1,"Hỏi kế hoạch kỳ nghỉ → “Tôi sẽ đi du lịch, còn bạn?”"),
+M("15. 你在房间里干什么呢？我叫你好几次了。",MA,3,"Gọi nhiều lần không nghe → “Xin lỗi, mình đang nghe nhạc nên không nghe thấy.” (没听见 = không nghe thấy)")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 总是 · B 兴趣 · C 锻炼 · D 照相 · E 鞋 · F 难过 (mỗi từ dùng một lần, E 鞋 không dùng).",items:[
+M("16. 假期我们要去海边玩，你有没有（ ）一起去？",MB,1,"“有没有兴趣” = có hứng thú không? 兴趣 (xìngqù) là danh từ nên đứng sau 有."),
+M("17. 很久没有（ ）身体了，今天我要出去运动运动。",MB,2,"锻炼身体 (duànliàn shēntǐ) = rèn luyện thân thể. Vế sau nói đi vận động, hợp nghĩa."),
+M("18. 前面走过来几个人，我去问问他们能不能帮我们（ ）。",MB,3,"帮我们照相 = giúp chúng tôi chụp ảnh. 照相 = chụp ảnh (động từ + tân ngữ), sau 帮我们 để ở cuối câu."),
+M("19. A：你怎么了？看起来有点儿（ ）。 B：今天的考试我考得不太好。",MB,5,"Thi không tốt nên buồn → 难过 (nánguò) = buồn, khó chịu trong lòng."),
+M("20. A：你怎么（ ）吃外卖？ B：我这几天忙得很，没有时间自己做饭。",MB,0,"总是 = luôn luôn, lúc nào cũng. “Sao bạn lúc nào cũng ăn đồ giao?” – vì bận không có thời gian nấu.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 这些大衣件件都非常好看，我都想买，但一看多少钱，就一件也不想买了。——他为什么不想买大衣？",["A 很难看","B 太贵了","C 不需要"],1,"“一看多少钱，就一件也不想买了” = vừa xem giá là chẳng muốn mua cái nào → vì đắt. Áo thì “非常好看” nên không phải A."),
+M("22. 我送给小白一张音乐会的票，她收到票特别高兴。她告诉我，她对音乐非常感兴趣，明年读大学时要学音乐。——关于小白，可以知道什么？",["A 喜欢音乐","B 正在学习音乐","C 买了音乐会的票"],0,"“对音乐非常感兴趣” = rất hứng thú với âm nhạc → thích nhạc. B sai vì “明年…要学” (năm sau mới học). C sai vì vé là người kể tặng."),
+M("23. （上个星期六，我和姐姐一起去爬山，还照了很多照片，有站在树下的，还有坐在地上的。我们想比较一下拍照水平，所以回到家就让妈妈在电脑上看我们的照片，妈妈觉得我照的照片比姐姐的好看，姐姐听了有点儿难过。）他和姐姐没有做什么？",["A 爬山","B 拍照","C 玩电脑"],2,"Hai chị em có leo núi (A), có chụp ảnh (B). Máy tính chỉ để mẹ xem ảnh, họ không chơi máy tính → C."),
+M("24. （同一段文章）妈妈：",["A 也去爬山了","B 照了很多照片","C 觉得他照的照片好"],2,"“妈妈觉得我照的照片比姐姐的好看” = mẹ thấy ảnh của em chụp đẹp hơn → C. Người đi leo núi và chụp là hai chị em, không phải mẹ.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 你看，太（___）出来了，天气很好，咱们出去走走吧。  (yáng)",["阳"],"太阳 (tàiyáng) = mặt trời. 阳 có bộ 阝 (phụ) bên trái + 日 bên phải."),
+F("26. 在这里，你可以爬（___），也可以去海里游泳。  (shān)",["山"],"爬山 = leo núi. 山 là hình ba ngọn núi."),
+F("27. 今天我（___）到了姐姐的邮件，她告诉了我很多大学里的事情。  (shōu)",["收"],"收到 (shōudào) = nhận được. 收到邮件 = nhận được email.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: hai người chạy bộ trong công viên mùa thu) Dùng 锻炼 đặt câu.","锻炼","他们每天早上在公园里锻炼身体。","锻炼身体 = rèn luyện sức khỏe. Thường đi với 身体."),
+T("29. (Hình: đám đông xem hòa nhạc, vỗ tay) Dùng 结束 đặt câu.","结束","音乐会结束了，大家都很开心。","结束 = kết thúc. Mẫu: 会/课/电影 + 结束了."),
+T("30. (Hình: cô gái chụp ảnh tháp Eiffel) Dùng 拍照 đặt câu.","拍照","她在铁塔前面拍照。","拍照 = chụp ảnh. Có thể tách: 拍张照.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 照 · B 干 · C 水平 · D 难看 · E 收到. Nhóm 2 (6-10): A 结束 · B 总是 · C 终于 · D 感兴趣 · E 比较.",items:[
+M("1. 他的拍照（ ）比我高多了。",["A 照","B 干","C 水平","D 难看","E 收到"],2,"拍照水平 = trình độ chụp ảnh. “水平比我高” = trình độ cao hơn tôi."),
+M("2. 我（ ）了一封学校的邮件。",["A 照","B 干","C 水平","D 难看","E 收到"],4,"收到了一封邮件 = nhận được một email. Có 一封 + 邮件 nên dùng 收到."),
+M("3. 明天又是星期天，我不知道应该（ ）什么。",["A 照","B 干","C 水平","D 难看","E 收到"],1,"干什么 = làm gì. 干 (gàn) = làm. “不知道应该干什么” = không biết nên làm gì."),
+M("4. 我还没准备好呢，我看着你的时候你再（ ）。",["A 照","B 干","C 水平","D 难看","E 收到"],0,"Khi tôi nhìn bạn rồi bạn hãy chụp → 再照 (rồi hãy chụp). 照 = chụp, cùng nghĩa 照相."),
+M("5. 我觉得前两张照片好看，第三张有点儿（ ），你选前两张吧。",["A 照","B 干","C 水平","D 难看","E 收到"],3,"Hai tấm đầu đẹp, tấm thứ ba thì 难看 (xấu). 有点儿 + từ chê, nên chọn 难看."),
+M("6. A：他们的飞机到了吗？ B：（ ）到了，晚点了五个小时。",["A 结束","B 总是","C 终于","D 感兴趣","E 比较"],2,"终于 = cuối cùng thì (sau chờ đợi lâu). Máy bay trễ 5 tiếng, “cuối cùng cũng tới”."),
+M("7. A：为什么我照的照片（ ）不好看？ B：我姐姐会拍照，我让她教教你。",["A 结束","B 总是","C 终于","D 感兴趣","E 比较"],1,"总是不好看 = lúc nào cũng không đẹp. 总是 diễn tả thói quen lặp lại."),
+M("8. A：喂，你在哪儿？怎么没接电话？ B：我在看电影呢，还有十分钟就（ ）了。",["A 结束","B 总是","C 终于","D 感兴趣","E 比较"],0,"还有十分钟就结束了 = còn mười phút nữa là hết (phim). 结束 = kết thúc."),
+M("9. A：假期我想去北京，也想去上海，不知道怎么选。 B：我帮你（ ）一下。",["A 结束","B 总是","C 终于","D 感兴趣","E 比较"],4,"比较一下 = so sánh một chút. Hai nơi cần chọn nên nhờ so sánh. 动词 + 一下."),
+M("10. A：我有两张音乐会的票，咱们一起去吧。 B：我对音乐不（ ）。家月喜欢，你问问她。",["A 结束","B 总是","C 终于","D 感兴趣","E 比较"],3,"对……感兴趣 = hứng thú với …. “对音乐不感兴趣” = không hứng thú với âm nhạc, nên bảo hỏi người thích.")
 ]}
 ];
 
