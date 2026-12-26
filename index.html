@@ -70,7 +70,7 @@ nav button.on{color:var(--accent);background:var(--soft)}
 .lcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin-bottom:10px;padding:14px}
 .lcard .n{font-size:26px;font-weight:700;color:var(--accent);min-width:38px}
 .lcard.lock{opacity:.5}
-.gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.pyl{display:none;color:var(--accent);font-size:16px;margin:2px 0}.pr.warn{background:#fff6e5;border-radius:10px;padding:8px 10px;margin-top:6px}.pr.warn .x{color:#c26a00}.exb{display:flex;gap:8px;margin-top:6px}.exb button{min-height:38px;padding:6px 12px;font-size:14px}.exb button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}.pr{margin-top:6px;border-radius:12px;font-size:15px}.pr:empty{display:none}.pr.good,.pr.bad{padding:10px 12px}.pr .g{color:var(--ok);font-weight:700}.pr .x{color:var(--bad);font-weight:700}
+.gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.pyl{display:none;color:var(--accent);font-size:16px;margin:2px 0}.kl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 24px;padding:12px 0}.kl .pr{grid-column:1/-1}.kl .kzh .zh{font-size:22px;line-height:1.6}.kl .kside .exb{margin-top:0;flex-wrap:wrap}.kl .kside .pyl{margin-top:6px}.kl .kside .vi{margin-top:6px;color:#444}@media(min-width:820px){#app.wide{max-width:1040px}#app.wide .kl{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;border-bottom:1px solid var(--line)}#app.wide .kl .kzh .zh{font-size:26px}}.pr.warn{background:#fff6e5;border-radius:10px;padding:8px 10px;margin-top:6px}.pr.warn .x{color:#c26a00}.exb{display:flex;gap:8px;margin-top:6px}.exb button{min-height:38px;padding:6px 12px;font-size:14px}.exb button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}.pr{margin-top:6px;border-radius:12px;font-size:15px}.pr:empty{display:none}.pr.good,.pr.bad{padding:10px 12px}.pr .g{color:var(--ok);font-weight:700}.pr .x{color:var(--bad);font-weight:700}
 .seg{display:flex;gap:8px;margin:0 0 14px}.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:16px}.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}.spk{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}.vi{display:none;margin:4px 0}input.cz{font-family:inherit;font-size:20px;border:0;border-bottom:2px solid var(--accent);background:#fff7f1;text-align:center;padding:2px 2px;margin:0 2px;border-radius:6px 6px 0 0;min-width:44px}input.cz.ok{background:#e3f6e6;border-color:#2e9e4f}input.cz.bad{background:#fde6e3;border-color:#d64533}.qi{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-family:inherit}.tip{background:#f2f0ff;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 
@@ -231,7 +231,7 @@ function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]
 let AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b);
 function chips(){return`<div class="top">`+[[0,"Tất cả"],...AV.map(n=>[n,n===99?"Từ đã lưu":"Bài "+n])].map(l=>`<button class="chip ${S.lesson===l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")+`</div>`}
 function bindChips(f){document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;save();f()})}
-function go(){renderNav();({bai:vBai,the:vThe,go:vGo,viet:vViet,so:vSo})[tab]();window.scrollTo(0,0)}
+function go(){renderNav();$("app").classList.remove("wide");({bai:vBai,the:vThe,go:vGo,viet:vViet,so:vSo})[tab]();window.scrollTo(0,0)}
 const standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
 function banner(){return(!standalone&&!S.hideBanner)?`<div class="banner">📲 Để dùng như app: bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) của Safari → <b>Thêm vào Màn hình chính</b>. Sau đó mở từ biểu tượng HSK3, dùng được cả khi không có mạng.<br><button class="ghost" id="hb">Đã hiểu</button></div>`:""}
 function bindBanner(){const b=$("hb");if(b)b.onclick=()=>{S.hideBanner=1;save();go()}}
@@ -242,7 +242,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v54</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v55</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -263,10 +263,10 @@ function vBaiDetail(n){
   else h+=`<div class="card"><p class="meta">Phần giảng ngữ pháp Bài ${n} sẽ được chuyển vào đây ở đợt sau. Hiện bạn học từ vựng của bài này trước.</p></div>`;
   h+=`<h1 style="font-size:17px">Từ vựng (${ws.length})</h1><div class="card" style="padding:4px 16px">`+ws.map(w=>`<div class="wrow" data-sp="${w[0]}"><div class="h zh tp" style="font-size:26px;min-width:90px">${zx(w[0])}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`;
   }
-  $("app").innerHTML=h;
+  $("app").innerHTML=h;$("app").classList.toggle("wide",!!kkMode);
   document.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{bdTab=b.dataset.bd;vBaiDetail(n);window.scrollTo(0,0)});
   if(exMode)exBind(n);if(kkMode)kkBind(n);
-  $("bk").onclick=()=>{curBai=0;vBai()};
+  $("bk").onclick=()=>{curBai=0;$("app").classList.remove("wide");vBai()};
   $("rv").onclick=()=>{S.lesson=n;save();Q=[];cur=null;tab="the";go()};
   $("tp").onclick=()=>{S.lesson=n;save();gw=null;tab="go";go()};
   if(!kkMode&&!exMode)document.querySelectorAll("[data-sp]").forEach(e=>e.onclick=()=>speak(e.dataset.sp))}
@@ -286,8 +286,7 @@ function kkHtml(n){
       if(cz){const hints=[];zhH=kkBlanks(n,l[1]).map(p=>{if(!p[0])return zx(p[1]);blanksN++;const d=D.get(p[1]);hints.push(`<b>${hints.length+1}</b>. ${d?d[1]:""}`);return`<input class="cz" data-a="${p[1]}" placeholder="${hints.length}" size="${Math.max(2,p[1].length*2)}" style="width:${Math.max(2.6,p[1].length*1.5+1.4)}em" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">`}).join("");
         if(hints.length)zhH+=`<div class="meta" style="margin-top:3px">${hints.join(" · ")}</div>`}
       else zhH=zx(l[1]);
-      h+=`<div class="ex kl" data-sp="${l[1]}">${l[0]?`<span class="spk">${l[0]}</span>`:""}<div class="zh ${cz?"":"tp"}">${zhH}</div><div class="pyl" ${kkS.py?'style="display:block"':""}>${PK[l[1]]||""}</div><div class="vi" ${kkS.tr?'style="display:block"':""}>${l[2]}</div>
-      <div class="exb"><button class="ghost" data-pyb>${kkS.py?"Ẩn":"Hiện"} pinyin</button><button class="ghost" data-vib>${kkS.tr?"Ẩn":"Xem"} dịch</button><button class="ghost" data-spk>🔊</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`});
+      h+=`<div class="ex kl" data-sp="${l[1]}"><div class="kzh">${l[0]?`<span class="spk">${l[0]}</span>`:""}<div class="zh ${cz?"":"tp"}">${zhH}</div></div><div class="kside"><div class="exb"><button class="ghost" data-spk title="Nghe">🔊</button><button class="ghost" data-mic>🎤 Đọc thử</button><button class="ghost" data-pyb>${kkS.py?"Ẩn":"Hiện"} pinyin</button><button class="ghost" data-vib>${kkS.tr?"Ẩn":"Xem"} dịch</button></div><div class="pyl" ${kkS.py?'style="display:block"':""}>${PK[l[1]]||""}</div><div class="vi" ${kkS.tr?'style="display:block"':""}>${l[2]}</div></div><div class="pr"></div></div>`});
     if(cz&&blanksN)h+=`<div class="row" style="margin-top:10px"><button data-chk="${ti}">Kiểm tra</button><button class="ghost" data-ans="${ti}">Xem đáp án</button></div><div class="meta" id="cs${ti}"></div>`;
     if(t.qa&&t.qa.length){h+=`<h3 style="margin:16px 0 4px;font-size:16px">Trả lời câu hỏi (gõ bằng chữ Hán)</h3>`+t.qa.map((q,qi)=>`<div class="ex"><div class="zh tp" style="font-size:19px">${zx(q[0])}</div><input class="qi" placeholder="Gõ câu trả lời…" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button data-qc="${ti}-${qi}">Kiểm tra</button><button class="ghost" data-qa="${ti}-${qi}">Xem đáp án</button></div><div class="qres" id="qr${ti}-${qi}"></div><div class="hint zh tp" id="qa${ti}-${qi}" style="display:none">${zx(q[1])}<div class="meta" style="font-family:inherit">${q[2]}</div></div></div>`).join("")}
     h+=`</div>`});
