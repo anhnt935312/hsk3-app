@@ -653,6 +653,65 @@ M("9. A：你唱歌唱得那么好听，为什么没参加昨天的晚会？ B�
 M("10. A：这次考试你考得怎么样？ B：我已经很努力了，希望（ ）的成绩能好一些！",["A 最后","B 面前","C 相信","D 留学生","E 忘记"],0,"最后的成绩 = thành tích cuối cùng. Hy vọng điểm tổng kết khá hơn.")
 ]}
 ];
+const MA15=["A 对，我去过中国十个以上的城市。","B 我不太了解他，只跟他见过几次。","C 我知道有一位老人很了解那里。","D 不是的，昨晚看足球比赛，睡得太晚了。","E 当然。我们先坐公交车，然后换地铁。","F 我明天要去南京旅游，把它放到朋友家了。"];
+const MB15=["A 了解","B 游客","C 根据","D 遇见","E 鞋","F 附近"];
+EX[15]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("我还有很多时间，不（ ）干不完。 Chọn chữ đúng:",["怕","拍"],0,"“不怕” (bú pà) = không sợ. 怕 có bộ 忄 (tâm/lòng) bên trái: sợ là cảm xúc. 拍 có bộ 扌 (tay): vỗ, chụp."),
+M("你能帮我们（ ）张照吗？ Chọn chữ đúng:",["拍","怕"],0,"“拍照” (pāizhào) = chụp ảnh. 拍 có bộ 扌 (tay) vì dùng tay bấm máy. Nhớ: 怕 (忄 sợ) khác 拍 (扌 chụp, vỗ)."),
+M("“了”trong 为了 đọc là gì?",["le","liǎo"],0,"为了 (wèile) = để, vì. 了 đọc nhẹ le khi là trợ từ hay một phần của từ như 为了, 好了."),
+M("“了”trong 了解 đọc là gì?",["le","liǎo"],1,"了解 (liǎojiě) = hiểu rõ, tìm hiểu. 了 đọc liǎo (thanh 3) trong 了解, và cả trong 吃不了, 干不了.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 小区、附近、马路、经过、公园、路边、东、南、西、北、西南、东北、东南、旅游、游客、景点、外地、山、河、海、黄河、南京、有名、草地。Gõ chữ Hán vào ô.",items:[
+F("黄河是中国一条（___）的大河。",["有名"],"一条有名的大河 = một con sông lớn nổi tiếng. 有名 (yǒumíng) = nổi tiếng."),
+F("你过（___）后再走200米就到了。",["马路"],"过马路 = băng qua đường (cụm trong bảng). Qua đường rồi đi tiếp 200 mét."),
+F("听说你去南京了？你去了哪些（___）？",["景点"],"去了哪些景点 = đã đến những điểm tham quan nào. 景点 (jǐngdiǎn) = danh lam, điểm đến."),
+F("你看，前面是绿绿的（___），我们过去坐一会儿吧。",["草地"],"绿绿的草地 = bãi cỏ xanh mướt. Có thể ngồi nghỉ trên cỏ."),
+F("我住的小区（___）有好几家超市，买东西方便极了。",["附近"],"小区附近 = gần khu dân cư. 附近 (fùjìn) = lân cận, gần.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你和小王的关系怎么样？",MA15,1,"Hỏi quan hệ với Tiểu Vương → “Mình không hiểu rõ anh ấy lắm, chỉ gặp vài lần.” 了解 (liǎojiě) = hiểu rõ."),
+M("12. 你平时也是十点多才起床吗？",MA15,3,"Hỏi ngày thường cũng 10 giờ mới dậy à? → “Không phải, tối qua xem bóng đá nên ngủ quá muộn.”"),
+M("13. 听说你对中国文化特别感兴趣？",MA15,0,"Nghe nói bạn rất quan tâm văn hóa Trung Quốc → “Đúng, mình đã đến hơn mười thành phố ở Trung Quốc.” 十个以上 = từ mười trở lên."),
+M("14. 我记得你养了一条狗，怎么不见了？",MA15,5,"Hỏi sao không thấy con chó → “Mai mình đi Nam Kinh du lịch, gửi nó ở nhà bạn rồi.” 把它放到朋友家了."),
+M("15. 我想找个人给我讲讲那个城市的历史。",MA15,2,"Muốn tìm người kể về lịch sử thành phố đó → “Mình biết có một cụ già rất hiểu nơi đó.” 位 = vị (lượng từ người).")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 了解 · B 游客 · C 根据 · D 遇见 · E 鞋 · F 附近 (E 鞋 không dùng).",items:[
+M("16. 大家可以（ ）自己的需要选择要买的东西。",MB15,2,"根据自己的需要 = dựa theo nhu cầu của mình. 根据 + danh từ + 选择/做…"),
+M("17. 这些（ ）不一会儿就把要送人的礼物买好了。",MB15,1,"这些游客 = những du khách này. Họ mua xong quà tặng rất nhanh. 游客 (yóukè)."),
+M("18. 我家（ ）有个公园，我经常去公园的草地上看书。",MB15,5,"我家附近 = gần nhà tôi. 附近有个公园 = gần đó có công viên."),
+M("19. A：你（ ）黄河的历史吗？ B：当然，我们上课的时候学过。",MB15,0,"你了解黄河的历史吗 = bạn có hiểu về lịch sử sông Hoàng Hà không? B: “Tất nhiên, học trên lớp rồi.”"),
+M("20. A：你今天怎么回来这么晚？ B：我在路上（ ）了一个老朋友，跟他聊了好久。",MB15,3,"在路上遇见了一个老朋友 = gặp một người bạn cũ trên đường. 遇见 (yùjiàn) = tình cờ gặp.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 你看课文的时候别着急，一段一段地看，一个词一个词地看，一定能看懂的。——看课文的时候应该怎么做？",["A 慢慢看","B 越看越快","C 边写边看"],0,"“别着急，一段一段地看，一个词一个词地看” = đừng vội, đọc từng đoạn từng từ → đọc chậm → A."),
+M("22. 他爸爸是音乐学校的校长，妈妈是有名的音乐老师，可是他对音乐没什么兴趣。他想以后做个医生，帮助那些生病的人。——他以后想做什么工作？",["A 校长","B 医生","C 音乐老师"],1,"“他想以后做个医生” → muốn làm bác sĩ. Bố là hiệu trưởng, mẹ là cô giáo âm nhạc nhưng cậu không có hứng với âm nhạc."),
+M("23. （我每天都刷牙，而且每次都刷三分钟以上，可是没想到还是牙疼。可能是因为最近一段时间，我吃了太多甜的东西。以后我应该少吃点儿甜的，有时间还要再去医院检查一下。）他为什么会牙疼？",["A 不是每天刷牙","B 吃了太多甜的","C 刷牙时间太短了"],1,"“可能是因为…我吃了太多甜的东西” → ăn quá nhiều đồ ngọt → B. Ngày nào anh cũng đánh răng, mỗi lần hơn 3 phút (A, C sai)."),
+M("24. （同一段文章）他要做什么？",["A 多刷牙","B 少吃东西","C 去医院检查"],2,"“有时间还要再去医院检查一下” → sẽ đi bệnh viện khám. Anh định ăn ít đồ ngọt, không phải ăn ít nói chung (B sai).")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 这（___）时间，我一直住在朋友家里。  (duàn)",["段"],"这段时间 = khoảng thời gian này. 段 (duàn) là lượng từ cho đoạn, khoảng."),
+F("26. 中国银行在（___）路的北边还是南边？  (mǎ)",["马"],"马路 (mǎlù) = đường lớn. 马 = con ngựa."),
+F("27. 我家门前有一条小（___），我常去游泳。  (hé)",["河"],"一条小河 = một con sông nhỏ. 河 có bộ 氵 (nước) bên trái. 黄河 = Hoàng Hà.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: hai chàng trai ngồi ăn và trò chuyện) Dùng 聊 đặt câu.","聊","他们一边吃东西，一边聊天儿。","聊 = trò chuyện. 聊天儿, 聊聊 + chủ đề. 一边…一边… = vừa … vừa …"),
+T("29. (Hình: ba cô gái mua sắm, xách nhiều túi) Dùng 经过 đặt câu.","经过","她们经过一家商店，进去买了不少东西。","经过 = đi ngang qua, đi qua. 经过 + địa điểm."),
+T("30. (Hình: bố mẹ đón con tan học) Dùng 放学 đặt câu.","放学","放学后，爸爸妈妈来接孩子回家。","放学 = tan học. 放学后/放学以后 = sau khi tan học.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 段 · B 养 · C 外地 · D 遇见 · E 有名. Nhóm 2 (6-10): A 了解 · B 经过 · C 可是 · D 根据 · E 平时.",items:[
+M("1. 我爷爷喜欢（ ）花，他家有很多漂亮的花。",["A 段","B 养","C 外地","D 遇见","E 有名"],1,"养花 = trồng hoa, nuôi hoa. 养 còn dùng: 养狗, 养猫."),
+M("2. 昨天我在公园（ ）了一位老朋友，聊了很久。",["A 段","B 养","C 外地","D 遇见","E 有名"],3,"遇见了一位老朋友 = tình cờ gặp một người bạn cũ. 一位 + người."),
+M("3. 他是从（ ）来的，还不太习惯这里的天气。",["A 段","B 养","C 外地","D 遇见","E 有名"],2,"从外地来的 = từ nơi khác đến. 外地 = tỉnh/thành khác, ngoại tỉnh."),
+M("4. 这家饭馆在我们城市很（ ），很多人都来这里吃饭。",["A 段","B 养","C 外地","D 遇见","E 有名"],4,"很有名 = rất nổi tiếng. Vì nổi tiếng nên nhiều người đến ăn."),
+M("5. 这本书我已经看了一（ ）时间了，越看越觉得有意思。",["A 段","B 养","C 外地","D 遇见","E 有名"],0,"一段时间 = một khoảng thời gian. 段 là lượng từ."),
+M("6. A：这家饭馆很有名，咱们去尝尝吧！ B：今天是假期，人一定很多，（ ）人少的时候再去吧。",["A 了解","B 经过","C 可是","D 根据","E 平时"],4,"平时人少的时候再去 = lúc ngày thường ít người hãy đi. 平时 = ngày thường."),
+M("7. A：公园有两个门，咱们进哪个门？ B：进东门吧，进去以后会（ ）一条很漂亮的小河。",["A 了解","B 经过","C 可是","D 根据","E 平时"],1,"会经过一条小河 = sẽ đi ngang qua một con sông nhỏ. 经过 + địa điểm."),
+M("8. A：我早就想去南京旅游了，（ ）一直没时间去。 B：有机会咱们一起去。",["A 了解","B 经过","C 可是","D 根据","E 平时"],2,"早就想去…，可是一直没时间 = từ lâu đã muốn đi, nhưng mãi không có thời gian. 可是 = nhưng."),
+M("9. A：我选什么课好呢？ B：你可以（ ）自己的兴趣来选择。",["A 了解","B 经过","C 可是","D 根据","E 平时"],3,"根据自己的兴趣 = dựa theo sở thích của bản thân. 根据 + danh từ."),
+M("10. A：你对这座城市（ ）多少？ B：我只知道这里有很多好吃的，别的还不太清楚。",["A 了解","B 经过","C 可是","D 根据","E 平时"],0,"你对…了解多少 = bạn hiểu về … bao nhiêu? 对 + đối tượng + 了解.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
