@@ -122,6 +122,65 @@ M("10. A：我有两张音乐会的票，咱们一起去吧。 B：我对音乐�
 ]}
 ];
 
+const MA6=["A 好的，我会慢慢开的。","B 妈妈说她要带我去海边。","C 不会，从这儿走过去只要十分钟。","D 爸爸让我晚上九点以前必须回家。","E 当然。我们先坐公交车，然后换地铁。","F 从这儿往前走，到了第一个路口，往右走就是。"];
+const MB6=["A 选择","B 高铁","C 小心","D 电梯","E 鞋","F 检票"];
+EX[6]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("小（ ），前面有车！ Chọn chữ đúng:",["心","必"],0,"“小心” (xiǎoxīn) = cẩn thận. 心 là trái tim, chỉ có một chấm và nét móc. 必 có thêm nét xiên gạt ở trên, chỉ gặp trong 必须."),
+M("这个工作今天（ ）须做完。 Chọn chữ đúng:",["必","心"],0,"“必须” (bìxū) = nhất định phải. Chữ 必 có nét gạt xiên cắt ngang qua giữa. Phân biệt: 小心 (心) khác 必须 (必)."),
+M("“过”trong 去过 (如果你去过北京) đọc là gì?",["guo (âm nhẹ)","guò"],0,"Sau động từ, 过 chỉ “đã từng” và đọc nhẹ guo: 去过 (qùguo) = đã từng đi."),
+M("“过”trong 难过 đọc là gì?",["guo (âm nhẹ)","guò"],1,"难过 (nánguò) = buồn, khó chịu. Ở đây 过 là một phần của từ, đọc đủ thanh 4: guò.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 飞机、高铁、火车、地铁、汽车、出租车、公交车、自行车、走路、车站、机场、机票、起飞、晚点、检票、路上、路、路口、红绿灯、等、刷、东、南、西、北。Gõ chữ Hán vào ô.",items:[
+F("他们的火车（___）了，咱们还要再等两个小时。",["晚点"],"火车晚点 = tàu trễ giờ, nên “phải đợi thêm hai tiếng”."),
+F("现在都晚上十点多了，路上的（___）还这么多。",["汽车","车"],"路上的汽车 = xe ô tô trên đường. 汽车 (qìchē) dùng cho xe hơi; lượng từ là 辆."),
+F("如果你不想坐飞机，咱们就坐（___），也很快就能到。",["高铁"],"Thay cho máy bay mà vẫn nhanh → 高铁 (gāotiě) = tàu cao tốc. Tựa bài: 高铁上还可以点外卖."),
+F("我已经到机场了，还有一个多小时，飞机就（___）了。",["起飞"],"飞机起飞 = máy bay cất cánh. 就…了 = sắp …"),
+F("请您往前开，我们在路口等（___），马上就能过去了。",["红绿灯"],"等红绿灯 = đợi đèn giao thông. 红绿灯 (hónglǜdēng) = đèn đỏ xanh.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 就要放假了，你打算做什么？",MA6,1,"Hỏi dự định kỳ nghỉ → “Mẹ nói sẽ đưa mình đi biển.” 打算 = dự định."),
+M("12. 下雪了，你路上一定要小心。",MA6,0,"Dặn đi đường cẩn thận → đáp “Được, tôi sẽ lái chậm thôi.” (慢慢开 = lái từ từ)"),
+M("13. 不好意思，请问地铁站怎么走？",MA6,5,"Hỏi đường → chỉ đường: “Từ đây đi thẳng, đến ngã tư đầu tiên thì rẽ phải là tới.” 往 + hướng + 走 = đi về phía…"),
+M("14. 你一直看手表，有什么急事吗？",MA6,3,"Hỏi sao cứ xem đồng hồ → đáp lý do: “Bố bảo mình phải về nhà trước 9 giờ tối.” 必须 = phải."),
+M("15. 还有30分钟电影就开始了，咱们会迟到吗？",MA6,2,"Hỏi “có bị muộn không?” → “Không đâu, đi bộ từ đây chỉ mất 10 phút.” 不会 trả lời cho 会…吗.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 选择 · B 高铁 · C 小心 · D 电梯 · E 鞋 · F 检票 (E 鞋 không dùng).",items:[
+M("16. 该（ ）了。拿好票，我们现在就过去吧。",MB6,5,"该检票了 = đến giờ soát vé rồi. Cầm vé, đi qua cổng soát vé."),
+M("17. 路上（ ）点儿，到了那儿就给我打电话。",MB6,2,"路上小心点儿 = đi đường cẩn thận nhé. 小心 + 点儿 là câu dặn dò quen thuộc."),
+M("18. 你可以（ ）这家宾馆，就在火车站旁边，方便得很。",MB6,0,"选择这家宾馆 = chọn khách sạn này. 选择 (xuǎnzé) = chọn, lựa chọn."),
+M("19. A：你怎么还没到？大家都在等你。 B：不好意思，我已经到楼下了，马上就坐（ ）上去。",MB6,3,"Đã ở dưới tòa nhà, “ngồi … đi lên” → 坐电梯 (đi thang máy) lên."),
+M("20. A：我们这次旅游还坐（ ），怎么样？ B：行，又快又舒服，也比坐飞机方便。",MB6,1,"“Vừa nhanh vừa thoải mái, tiện hơn máy bay” → 高铁. Quen thuộc với bài này.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 我爱人对现在住的房子比较满意。房子虽然不大，但很干净，也很安静，住着很舒服。——他现在的房子怎么样？",["A 很大","B 很舒服","C 不太安静"],1,"“房子虽然不大” → không lớn (A sai); “也很安静” → yên tĩnh (C sai); “住着很舒服” → ở rất thoải mái → B."),
+M("22. 乐乐，你从酒店出来后往西走，到第一个红绿灯再往北走，就能看到咖啡馆了，我就在那儿等你。——他在哪儿等乐乐？",["A 酒店","B 咖啡馆","C 红绿灯路口"],1,"Câu cuối: “我就在那儿等你” (“那儿” = quán cà phê). Khách sạn và đèn giao thông chỉ là mốc chỉ đường."),
+M("23. （明天我是这么打算的：如果天气好，咱们就去爬山，在外面拍拍照、吃吃东西。这几天天气越来越热了，咱们早点儿去，下午就回来。如果明天下雨，咱们就在家里看电影吧。）如果明天不下雨，他打算做什么？",["A 去外面爬山","B 在家看电影","C 去超市买东西"],0,"Không mưa nghĩa là trời tốt → “咱们就去爬山，在外面拍拍照、吃吃东西”. Ở nhà xem phim là kế hoạch khi mưa."),
+M("24. （同一段文章）他为什么想下午回来？",["A 天气热","B 下午会下雨","C 想看个电影"],0,"“这几天天气越来越热了，咱们早点儿去，下午就回来” = thời tiết ngày càng nóng nên đi sớm, chiều về. 越来越 = càng ngày càng.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 你用（___）机听音乐吧，我要学习了。  (ěr)",["耳"],"耳机 (ěrjī) = tai nghe. 耳 = tai."),
+F("26. （___）果您想换本书，就告诉我，我帮您拿。  (rú)",["如"],"如果 (rúguǒ) = nếu. 如果……就…… = nếu … thì …"),
+F("27. 你再检（___）一下，护照和机票都带好了吗？  (chá)",["查"],"检查 (jiǎnchá) = kiểm tra. 查 có bộ 木 ở trên và 日…一 ở dưới.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: mọi người chen chúc trong thang máy) Dùng 电梯 đặt câu.","电梯","电梯里人太多了，我们坐下一个吧。","坐电梯 = đi thang máy. 电梯里 = trong thang máy."),
+T("29. (Hình: người đàn ông uống cà phê, dùng laptop trong quán yên tĩnh) Dùng 安静 đặt câu.","安静","这家咖啡馆很安静，我喜欢在这儿工作。","安静 = yên tĩnh. 很安静 / 不安静."),
+T("30. (Hình: bác sĩ khám mắt cho một cô gái) Dùng 检查 đặt câu.","检查","医生正在检查她的眼睛。","检查 = kiểm tra, khám. 检查身体 = khám sức khỏe, 检查护照 = kiểm tra hộ chiếu.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 该 · B 刷 · C 急 · D 后来 · E 以前. Nhóm 2 (6-10): A 选择 · B 检查 · C 小心 · D 必须 · E 打算.",items:[
+M("1. 我没带钱，可以（ ）信用卡吗？",["A 该","B 刷","C 急","D 后来","E 以前"],1,"刷信用卡 = quẹt thẻ tín dụng. 刷 (shuā) = quẹt, cọ, cũng dùng cho 刷护照."),
+M("2. 不用太早，星期五（ ）买票就可以。",["A 该","B 刷","C 急","D 后来","E 以前"],4,"星期五以前 = trước thứ Sáu. 以前 đứng sau mốc thời gian nghĩa là “trước …”."),
+M("3. 飞机马上就要起飞了，你的手机（ ）关机了。",["A 该","B 刷","C 急","D 后来","E 以前"],0,"该……了 = đến lúc phải … rồi. 该关机了 = đến lúc tắt máy rồi."),
+M("4. 前面的路口人很多，你开慢一点儿，别（ ）。",["A 该","B 刷","C 急","D 后来","E 以前"],2,"别急 = đừng vội. Ngã tư đông người nên lái chậm, đừng vội."),
+M("5. 她开始的时候说要来，（ ）打电话说不来了。",["A 该","B 刷","C 急","D 后来","E 以前"],3,"后来 = sau đó (kể lại chuyện đã xảy ra): lúc đầu nói đến, sau đó gọi báo không đến."),
+M("6. A：你一个人开车，路上要（ ）。 B：好的，谢谢。",["A 选择","B 检查","C 小心","D 必须","E 打算"],2,"路上要小心 = đi đường phải cẩn thận. Lời dặn quen thuộc."),
+M("7. A：马上就要出门了，你再（ ）一下，护照什么的都带了吧？ B：都带了，放在包里了。",["A 选择","B 检查","C 小心","D 必须","E 打算"],1,"再检查一下 = kiểm tra lại một chút. 动词 + 一下 = làm thử/qua một chút."),
+M("8. A：明天晚上六点的火车，你几点出门？ B：我（ ）四点半出门，晚一点儿也没关系。",["A 选择","B 检查","C 小心","D 必须","E 打算"],4,"我打算四点半出门 = tôi dự định 4 rưỡi ra khỏi nhà. 打算 + động từ."),
+M("9. A：坐高铁四个多小时，坐飞机两个小时，你想坐什么？ B：高铁站比机场近多了，我还是想（ ）高铁。",["A 选择","B 检查","C 小心","D 必须","E 打算"],0,"选择高铁 = chọn tàu cao tốc, vì ga gần hơn sân bay nhiều."),
+M("10. A：我能坐在你旁边吗？ B：不行，咱们的票是分开的，你（ ）坐在前面。",["A 选择","B 检查","C 小心","D 必须","E 打算"],3,"Vé tách nhau nên “bạn phải ngồi ở phía trước” → 必须 = bắt buộc phải.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
