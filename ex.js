@@ -358,6 +358,65 @@ M("9. A：（ ）我爸爸的影响，我十几岁就开始打网球了。 B：�
 M("10. A：我听说你参加了学校的运动会？ B：是的。虽然没有（ ）很好的成绩，但是我认识了很多新朋友。",["A 只是","B 几乎","C 主要","D 得到","E 受"],3,"没有得到很好的成绩 = không đạt thành tích tốt. 得到 (dédào) = đạt được.")
 ]}
 ];
+const MA10=["A 我想在出国前提高我的水平。","B 好主意。在数学上我帮你，历史上你多帮帮我。","C 你把它写在本子上，每天写几遍就记住了。","D 他现在就在办公室，咱们一起去吧。","E 当然。我们先坐公交车，然后换地铁。","F 对。我读三年级，她读二年级。"];
+const MB10=["A 差","B 要求","C 当然","D 遇到","E 鞋","F 清楚"];
+EX[10]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("他每天早上都锻（ ）身体。 Chọn chữ đúng:",["炼","练"],0,"“锻炼” (duànliàn) = rèn luyện cơ thể. 炼 có bộ 火 (lửa) bên trái: rèn như luyện kim loại trong lửa. 练 có bộ 纟 (sợi tơ): luyện tập."),
+M("这本书上还有几个（ ）习。 Chọn chữ đúng:",["练","炼"],0,"“练习” (liànxí) = bài tập, luyện tập. 练 có bộ 纟 (sợi tơ, học dần dần như dệt tơ). Nhớ: 锻炼 (炼) khác 练习 (练)."),
+M("“要”trong 要求 đọc là gì?",["yāo","yào"],0,"要求 (yāoqiú) = yêu cầu. Ở đây 要 đọc thanh 1: yāo (nghĩa “đòi hỏi”)."),
+M("“要”trong 需要 đọc là gì?",["yāo","yào"],1,"需要 (xūyào) = cần. 要 đọc thanh 4: yào (như 想要, 要去). Chỉ 要求 mới đọc yāo.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 课本、课文、笔记、铅笔、纸、页、作业、句子、黑板、办公室、年级、历史、数学、外语、中文、体育、音乐、认真、努力、差、清楚、难、明白、考试、成绩、提高、要求、复习、讲、读、遍。Gõ chữ Hán vào ô.",items:[
+F("我女儿七岁，今年上小学二（___）。",["年级"],"上小学二年级 = học lớp 2 tiểu học. 年级 (niánjí) = khối lớp."),
+F("你把名字写在历史（___）上吧。",["课本"],"写在历史课本上 = viết vào sách giáo khoa lịch sử. 课本 (kèběn) = sách giáo khoa."),
+F("明天考试，一定要带护照和笔，还可以带几张（___）。",["纸"],"带笔、带几张纸 = mang bút và mấy tờ giấy. 张 là lượng từ đi với 纸."),
+F("这几个月他的学习（___）提高了很多。",["成绩"],"成绩提高 = thành tích học tập tăng lên. 提高 (tígāo) = nâng cao."),
+F("这本书太好看了，我想再读一（___）。",["遍"],"读一遍 = đọc một lượt. 遍 (biàn) là lượng từ chỉ số lần làm từ đầu đến cuối.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 我有几个问题想问李老师，不知道什么时间合适。",MA10,3,"Hỏi thời gian hợp lý để gặp thầy Lý → “Thầy ấy bây giờ đang ở văn phòng, mình cùng đi nhé.” 办公室 = văn phòng."),
+M("12. 你为什么每天用这么多时间学外语？",MA10,0,"Hỏi lý do học ngoại ngữ → “Tôi muốn nâng cao trình độ trước khi ra nước ngoài.” 提高水平."),
+M("13. 你和妹妹在一个学校读书吗？",MA10,5,"Hỏi có học cùng trường không → “Đúng. Mình học lớp ba, em học lớp hai.” 读三年级 = học năm thứ ba."),
+M("14. 我总是忘了这个字怎么写。",MA10,2,"Than quên cách viết chữ → khuyên “Bạn viết vào vở, mỗi ngày viết vài lượt là nhớ.” 写几遍."),
+M("15. 马上就要考试了，咱们一起复习吧。",MA10,1,"Rủ ôn thi chung → “Ý hay! Toán mình giúp bạn, môn lịch sử bạn giúp mình nhiều nhé.” 在…上 = về mặt …")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 差 · B 要求 · C 当然 · D 遇到 · E 鞋 · F 清楚 (E 鞋 không dùng).",items:[
+M("16. 我昨天在学校门口（ ）了以前的体育老师。",MB10,3,"遇到了以前的老师 = tình cờ gặp thầy cũ. 遇到 (yùdào) = gặp phải, gặp."),
+M("17. 他这次考试考得很（ ），因为没认真复习。",MB10,0,"考得很差 = thi rất kém. Lý do “không ôn cẩn thận”. 差 (chà) = kém."),
+M("18. 我在教室外面，听不（ ）老师说什么。",MB10,5,"听不清楚 = nghe không rõ. 清楚 là bổ ngữ kết quả: 听清楚 / 听不清楚."),
+M("19. A：你能帮我把这本书还给李老师吗？ B：（ ）可以。",MB10,2,"当然可以 = đương nhiên được. Đáp đồng ý một cách chắc chắn."),
+M("20. A：老师（ ）我们明天把错题本拿给他。 B：我的错题太多了，今天晚上一定写不完。",MB10,1,"老师要求我们… = thầy yêu cầu chúng ta … 要求 (yāoqiú), đi với bổ ngữ là việc phải làm.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 张老师教我们外语。他上课讲得很清楚，还常在休息的时候让我们听音乐，同学们都很喜欢他。——关于张老师，可以知道什么？",["A 他教音乐","B 他上课听音乐","C 学生都很喜欢他"],2,"“同学们都很喜欢他” → C. Thầy dạy ngoại ngữ (A sai); nghe nhạc vào giờ nghỉ, không phải trong giờ học (B sai)."),
+M("22. 今天有历史课，但是我忘了带历史课本。上课时，我和同学一起看书、做练习，有点儿不方便。下次我一定会记得带。——他今天怎么了？",["A 没带课本","B 没做练习","C 没上历史课"],0,"“忘了带历史课本” = quên mang sách giáo khoa lịch sử. Vẫn làm bài (B sai) và có đi học (C sai)."),
+M("23. （昨天作业里的几个错题我不太明白，想问问李老师。进办公室的时候，李老师正在给别的同学讲题，我站在旁边听了一会儿，发现我想问的句子跟这几个同学一样。李老师讲得很清楚，听完我们都明白了。我把作业本放进书包里，高高兴兴地走出了办公室。）他为什么去找李老师？",["A 他想找作业本","B 他有不明白的题","C 李老师要给他讲题"],1,"“几个错题我不太明白，想问问李老师” = có mấy câu sai không hiểu, muốn hỏi thầy → B."),
+M("24. （同一段文章）关于李老师，可以知道什么？",["A 在上课","B 在教室里等他","C 在给学生讲题"],2,"“李老师正在给别的同学讲题” = thầy đang giảng bài cho học sinh khác → C. Họ ở văn phòng, không phải lớp học.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 她一般（___）这些东西放在桌子上。  (bǎ)",["把"],"把 (bǎ) là giới từ trong câu chữ 把: 把 + vật + động từ + nơi chốn. “把这些东西放在桌子上”."),
+F("26. 老师要求我们这个星期就开始（___）习。  (fù)",["复"],"复习 (fùxí) = ôn tập. 复 có bộ 夊 và 日 (lặp lại)."),
+F("27. 这（___）话我没听懂，请你再说一遍。  (jù)",["句"],"一句话 / 这句话 = câu nói này. 句 (jù) là lượng từ của câu; cũng trong 句子.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: học sinh giơ tay trong lớp) Dùng 努力 đặt câu.","努力","他上课很努力，总是第一个举手回答问题。","努力 = cố gắng, chăm chỉ. 努力学习 = chăm chỉ học."),
+T("29. (Hình: nhóm học sinh đi vào trường) Dùng 后年 đặt câu.","后年","他们后年就要上大学了。","后年 (hòunián) = năm sau nữa. 今年 → 明年 → 后年."),
+T("30. (Hình: hai bạn nữ ngồi trò chuyện trên sofa) Dùng 对话 đặt câu.","对话","她们正在用中文对话。","对话 = đối thoại, trò chuyện. 用中文对话 = nói chuyện bằng tiếng Trung.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 遍 · B 难 · C 差 · D 讲 · E 清楚. Nhóm 2 (6-10): A 认真 · B 复习 · C 提高 · D 要求 · E 当然.",items:[
+M("1. 我再说一（ ），请大家认真听。",["A 遍","B 难","C 差","D 讲","E 清楚"],0,"再说一遍 = nói lại một lần nữa. 遍 là lượng từ."),
+M("2. 你的汉字写得太（ ）了，要多练习才能写好。",["A 遍","B 难","C 差","D 讲","E 清楚"],2,"写得太差了 = viết kém quá. “Phải luyện nhiều mới viết tốt” hợp với nghĩa chê."),
+M("3. 老师上课说什么我没听（ ），你再告诉我一下吧。",["A 遍","B 难","C 差","D 讲","E 清楚"],4,"没听清楚 = nghe không rõ. 听 + 清楚."),
+M("4. 李老师，可以给我（ ）一下我做错的这几个题吗？",["A 遍","B 难","C 差","D 讲","E 清楚"],3,"给我讲一下 = giảng cho tôi một chút. 给我 + 讲 + 一下 + bài sai."),
+M("5. 今天这几个题有点儿（ ），好多同学都没听明白。",["A 遍","B 难","C 差","D 讲","E 清楚"],1,"有点儿难 = hơi khó. Vì vậy nhiều bạn “没听明白”."),
+M("6. A：今天的作业你写完了吗？ B：没有，老师（ ）写500个字，我只写了一半。",["A 认真","B 复习","C 提高","D 要求","E 当然"],3,"老师要求写500个字 = thầy yêu cầu viết 500 chữ. 要求 + động từ."),
+M("7. A：你有什么（ ）外语水平的好方法吗？ B：没什么特别的，多听多说就行了。",["A 认真","B 复习","C 提高","D 要求","E 当然"],2,"提高外语水平 = nâng cao trình độ ngoại ngữ."),
+M("8. A：你还在想考试的事吗？一次考试没考好没关系。 B：好，我不想了。我以后会好好（ ）的。",["A 认真","B 复习","C 提高","D 要求","E 当然"],1,"以后会好好复习的 = sau này sẽ ôn tập thật tốt. 好好 + động từ."),
+M("9. A：我高中的时候没遇到好老师，所以成绩越来越差。 B：老师（ ）重要，但是自己的努力也很重要。",["A 认真","B 复习","C 提高","D 要求","E 当然"],4,"老师当然重要，但是… = thầy cô đương nhiên quan trọng, nhưng … 当然 …，但是 …"),
+M("10. A：这次你数学考试考了100分，你是怎么做到的？ B：做完以后，我又（ ）地检查了一遍。",["A 认真","B 复习","C 提高","D 要求","E 当然"],0,"认真地检查了一遍 = kiểm tra cẩn thận một lượt. 认真地 + động từ.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
