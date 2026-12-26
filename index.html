@@ -45,7 +45,7 @@ input[type=text],input[type=search],textarea{width:100%;font:inherit;font-size:2
 input:focus,textarea:focus{border-color:var(--accent)}
 textarea{font-size:13px;min-height:90px}
 .res{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:17px}
-.res.good{background:var(--oks);color:var(--ok)}.res.bad{background:var(--bads);color:var(--bad)}
+.res.warn{background:#fff6e5;color:#8a5a00}.res.good{background:var(--oks);color:var(--ok)}.res.bad{background:var(--bads);color:var(--bad)}
 .res .zh{font-size:28px;display:block}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .opt{background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:34px;padding:16px 8px;min-height:80px}
@@ -242,7 +242,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v52</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v53</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -289,7 +289,7 @@ function kkHtml(n){
       h+=`<div class="ex kl" data-sp="${l[1]}">${l[0]?`<span class="spk">${l[0]}</span>`:""}<div class="zh ${cz?"":"tp"}">${zhH}</div><div class="pyl" ${kkS.py?'style="display:block"':""}>${PK[l[1]]||""}</div><div class="vi" ${kkS.tr?'style="display:block"':""}>${l[2]}</div>
       <div class="exb"><button class="ghost" data-pyb>${kkS.py?"Ẩn":"Hiện"} pinyin</button><button class="ghost" data-vib>${kkS.tr?"Ẩn":"Xem"} dịch</button><button class="ghost" data-spk>🔊</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`});
     if(cz&&blanksN)h+=`<div class="row" style="margin-top:10px"><button data-chk="${ti}">Kiểm tra</button><button class="ghost" data-ans="${ti}">Xem đáp án</button></div><div class="meta" id="cs${ti}"></div>`;
-    if(t.qa&&t.qa.length){h+=`<h3 style="margin:16px 0 4px;font-size:16px">Trả lời câu hỏi (gõ bằng chữ Hán)</h3>`+t.qa.map((q,qi)=>`<div class="ex"><div class="zh tp" style="font-size:19px">${zx(q[0])}</div><input class="qi" placeholder="Gõ câu trả lời…" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button class="ghost" data-qa="${ti}-${qi}">Xem đáp án gợi ý</button></div><div class="hint zh tp" id="qa${ti}-${qi}" style="display:none">${zx(q[1])}<div class="meta" style="font-family:inherit">${q[2]}</div></div></div>`).join("")}
+    if(t.qa&&t.qa.length){h+=`<h3 style="margin:16px 0 4px;font-size:16px">Trả lời câu hỏi (gõ bằng chữ Hán)</h3>`+t.qa.map((q,qi)=>`<div class="ex"><div class="zh tp" style="font-size:19px">${zx(q[0])}</div><input class="qi" placeholder="Gõ câu trả lời…" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="row" style="margin-top:6px"><button data-qc="${ti}-${qi}">Kiểm tra</button><button class="ghost" data-qa="${ti}-${qi}">Xem đáp án</button></div><div class="qres" id="qr${ti}-${qi}"></div><div class="hint zh tp" id="qa${ti}-${qi}" style="display:none">${zx(q[1])}<div class="meta" style="font-family:inherit">${q[2]}</div></div></div>`).join("")}
     h+=`</div>`});
   return h}
 function kkBind(n){
@@ -301,10 +301,43 @@ function kkBind(n){
   A.querySelectorAll("[data-spk]").forEach(b=>b.onclick=()=>speak(b.closest(".ex").dataset.sp));
   A.querySelectorAll("[data-vib]").forEach(b=>b.onclick=()=>{const v=b.closest(".ex").querySelector(".vi"),on=v.style.display!=="block";v.style.display=on?"block":"none";b.textContent=(on?"Ẩn":"Xem")+" dịch"});
   A.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{const e=$("qa"+b.dataset.qa);e.style.display=e.style.display==="block"?"none":"block"});
+  A.querySelectorAll("[data-qc]").forEach(b=>{const run=()=>{const [ti,qi]=b.dataset.qc.split("-").map(Number),q=T[ti].qa[qi],inp=b.closest(".ex").querySelector("input.qi"),r=$("qr"+b.dataset.qc);
+      r.innerHTML=qGrade(q,inp.value);$("qa"+b.dataset.qc).style.display=inp.value.trim()?"block":"none"};
+    b.onclick=run;b.closest(".ex").querySelector("input.qi").addEventListener("keydown",e=>{if(e.key==="Enter")run()})});
   A.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>{const c=b.closest(".card"),ins=[...c.querySelectorAll("input.cz")];let ok=0;
     ins.forEach(i=>{const g=i.value.trim()===i.dataset.a;i.classList.toggle("ok",g);i.classList.toggle("bad",!g);if(g)ok++});
     $("cs"+b.dataset.chk).innerHTML=`<b>Đúng ${ok}/${ins.length}</b>${ok===ins.length?" 🎉 Xuất sắc!":" — ô đỏ là chưa đúng, thử lại hoặc bấm “Xem đáp án”."}`});
   A.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{b.closest(".card").querySelectorAll("input.cz").forEach(i=>{i.value=i.dataset.a;i.classList.remove("bad");i.classList.add("ok")})})}
+
+/* ====== CHẤM CÂU TRẢ LỜI ====== */
+const Q_STOP=new Set("的了是在也都就很和跟把被着过吗呢吧他她它我你们这那个有".split(""));
+function qKeys(ans){const out=[];(ans.match(HANRE)||[]).forEach(r=>{seg(r).forEach(t=>{const w=t[2];if([...w].length===1&&Q_STOP.has(w)){out.push(null);return}out.push(w)});out.push(null)});return out}
+const Q_CONF=[
+ ["以为","因为","<b>以为</b> (yǐwéi) nghĩa là “tưởng rằng (mà hóa ra sai)”. Muốn nói “vì, bởi vì” phải dùng <b>因为</b> (yīnwèi)."],
+ ["因为","以为",null],
+ ["没","不",null]];
+function qGrade(q,val){
+  const u=hanOnly(val).join("");
+  if(!u)return`<div class="res bad">Bạn chưa gõ gì. Hãy gõ câu trả lời bằng chữ Hán (không cần pinyin), rồi bấm Kiểm tra.</div>`;
+  const ans=q[1],keys=qKeys(ans),uniq=[...new Set(keys.filter(Boolean))];
+  const present=[],partial=[],missing=[];
+  const st={};uniq.forEach(k=>{if(u.includes(k)){present.push(k);st[k]=1}else if([...k].length>1&&[...k].every(c=>u.includes(c))){partial.push(k);st[k]=2}else{missing.push(k);st[k]=0}});
+  const runs=[];let cur=[];keys.forEach(k=>{if(k&&st[k]===0)cur.push(k);else{if(cur.length)runs.push(cur.join(""));cur=[]}});if(cur.length)runs.push(cur.join(""));
+  const ok=present.length+partial.length,tot=uniq.length||1;let pct=ok/tot;
+  const notes=[];let conf=false;
+  Q_CONF.forEach(c=>{if(c[2]&&u.includes(c[0])&&ans.includes(c[1])&&!ans.includes(c[0])){conf=true;notes.push("⚠ Dùng nhầm từ: "+c[2])}});
+  const mean=w=>{const d=D.get(w);return d?` <small>(${d[0]} · ${d[1]})</small>`:""};
+  if(/^为什么|为什么/.test(q[0])&&ans.startsWith("因为")&&!u.includes("因为")&&!u.includes("所以")&&!conf)notes.push("Câu hỏi “为什么” thường trả lời bằng <b>因为……</b> (vì…). Hãy mở đầu bằng 因为.");
+  const miss=[...new Set(runs)].filter(m=>!(conf&&(m==="因为"||m==="因")));
+  if(miss.length)notes.push("Còn thiếu ý/từ: "+miss.map(m=>`<b style="font-size:19px">${m}</b>${mean(m)}`).join("、")+".");
+  if(partial.length)notes.push("Có đủ chữ nhưng chưa thành từ đúng: "+partial.map(m=>`<b style="font-size:19px">${m}</b>`).join("、")+".");
+  let cls,head;
+  if(pct>=0.8&&!conf){cls="good";head="✓ Đúng rồi!"}
+  else if(pct>=0.45){cls="warn";head=conf?"≈ Gần đúng, nhưng có lỗi dùng từ":"≈ Gần đúng, còn thiếu ý"}
+  else{cls="bad";head="✗ Chưa đúng"}
+  const extra=u.length>ans.length*2.2?"<div class='meta'>Câu của bạn dài hơn nhiều so với đáp án, thử nói gọn lại.</div>":"";
+  return`<div class="res ${cls}" style="margin-top:8px"><b>${head}</b> <span class="meta">(khớp ${Math.round(pct*100)}% ý chính)</span>${notes.length?"<ul style='margin:6px 0 0 18px;padding:0'>"+notes.map(n=>`<li style="margin:4px 0">${n}</li>`).join("")+"</ul>":""}${extra}<div class="meta" style="margin-top:6px">Máy chấm theo từ khóa nên có thể chưa đúng nếu bạn diễn đạt khác hẳn. Đáp án gợi ý hiện ở dưới để so.</div></div>`}
+
 /* ====== TAB 1: ÔN THẺ (giãn cách) ====== */
 let Q=[],cur=null,fl=false,hv1=false,hv2=false,hinted=false,done=0,free=false;
 function buildQ(freeMode){
