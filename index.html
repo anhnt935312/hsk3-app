@@ -242,7 +242,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v47</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v48</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
     h+=`<button class="lcard ${ok?"":"lock"}" data-b="${n}"><span class="n">${n}</span><span style="flex:1"><b class="zh">${L?L[0]:"Bài "+n}</b><br><span class="meta">${ok?(L?L[1]+" · ":"")+ws.length+" từ · đã học "+learned:"🔒 Sắp có"}</span></span>${ok?"›":""}</button>`}
@@ -518,7 +518,7 @@ function pronCheck(box,sent,btn){
   const out=box.querySelector(".pr");
   const say=(h,c)=>{out.className="pr "+(c||"");out.innerHTML=h};
   if(recNow){try{recNow.abort()}catch(e){}recNow=null}
-  if(!SR){say("Máy này chưa hỗ trợ nghe giọng nói trong trình duyệt. Hãy mở app bằng <b>Chrome trên máy tính</b> (hoặc Chrome trên Android).","bad");return}
+  if(!SR){say("Cửa sổ/trình duyệt này không hỗ trợ nghe giọng nói. Hãy mở địa chỉ <b>"+location.origin+location.pathname+"</b> bằng <b>Chrome hoặc Edge trên máy tính</b> (iPhone Safari thường không dùng được).","bad");return}
   if(!navigator.onLine){say("Đang không có mạng. Tính năng chấm phát âm cần mạng — bật Wi-Fi/4G rồi thử lại.","bad");return}
   const r=new SR();r.lang="zh-CN";r.interimResults=false;r.maxAlternatives=5;r.continuous=false;recNow=r;
   const tg=hanOnly(sent);let got=false,errd=false;
@@ -530,14 +530,16 @@ function pronCheck(box,sent,btn){
     const shown=tg.map((c,i)=>`<span class="${best.m.ok[i]?"g":"x"}">${c}</span>`).join("");
     const lbl=pct>=90?"Rất tốt! 🎉":pct>=70?"Khá ổn, còn vài chữ chưa khớp.":"Chưa khớp nhiều, nghe mẫu (🔊) rồi đọc lại nhé.";
     say(`<div class="zh" style="font-size:24px;letter-spacing:2px">${shown}</div><div style="margin-top:6px"><b>${pct}%</b> khớp — ${lbl}</div><div class="meta" style="margin-top:4px">Máy nghe được: <span class="zh">${best.raw||"(không rõ)"}</span></div><div class="meta">Xanh = đọc đúng, đỏ = sai hoặc thiếu. Máy đoán theo ngữ cảnh nên đôi khi tự sửa giúp bạn — chỉ để tham khảo.</div>`,pct>=70?"good":"bad")};
+  const APPTIP=`<br><b>Cách sửa:</b> nếu bạn đang mở app trong cửa sổ của ứng dụng Claude, tính năng nghe giọng thường không chạy ở đó. Hãy mở địa chỉ <b>${location.origin}${location.pathname}</b> bằng <b>Chrome hoặc Edge</b> bình thường trên máy tính rồi bấm 🎤 lại. Các nút 🔊, hiện pinyin, dịch, điền từ vẫn dùng bình thường ở mọi nơi.`;
   r.onerror=ev=>{errd=true;const e=ev.error;
-    say(e==="not-allowed"||e==="service-not-allowed"?"Chưa cho dùng micro. Bấm vào biểu tượng ổ khóa/micro cạnh thanh địa chỉ → chọn <b>Cho phép micro</b>, rồi bấm 🎤 lại.":
-      e==="network"?"Không kết nối được dịch vụ nhận giọng nói (mạng yếu hoặc không có mạng). Thử lại khi có mạng.":
+    say(e==="not-allowed"||e==="service-not-allowed"?"Trình duyệt không cho dùng micro (hoặc cửa sổ này không hỗ trợ nghe giọng). Nếu là Chrome/Edge thường: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → <b>Cho phép micro</b>, rồi bấm 🎤 lại."+APPTIP:
+      e==="network"?"Không nối được dịch vụ nhận giọng nói của Google. Có thể do mạng, hoặc do cửa sổ này không có dịch vụ nghe giọng."+APPTIP:
       e==="no-speech"?"Không nghe thấy tiếng. Đưa micro gần hơn rồi bấm 🎤 đọc lại.":
-      e==="audio-capture"?"Không tìm thấy micro trên máy này.":
-      e==="aborted"?"":"Không nghe được ("+e+"). Thử lại nhé.","bad")};
+      e==="audio-capture"?"Không tìm thấy micro trên máy này. Hãy cắm/bật micro rồi thử lại.":
+      e==="language-not-supported"?"Trình duyệt này không nhận giọng tiếng Trung."+APPTIP:
+      e==="aborted"?"":"Không nghe được (mã lỗi: "+e+"). Thử lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad")};
   r.onend=()=>{reset();if(!got&&!errd&&out.className==="pr")say("Không nghe thấy gì. Bấm 🎤 đọc lại.","bad")};
-  try{r.start()}catch(e){reset();say("Không bật được micro, thử lại.","bad")}}
+  try{r.start()}catch(e){reset();say("Không bật được micro ("+(e&&e.name||"lỗi")+"). Thử bấm lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mic],[data-pyb]");if(!b)return;
   e.stopPropagation();const ex=b.closest(".ex");
   if(b.dataset.mic!==undefined)pronCheck(ex,ex.dataset.sp,b);
