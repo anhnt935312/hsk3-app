@@ -181,6 +181,65 @@ M("9. A：坐高铁四个多小时，坐飞机两个小时，你想坐什么？ 
 M("10. A：我能坐在你旁边吗？ B：不行，咱们的票是分开的，你（ ）坐在前面。",["A 选择","B 检查","C 小心","D 必须","E 打算"],3,"Vé tách nhau nên “bạn phải ngồi ở phía trước” → 必须 = bắt buộc phải.")
 ]}
 ];
+const MA7=["A 咱们下午去看看吧。","B 没问题，我先写完这些题。","C 看起来不错，西瓜怎么卖？","D 对，他要准备很多东西，忙极了。","E 当然。我们先坐公交车，然后换地铁。","F 你应该试试，有时候看起来不合适，穿上才好看。"];
+const MB7=["A 决定","B 新鲜","C 更","D 合适","E 鞋","F 不但"];
+EX[7]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("请你帮我（ ）一条黄色的裙子。 Chọn chữ đúng:",["找","我"],0,"“找” (zhǎo) = tìm. Có bộ 扌 (tay) bên trái vì tìm bằng tay. 我 (wǒ) là “tôi”, không có bộ 扌. Nhớ: 找人, 找东西."),
+M("（ ）们多看看再决定吧。 Chọn chữ đúng:",["我","找"],0,"“我们” (wǒmen) = chúng tôi/chúng ta. 我 không có bộ 扌 mà có nét phẩy bên trái."),
+M("“干”trong 干什么 đọc là gì?",["gàn","gān"],0,"干什么 (gàn shénme) = làm gì. Ở đây 干 là động từ “làm”, đọc thanh 4: gàn."),
+M("“干”trong 干净 đọc là gì?",["gàn","gān"],1,"干净 (gānjìng) = sạch sẽ. 干 đọc thanh 1: gān. Cũng dùng trong 干杯.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 大衣、衬衫、短裤、裙子、鞋、西瓜、香蕉、辆、旧、矮、黄色、大小、合适、新鲜、甜、冰、贵、便宜、试、买、卖、决定、一共、元、块、角、毛、分、斤、公斤。Gõ chữ Hán vào ô.",items:[
+F("我还没（___）买哪个。",["决定"],"决定 (juédìng) = quyết định. “还没决定买哪个” = chưa quyết định mua cái nào."),
+F("请问，一（___）苹果多少钱？",["斤"],"斤 (jīn) là đơn vị cân của Trung Quốc (500 g). Hỏi giá: 一斤苹果多少钱?"),
+F("这些水果很（___），你要不要买一点儿？",["新鲜"],"新鲜 (xīnxiān) = tươi. Người bán hàng khen trái cây tươi để mời mua."),
+F("我觉得这件衣服不太（___），你再看看别的吧。",["合适"],"不太合适 = không hợp lắm (kích cỡ/kiểu dáng). 合适 (héshì) = vừa vặn, thích hợp."),
+F("这些（___）书你还要吗？我想送给旁边学校的孩子。",["旧"],"旧书 = sách cũ. 旧 (jiù) ≠ 新. Sách cũ mới đem tặng.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你走的时候叫我一声。",MA7,1,"Dặn “lúc đi gọi tớ một tiếng” → đáp “Không vấn đề, mình viết xong mấy bài này trước.” 叫我一声 = gọi tôi một tiếng."),
+M("12. 这些衣服我都不喜欢。",MA7,5,"Nói không thích mấy bộ này → khuyên “Bạn nên thử, có khi nhìn không hợp nhưng mặc lên mới đẹp.” 试 = mặc thử."),
+M("13. 商场里新开了一家书店。",MA7,0,"Tin trung tâm thương mại mới mở hiệu sách → rủ “Chiều nay mình đi xem thử đi.”"),
+M("14. 尝一尝，看一看，不甜不要钱。",MA7,2,"Người bán mời nếm thử, “không ngọt không lấy tiền” → khách đáp “Trông ổn đấy, dưa hấu bán thế nào?” 西瓜怎么卖 = dưa hấu bán sao."),
+M("15. 听说你哥哥下个月就要结婚了。",MA7,3,"Nghe nói anh sắp cưới → xác nhận: “Đúng, anh ấy phải chuẩn bị rất nhiều thứ, bận lắm.” 忙极了 = bận cực kỳ.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 决定 · B 新鲜 · C 更 · D 合适 · E 鞋 · F 不但 (E 鞋 không dùng).",items:[
+M("16. 别买香蕉了，看起来都不太（ ）。",MB7,1,"Chuối “nhìn không tươi” → 新鲜. 不太新鲜 = không tươi lắm."),
+M("17. 我觉得那件衬衫比这件（ ）漂亮。",MB7,2,"A 比 B 更 + tính từ = A … hơn B. 更漂亮 = đẹp hơn. Dùng 更 sau 比."),
+M("18. 这两个都很好吃，又甜又新鲜，我还不能（ ）买哪个。",MB7,0,"不能决定买哪个 = chưa thể quyết định mua cái nào (vì cả hai đều tốt)."),
+M("19. A：妈妈，这张床大小（ ）吗？ B：有点儿小。前面那个大一些，我们去看看。",MB7,3,"“大小合适吗?” = kích cỡ có vừa không? Đáp “hơi nhỏ”, vậy là không vừa."),
+M("20. A：这是最新的手机。 B：好极了！（ ）好看，而且大小合适，拿着也方便。",MB7,5,"不但……，而且…… = không những … mà còn …. Vế sau có 而且 nên vế đầu cần 不但.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 这些是您选的水果吗？两斤苹果、一个西瓜，一共二十一块五毛，您给我二十吧。——买这些水果要花多少钱？",["A 二十块","B 二十一块","C 二十块五毛"],0,"Tổng là 21,5 tệ nhưng người bán nói “您给我二十吧” (bạn đưa tôi 20 là được) → thực trả 20 tệ. (Câu này hơi mập mờ; đáp án máy chọn là 20 tệ.)"),
+M("22. 用洗衣机洗衣服比用手洗衣服好，不但一点儿也不累，而且洗得更干净，用的水也更少。——他觉得用洗衣机洗衣服：",["A 洗得不干净","B 需要用更多水","C 一点儿也不累"],2,"Máy giặt: “一点儿也不累, 洗得更干净, 用的水也更少” → C. A và B ngược với bài."),
+M("23. （我家的旧冰箱已经用了十几年了，我想换一个大一点儿的。我在网上看了很久，觉得现在卖的冰箱不但更漂亮，而且更好用。我打算去商店看一看再决定买哪个。）他现在的冰箱：",["A 太大了","B 太旧了","C 特别漂亮"],1,"“旧冰箱已经用了十几年” → tủ lạnh quá cũ. Anh muốn đổi cái lớn hơn nên A sai."),
+M("24. （同一段文章）关于现在卖的冰箱，可以知道什么？",["A 很贵","B 很好用","C 不能在网上买"],1,"“现在卖的冰箱不但更漂亮，而且更好用” = tủ lạnh bây giờ đẹp hơn và dễ dùng hơn → B. Bài không nói giá.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 香蕉十块钱一公（___）。  (jīn)",["斤"],"公斤 (gōngjīn) = ki-lô-gam. 斤 = nửa ký (cân TQ). 公斤 = 1000 g."),
+F("26. 我想买这个电视，不但更大，（___）且更便宜。  (ér)",["而"],"不但……，而且…… luôn đi cùng nhau. 而 (ér) trong 而且 = hơn nữa."),
+F("27. 今天一（___）要来15个学生，我们多准备点儿饮料。  (gòng)",["共"],"一共 (yígòng) = tổng cộng. 共 trông như 廿 + 八 (hai bên).")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: hai bé gái đo chiều cao, một bé cao hơn) Dùng 更 đặt câu.","更","姐姐比妹妹更高。","A 比 B 更 + tính từ = A … hơn B nữa."),
+T("29. (Hình: cô dâu chú rể đang làm lễ cưới ngoài trời) Dùng 结婚 đặt câu.","结婚","他们下个月要在草地上结婚。","结婚 = kết hôn. 要结婚了 = sắp cưới."),
+T("30. (Hình: người đàn ông cầm áo vàng, cô gái nhìn) Dùng 合适 đặt câu.","合适","这件黄衬衫大小很合适。","合适 = vừa vặn, hợp. 大小合适 = kích cỡ vừa. Có thể nói: 这件衣服他穿很合适.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 试 · B 更 · C 矮 · D 旧 · E 声. Nhóm 2 (6-10): A 一共 · B 合适 · C 决定 · D 结婚 · E 开机.",items:[
+M("1. 你的手机很（ ），买个新的吧。",["A 试","B 更","C 矮","D 旧","E 声"],3,"Đã khuyên mua cái mới → điện thoại cũ: 很旧."),
+M("2. 她比我大两岁，但是比我还（ ）一点儿。",["A 试","B 更","C 矮","D 旧","E 声"],2,"大两岁 nhưng thấp hơn tôi một chút → 矮 (ǎi) = thấp. Có 还 + 一点儿 sau 比."),
+M("3. 这条短裤比那条（ ）合适，买这条吧。",["A 试","B 更","C 矮","D 旧","E 声"],1,"比 … 更 + 合适 = hợp hơn … Cấu trúc so sánh với 更."),
+M("4. 我们都听见了他在教室外面的笑（ ）。",["A 试","B 更","C 矮","D 旧","E 声"],4,"笑声 (xiàoshēng) = tiếng cười. Nghe thấy tiếng cười."),
+M("5. 上网买东西很方便，你应该（ ）一下。",["A 试","B 更","C 矮","D 旧","E 声"],0,"试一下 = thử một chút. 动词 + 一下: 试一下 = thử xem."),
+M("6. A：假期的时候你们去哪儿旅游？ B：我想去看海，不知道这个时间是不是（ ）。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],1,"“这个时间是不是合适” = thời điểm này có thích hợp không."),
+M("7. A：你们两个准备什么时候（ ）？ B：可能今年10月，到时候一定告诉你。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],3,"Trả lời “có lẽ tháng 10 năm nay, đến lúc đó nhất định báo bạn” → hỏi lúc nào kết hôn."),
+M("8. A：你帮我看看，我的手机为什么不能（ ）？ B：让小李帮你看。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],4,"不能开机 = không bật nguồn được. 开机 (kāijī) = khởi động máy."),
+M("9. A：网上的房子太多了，我还没有（ ）去看哪一个。 B：你可以先在网上看房，我教你。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],2,"还没有决定 = vẫn chưa quyết định, vì nhiều nhà quá."),
+M("10. 苹果两斤，八块；香蕉四斤，十二块。（ ）二十块。",["A 一共","B 合适","C 决定","D 结婚","E 开机"],0,"8 + 12 = 20 → 一共二十块 = tổng cộng 20 tệ.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
