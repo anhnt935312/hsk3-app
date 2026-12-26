@@ -72,6 +72,15 @@ nav button.on{color:var(--accent);background:var(--soft)}
 .lcard.lock{opacity:.5}
 .gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.tip{background:#f2f0ff;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+
+.tp{cursor:pointer;-webkit-touch-callout:none}
+.tp i.c{font-style:normal;border-radius:4px}
+.tp i.c:active{background:#ffe2d1}
+#lk{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid var(--accent);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:14px 16px calc(14px + var(--sb));max-height:75vh;overflow:auto;display:none}
+#lk .tk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#lk .tk button{min-height:40px;padding:6px 12px;font-size:20px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#lk .tk button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#lk .w0{font-size:44px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -215,8 +224,8 @@ let tab="bai",sub="vh",curBai=0;
 const TABS=[["bai","📚","Bài học"],["the","📇","Ôn thẻ"],["go","⌨️","Luyện gõ"],["viet","✍️","Viết tay"],["so","📒","Sổ từ"]];
 function renderNav(){$("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" data-t="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join("");
   $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;go()})}
-const AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b);
-function chips(){return`<div class="top">`+[[0,"Tất cả"],...AV.map(n=>[n,"Bài "+n])].map(l=>`<button class="chip ${S.lesson===l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")+`</div>`}
+let AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b);
+function chips(){return`<div class="top">`+[[0,"Tất cả"],...AV.map(n=>[n,n===99?"Từ đã lưu":"Bài "+n])].map(l=>`<button class="chip ${S.lesson===l[0]?"on":""}" data-l="${l[0]}">${l[1]}</button>`).join("")+`</div>`}
 function bindChips(f){document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.lesson=+b.dataset.l;save();f()})}
 function go(){renderNav();({bai:vBai,the:vThe,go:vGo,viet:vViet,so:vSo})[tab]();window.scrollTo(0,0)}
 const standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
@@ -237,11 +246,11 @@ function vBai(){
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(W.some(w=>w[3]===n)){curBai=n;vBai()}else alert("Bài "+n+" sắp có, đang được thêm.")})}
 function vBaiDetail(n){
   const ws=W.filter(w=>w[3]===n),L=LES[n],G=GR[n];
-  let h=`<button class="ghost" id="bk" style="min-height:44px;padding:8px 14px;margin-bottom:10px">‹ Danh sách bài</button><h1>Bài ${n}${L?": <span class='zh'>"+L[0]+"</span>":""}</h1>${L?`<p class="meta">${L[1]}</p>`:""}
+  let h=`<button class="ghost" id="bk" style="min-height:44px;padding:8px 14px;margin-bottom:10px">‹ Danh sách bài</button><h1>Bài ${n}${L?": <span class='zh tp'>"+zx(L[0])+"</span>":""}</h1>${L?`<p class="meta">${L[1]}</p>`:""}
   <div class="row" style="margin:0 0 14px"><button id="rv">Ôn thẻ bài này</button><button class="ghost" id="tp">Luyện gõ</button></div>`;
-  if(G){h+=`<h1 style="font-size:17px">Phần giảng ngữ pháp</h1>`+G.map((g,i)=>`<div class="card gp"><h3 class="zh">${i+1}. ${g[0]}</h3><p>${g[1]}</p>`+g[2].map(e=>`<div class="ex" data-sp="${e[0]}"><div class="zh">${e[0]} 🔊</div><div class="meta">${e[1]}</div></div>`).join("")+(g[3]?`<div class="tip">💡 ${g[3]}</div>`:"")+`</div>`).join("")}
+  if(G){h+=`<h1 style="font-size:17px">Phần giảng ngữ pháp</h1>`+G.map((g,i)=>`<div class="card gp tp"><h3 class="zh">${i+1}. ${zx(g[0])}</h3><p>${zx(g[1])}</p>`+g[2].map(e=>`<div class="ex" data-sp="${e[0]}"><div class="zh">${zx(e[0])} 🔊</div><div class="meta">${e[1]}</div></div>`).join("")+(g[3]?`<div class="tip">💡 ${zx(g[3])}</div>`:"")+`</div>`).join("")}
   else h+=`<div class="card"><p class="meta">Phần giảng ngữ pháp Bài ${n} sẽ được chuyển vào đây ở đợt sau. Hiện bạn học từ vựng của bài này trước.</p></div>`;
-  h+=`<h1 style="font-size:17px">Từ vựng (${ws.length})</h1><div class="card" style="padding:4px 16px">`+ws.map(w=>`<div class="wrow" data-sp="${w[0]}"><div class="h zh" style="font-size:26px;min-width:90px">${w[0]}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`;
+  h+=`<h1 style="font-size:17px">Từ vựng (${ws.length})</h1><div class="card" style="padding:4px 16px">`+ws.map(w=>`<div class="wrow" data-sp="${w[0]}"><div class="h zh tp" style="font-size:26px;min-width:90px">${zx(w[0])}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`;
   $("app").innerHTML=h;
   $("bk").onclick=()=>{curBai=0;vBai()};
   $("rv").onclick=()=>{S.lesson=n;save();Q=[];cur=null;tab="the";go()};
@@ -369,14 +378,51 @@ function vSo(){
   h+=`</div><div class="card"><h1 style="font-size:16px">Sao lưu tiến độ</h1><p class="meta">Tiến độ lưu trong máy này. Đổi máy hoặc gỡ app thì mất — hãy sao chép đoạn mã dưới đây gửi cho mình (Ghi chú) để giữ.</p><textarea id="bk" readonly></textarea>
   <div class="row"><button class="ghost" id="imp">Dán mã để khôi phục</button></div><div class="row"><button class="ghost" id="rst" style="color:var(--bad)">Xóa hết tiến độ</button></div></div>
   <p class="meta center">Âm Hán Việt và tách chữ do Claude soạn, có thể sai chỗ — thấy sai hãy báo để sửa.</p>`;
-  $("app").innerHTML=h;bindChips(vSo);$("bk").value=JSON.stringify({st:S.st,log:S.log});
+  $("app").innerHTML=h;bindChips(vSo);$("bk").value=JSON.stringify({st:S.st,log:S.log,mine:S.mine||[]});
   $("q").oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;vSo();const i=$("q");i.focus();i.setSelectionRange(pos,pos)};
   document.querySelectorAll(".wrow").forEach(r=>r.onclick=()=>{open=open===r.dataset.w?null:r.dataset.w;vSo()});
   document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>speak(b.dataset.sp));
   document.querySelectorAll("[data-wr]").forEach(b=>b.onclick=()=>{vw=W.find(x=>x[0]===b.dataset.wr);vstep=1;tab="viet";go()});
-  $("imp").onclick=()=>{const t=prompt("Dán mã sao lưu vào đây:");if(!t)return;try{const o=JSON.parse(t);if(!o.st)throw 0;S.st=o.st;S.log=o.log||{};save();vSo()}catch(e){alert("Mã không hợp lệ.")}};
+  $("imp").onclick=()=>{const t=prompt("Dán mã sao lưu vào đây:");if(!t)return;try{const o=JSON.parse(t);if(!o.st)throw 0;S.st=o.st;S.log=o.log||{};S.mine=o.mine||S.mine||[];S.mine.forEach(m=>{if(!W.some(w=>w[0]===m[0]))W.push(m)});refAV();save();vSo()}catch(e){alert("Mã không hợp lệ.")}};
   $("rst").onclick=()=>{if(confirm("Xóa toàn bộ tiến độ?")){S.st={};S.log={};save();vSo()}};
 }
+
+/* ====== TRA TỪ KHI BẤM VÀO CHỮ ====== */
+Object.assign(HV,{"这": "giá", "都": "đô", "很": "ngận", "吃": "ngật", "她": "tha", "我": "ngã", "呢": "ni", "钱": "tiền", "包": "bao", "在": "tại", "找": "trảo", "那": "na", "个": "cá", "穿": "xuyên", "吗": "ma", "昨": "tạc", "和": "hòa", "两": "lưỡng", "朋": "bằng", "友": "hữu", "买": "mãi", "哪": "na", "你": "nễ", "什": "thập", "再": "tái", "走": "tẩu", "吧": "ba", "踢": "thích", "足": "túc", "孩": "hài", "漂": "phiêu", "饭": "phạn", "宜": "nghi", "也": "dã", "次": "thứ", "旅": "lữ", "下": "hạ", "午": "ngọ", "想": "tưởng", "候": "hậu", "没": "một", "问": "vấn", "就": "tựu", "觉": "giác", "颜": "nhan", "坏": "hoại", "忙": "mang", "非": "phi", "累": "lụy", "钟": "chung", "医": "y", "六": "lục", "冷": "lãnh", "跟": "cân", "手": "thủ", "玩": "ngoạn", "汉": "hán", "字": "tự", "写": "tả", "唱": "xướng", "歌": "ca", "舞": "vũ", "苹": "bình", "早": "tảo", "课": "khóa", "八": "bát", "已": "dĩ", "睡": "thụy", "二": "nhị", "十": "thập", "给": "cấp", "弟": "đệ", "坐": "tọa", "贵": "quý", "少": "thiểu", "跑": "bào", "今": "kim", "读": "độc", "第": "đệ", "门": "môn", "泳": "vịnh", "疼": "đông", "三": "tam", "星": "tinh", "药": "dược", "每": "mỗi", "考": "khảo", "准": "chuẩn", "备": "bị", "思": "tư", "妈": "ma", "识": "thức", "师": "sư", "桌": "trác", "始": "thủy", "送": "tống", "己": "kỷ", "您": "nâm (kính ngữ của 你)", "泰": "thái", "雪": "tuyết", "进": "tiến", "拿": "nã", "步": "bộ", "俩": "lưỡng", "叫": "khiếu", "息": "tức", "啊": "a", "千": "thiên", "它": "tha", "慢": "mạn", "告": "cáo", "诉": "tố", "哥": "ca", "饺": "giảo", "七": "thất", "教": "giáo", "五": "ngũ", "从": "tùng", "条": "điều", "谁": "thùy", "帅": "soái", "床": "sàng", "因": "nhân", "交": "giao", "往": "vãng"});
+const DXS="看上去|kànshàngqù|trông có vẻ\n看起来|kànqǐlái|trông có vẻ\n看|kàn|nhìn, xem\n来|lái|đến\n他|tā|anh ấy\n们|men|(hậu tố số nhiều)\n他们|tāmen|họ\n我们|wǒmen|chúng tôi\n你们|nǐmen|các bạn\n咱们|zánmen|chúng ta (gồm cả người nghe)\n有点儿|yǒudiǎnr|hơi, một chút (thường hơi tiêu cực)\n有|yǒu|có\n点儿|diǎnr|một chút\n点|diǎn|giờ; điểm; gọi (món)\n儿|ér|(hậu tố \"nhi hóa\")\n这|zhè|này\n些|xiē|một vài, những\n这些|zhèxiē|những cái này\n菜|cài|món ăn; rau\n都|dōu|đều\n很|hěn|rất\n好吃|hǎochī|ngon\n好|hǎo|tốt, hay\n吃|chī|ăn\n她|tā|cô ấy, bà ấy\n比|bǐ|so với\n我|wǒ|tôi\n是|shì|là\n同乐|Tónglè|Đồng Nhạc (tên người)\n家月|Jiāyuè|Gia Nguyệt (tên người)\n李文|Lǐ Wén|Lý Văn (tên người)\n天中|Tiānzhōng|Thiên Trung (tên người)\n同|tóng|cùng\n乐|lè|vui\n呢|ne|(trợ từ: nhấn mạnh, hỏi lại)\n钱包|qiánbāo|ví tiền\n钱|qián|tiền\n包|bāo|túi; gói\n了|le|(trợ từ hoàn thành / thay đổi)\n但是|dànshì|nhưng\n但|dàn|nhưng\n在|zài|ở; đang\n书包|shūbāo|cặp sách\n书|shū|sách\n里|lǐ|trong\n找到|zhǎodào|tìm thấy\n找|zhǎo|tìm\n到|dào|đến\n那个|nàge|cái đó, cái kia\n那|nà|đó, kia\n个|gè|cái (lượng từ chung)\n穿着|chuānzhe|đang mặc\n穿|chuān|mặc\n着|zhe|(trợ từ: đang, ở trạng thái)\n黑|hēi|đen\n衣服|yīfu|quần áo\n衣|yī|áo\n的|de|(trợ từ sở hữu / bổ nghĩa)\n人|rén|người\n吗|ma|(trợ từ hỏi có/không)\n昨天|zuótiān|hôm qua\n昨|zuó|hôm qua\n天|tiān|ngày; trời\n和|hé|và; cùng\n家|jiā|nhà\n月|yuè|tháng; mặt trăng\n一起|yìqǐ|cùng nhau\n一|yī|một\n起|qǐ|dậy; lên\n电影|diànyǐng|phim\n影|yǐng|bóng; hình ảnh\n两个|liǎng gè|hai cái, hai người\n两|liǎng|hai\n朋友|péngyou|bạn bè\n友|yǒu|bạn\n一件|yí jiàn|một cái (áo, việc...)\n件|jiàn|cái (lượng từ cho áo, việc)\n新买|xīn mǎi|mới mua\n新|xīn|mới\n买|mǎi|mua\n白色|báisè|màu trắng\n白|bái|trắng\n色|sè|màu\n哪儿|nǎr|ở đâu\n哪个|nǎge|cái nào\n哪天|nǎ tiān|ngày nào đó\n哪|nǎ|nào\n过|guo|(trợ từ: đã từng)\n你|nǐ|bạn\n什么|shénme|cái gì\n什|shén|(trong 什么)\n么|me|(trong 什么)\n再|zài|lại; rồi hãy\n走|zǒu|đi\n吧|ba|nhé, đi\n踢|tī|đá\n足球|zúqiú|bóng đá\n足|zú|chân\n球|qiú|quả bóng\n现在|xiànzài|bây giờ\n现|xiàn|hiện\n真|zhēn|thật, thật là\n女孩儿|nǚháir|cô bé\n女|nǚ|nữ\n孩|hái|trẻ con\n高|gāo|cao\n漂亮|piàoliang|xinh, đẹp\n饭馆|fànguǎn|quán ăn\n饭|fàn|cơm; bữa ăn\n馆|guǎn|quán, nhà (nơi công cộng)\n便宜|piányi|rẻ\n也|yě|cũng\n次|cì|lần\n旅游|lǚyóu|du lịch\n旅|lǚ|đi (xa)\n游|yóu|chơi; bơi\n以|yǐ|dùng; để\n下午|xiàwǔ|buổi chiều\n下|xià|xuống; dưới; sau\n午|wǔ|trưa\n时间|shíjiān|thời gian\n时候|shíhou|lúc, khi\n什么时候|shénme shíhou|khi nào\n候|hòu|chờ; lúc\n没问题|méi wèntí|không vấn đề gì\n问题|wèntí|vấn đề; câu hỏi\n没|méi|không (có)\n问|wèn|hỏi\n题|tí|đề; vấn đề\n就|jiù|thì, liền; chỉ\n觉得|juéde|cảm thấy\n觉|jué|cảm thấy\n喜欢|xǐhuan|thích\n欢|huān|vui\n颜色|yánsè|màu sắc\n颜|yán|sắc mặt; màu\n坏|huài|hỏng; xấu\n几|jǐ|mấy\n忙|máng|bận\n能|néng|có thể\n水|shuǐ|nước\n非常|fēicháng|vô cùng, rất\n非|fēi|không; phi\n大|dà|to, lớn\n累|lèi|mệt\n中国|Zhōngguó|Trung Quốc\n中|zhōng|giữa; trong\n国|guó|nước, quốc gia\n近|jìn|gần\n走路|zǒulù|đi bộ\n路|lù|đường\n分钟|fēnzhōng|phút\n分|fēn|phân; phút\n钟|zhōng|chuông; đồng hồ\n要|yào|muốn, cần; sắp\n医院|yīyuàn|bệnh viện\n医|yī|y, thầy thuốc\n院|yuàn|viện\n晚|wǎn|muộn; tối\n六点|liù diǎn|6 giờ\n六|liù|sáu\n不|bù|không\n东西|dōngxi|đồ, đồ vật\n东|dōng|đông\n西|xī|tây\n冷|lěng|lạnh\n跟|gēn|với, cùng; theo\n房间|fángjiān|phòng\n房|fáng|nhà; phòng\n手机|shǒujī|điện thoại di động\n手|shǒu|tay\n机|jī|máy\n玩|wán|chơi\n汉字|Hànzì|chữ Hán\n汉|hàn|Hán\n字|zì|chữ\n写|xiě|viết\n行李箱|xínglixiāng|vali\n箱|xiāng|hòm, vali\n唱歌|chànggē|hát\n唱|chàng|hát\n歌|gē|bài hát\n跳舞|tiàowǔ|nhảy múa\n舞|wǔ|múa\n天气|tiānqì|thời tiết\n气|qì|khí\n里面|lǐmiàn|bên trong\n面|miàn|mặt; phía; mì\n热|rè|nóng\n苹果|píngguǒ|quả táo\n苹|píng|(trong 苹果)\n果|guǒ|quả\n出去|chūqù|đi ra ngoài\n出|chū|ra\n下雨|xiàyǔ|mưa\n雨|yǔ|mưa\n后边|hòubian|phía sau\n后面|hòumiàn|phía sau\n后|hòu|sau\n边|biān|bên; cạnh\n前面|qiánmiàn|phía trước\n前|qián|trước\n多|duō|nhiều\n车|chē|xe\n楼上|lóushàng|trên lầu\n楼|lóu|nhà lầu, tầng\n听|tīng|nghe\n完|wán|xong, hết\n早饭|zǎofàn|bữa sáng\n早|zǎo|sớm\n学校|xuéxiào|trường học\n学|xué|học\n校|xiào|trường\n上课|shàngkè|lên lớp\n下课|xiàkè|tan học\n课|kè|bài học; tiết học\n票|piào|vé\n门票|ménpiào|vé vào cửa\n八|bā|tám\n已经|yǐjing|đã\n经|jīng|qua; kinh\n睡觉|shuìjiào|ngủ\n睡|shuì|ngủ\n二十|èrshí|hai mươi\n二|èr|hai\n十|shí|mười\n帮|bāng|giúp\n给|gěi|cho; đưa\n打电话|dǎ diànhuà|gọi điện thoại\n打|dǎ|đánh; gọi\n话|huà|lời nói\n电话|diànhuà|điện thoại\n弟弟|dìdi|em trai\n弟|dì|em trai\n坐|zuò|ngồi; đi (xe)\n电视|diànshì|ti vi\n视|shì|nhìn\n贵|guì|đắt; quý\n多少|duōshao|bao nhiêu\n少|shǎo|ít\n跑|pǎo|chạy\n快|kuài|nhanh\n块|kuài|miếng; đồng (tiền)\n今年|jīnnián|năm nay\n今|jīn|nay\n年|nián|năm\n本|běn|quyển (lượng từ sách); gốc\n说|shuō|nói\n汉语|Hànyǔ|tiếng Hán\n语|yǔ|ngôn ngữ\n读|dú|đọc\n第|dì|thứ (số thứ tự)\n门|mén|cửa\n游泳|yóuyǒng|bơi\n泳|yǒng|bơi\n疼|téng|đau\n小|xiǎo|nhỏ\n三|sān|ba\n星期|xīngqī|tuần\n星|xīng|sao\n期|qī|kỳ, thời kỳ\n药|yào|thuốc\n每天|měitiān|mỗi ngày\n每|měi|mỗi\n班|bān|lớp; ca\n考|kǎo|thi\n考试|kǎoshì|thi, kỳ thi\n准备|zhǔnbèi|chuẩn bị\n准|zhǔn|chuẩn\n备|bèi|bị; sẵn sàng\n学习|xuéxí|học tập\n习|xí|tập\n飞机|fēijī|máy bay\n飞|fēi|bay\n懂|dǒng|hiểu\n住|zhù|ở, sống\n太|tài|quá\n不好意思|bù hǎoyìsi|ngại quá; xin lỗi\n意思|yìsi|ý nghĩa\n思|sī|nghĩ\n妈妈|māma|mẹ\n妈|mā|mẹ\n兴|xìng|hứng\n认识|rènshi|quen, biết\n识|shí|biết\n子|zi|(hậu tố danh từ); con\n老师|lǎoshī|giáo viên\n老|lǎo|già; cũ\n师|shī|thầy\n桌子|zhuōzi|cái bàn\n桌|zhuō|bàn\n名字|míngzi|tên\n名|míng|tên\n工作|gōngzuò|làm việc; công việc\n工|gōng|công việc\n作|zuò|làm\n最|zuì|nhất\n开始|kāishǐ|bắt đầu\n始|shǐ|bắt đầu\n明天|míngtiān|ngày mai\n明|míng|sáng; hiểu\n送|sòng|tặng; tiễn\n请|qǐng|mời; xin; làm ơn\n电脑|diànnǎo|máy tính\n脑|nǎo|não\n自己|zìjǐ|bản thân\n自|zì|tự\n己|jǐ|bản thân\n地铁|dìtiě|tàu điện ngầm\n地|dì|đất; (de: trợ từ trạng ngữ)\n铁|tiě|sắt\n您|nín|ngài (kính trọng)\n做|zuò|làm\n洗|xǐ|rửa, giặt\n对|duì|đúng; đối với\n日本|Rìběn|Nhật Bản\n日|rì|ngày\n泰国|Tàiguó|Thái Lan\n泰|tài|(trong 泰国)\n怎么|zěnme|thế nào, sao\n怎|zěn|sao\n北京|Běijīng|Bắc Kinh\n京|jīng|kinh đô\n下雪|xiàxuě|có tuyết rơi\n雪|xuě|tuyết\n半|bàn|nửa\n画|huà|vẽ; tranh\n进|jìn|vào\n拿|ná|cầm, lấy\n步|bù|bước\n跑步|pǎobù|chạy bộ\n俩|liǎ|hai (người)\n叫|jiào|gọi; tên là\n休息|xiūxi|nghỉ ngơi\n休|xiū|nghỉ\n息|xī|hơi thở; nghỉ\n啊|a|(trợ từ cảm thán)\n学生|xuésheng|học sinh\n生|shēng|sinh; sống\n千|qiān|nghìn\n事情|shìqing|sự việc\n事|shì|việc\n情|qíng|tình\n忘|wàng|quên\n它|tā|nó (đồ vật, con vật)\n慢|màn|chậm\n告诉|gàosu|nói cho biết\n告|gào|báo\n诉|sù|nói, kể\n熊猫|xióngmāo|gấu trúc\n熊|xióng|gấu\n猫|māo|mèo\n花|huā|hoa; tiêu (tiền)\n哥哥|gēge|anh trai\n哥|gē|anh\n饺子|jiǎozi|sủi cảo\n饺|jiǎo|(trong 饺子)\n别的|biéde|cái khác\n别|bié|đừng; khác\n看见|kànjiàn|nhìn thấy\n见|jiàn|thấy; gặp\n关系|guānxi|quan hệ\n系|xì|hệ\n身体|shēntǐ|cơ thể, sức khỏe\n体|tǐ|thân thể\n放假|fàngjià|nghỉ (lễ)\n假|jià|kỳ nghỉ\n教室|jiàoshì|lớp học\n教|jiāo|dạy\n室|shì|phòng\n五|wǔ|năm\n四|sì|bốn\n七|qī|bảy\n从|cóng|từ\n场|chǎng|sân, nơi\n一样|yíyàng|giống nhau\n样|yàng|kiểu, dạng\n条|tiáo|(lượng từ vật dài)\n一点儿|yìdiǎnr|một chút\n一会儿|yíhuìr|một lát\n会|huì|biết; sẽ\n可以|kěyǐ|có thể; được\n可|kě|có thể\n什么的|shénmede|vân vân\n为什么|wèishénme|tại sao\n别人|biéren|người khác\n人们|rénmen|mọi người\n大家|dàjiā|mọi người\n一个|yí gè|một cái\n一天|yì tiān|một ngày\n上|shàng|trên; lên\n上次|shàngcì|lần trước\n下次|xiàcì|lần sau\n原|yuán|gốc, ban đầu\n结|jié|kết, buộc\n谁|shéi|ai\n去|qù|đi\n帅|shuài|đẹp trai\n想|xiǎng|muốn; nghĩ\n床|chuáng|giường\n便|biàn|tiện\n文|wén|văn\n婚|hūn|hôn nhân\n因|yīn|nguyên nhân\n交|jiāo|giao, nộp\n时|shí|lúc, giờ\n身|shēn|thân, người\n往|wǎng|hướng về\n李|lǐ|họ Lý\n这个|zhège|cái này\n这儿|zhèr|ở đây\n那儿|nàr|ở đó";
+const D=new Map();
+DXS.split("\n").forEach(l=>{const a=l.split("|");if(a.length>=3)D.set(a[0],[a[1],a[2]])});
+W.forEach(w=>D.set(w[0],[w[1],w[2]]));
+const wMap=()=>new Map(W.map(w=>[w[0],w]));
+const HANRE=/[\u4e00-\u9fff]+/g,ML=Math.max(...[...D.keys()].map(k=>[...k].length));
+function zx(t){return String(t).replace(HANRE,r=>`<span data-t="${r}">`+[...r].map((c,i)=>`<i class="c" data-i="${i}">${c}</i>`).join("")+`</span>`)}
+function seg(run){const cs=[...run],n=cs.length,best=Array(n+1).fill(-1),from=Array(n+1).fill(0);best[0]=0;
+  for(let i=0;i<n;i++){if(best[i]<0)continue;for(let l=1;l<=Math.min(ML,n-i);l++){const w=cs.slice(i,i+l).join("");if(l>1&&!D.has(w))continue;const sc=best[i]+(D.has(w)?l*l:0.5);if(sc>best[i+l]){best[i+l]=sc;from[i+l]=i}}}
+  const out=[];let e=n;while(e>0){const b=from[e];out.unshift([b,e,cs.slice(b,e).join("")]);e=b}return out}
+let lkRun="",lkTok=null;
+function lkShow(run,idx){lkRun=run;const t=seg(run);lkTok=t.find(x=>idx>=x[0]&&idx<x[1])||t[0];lkDraw(t)}
+function lkDraw(t){
+  const w=lkTok[2],d=D.get(w),inW=wMap().get(w),mine=(S.mine||[]).some(m=>m[0]===w);
+  const ent=inW||(S.mine||[]).find(m=>m[0]===w)||(d?[w,d[0],d[1],0]:[w,"?","Chưa có trong từ điển (báo mình để bổ sung)",0]);
+  let el=$("lk");if(!el){el=document.createElement("div");el.id="lk";document.body.appendChild(el)}
+  const saved=inW||mine;
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div class="w0 zh">${w}</div><button class="ghost" id="lkx" style="min-height:40px;padding:6px 14px">Đóng</button></div>
+  <div class="py">${ent[1]} <button class="ghost" id="lks" style="min-height:36px;padding:4px 10px;font-size:15px">🔊</button></div>
+  <div class="hint" style="margin-top:6px"><b>Hán Việt: ${hvOf(w)}</b><small>Nhớ mặt chữ qua âm Hán Việt</small></div>
+  <div class="mean" style="margin:8px 0">${ent[2]}</div>
+  <div class="hint" style="background:#f6f3ee">${tach([w])}</div>
+  ${t.length>1?`<div class="meta" style="margin-top:8px">Câu được tách như sau (bấm để xem từng từ):</div><div class="tk zh">${t.map((x,i)=>`<button data-k="${i}" class="${x===lkTok?"on":""}">${x[2]}</button>`).join("")}</div>`:""}
+  ${saved?`<div class="meta" style="margin-top:8px">${inW&&inW[3]!==99?"✓ Từ này đã có trong thẻ ôn (Bài "+inW[3]+")":"✓ Đã lưu vào sổ từ"}</div>`:`<button id="lkv" style="width:100%;margin-top:8px">＋ Lưu vào sổ từ để ôn thẻ</button>`}`;
+  el.style.display="block";
+  $("lkx").onclick=()=>{el.style.display="none"};
+  $("lks").onclick=()=>speak(w);
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{lkTok=t[+b.dataset.k];lkDraw(t)});
+  const v=$("lkv");if(v)v.onclick=()=>{S.mine=S.mine||[];S.mine.push([ent[0],ent[1],ent[2],99]);W.push([ent[0],ent[1],ent[2],99]);refAV();save();lkDraw(t)}}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("i.c");
+  if(c&&c.closest(".tp")){e.stopPropagation();e.preventDefault();lkShow(c.parentNode.dataset.t,+c.dataset.i);return}
+  const el=$("lk");if(el&&el.style.display==="block"&&!el.contains(e.target))el.style.display="none"},true);
+(S.mine||[]).forEach(m=>{if(!W.some(w=>w[0]===m[0]))W.push(m)});
+const refAV=()=>{AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b)};refAV();
 
 go();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
