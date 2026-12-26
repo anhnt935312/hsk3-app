@@ -299,6 +299,65 @@ M("9. A：刘医生，您下个星期来医院吗？ B：我下个星期一不�
 M("10. A：你疼了多长时间了？ B：有时候疼，有时候不疼，（ ）一个月吧。",["A 注意","B 突然","C 差不多","D 其他","E 以后"],2,"差不多一个月 = khoảng chừng một tháng (ước lượng).")
 ]}
 ];
+const MA9=["A 我有点儿不舒服，就先回来了。","B 晚上还要开车呢，来杯饮料吧。","C 他搬家了，现在住的地方离公司很远。","D 真的吗？那我多做一些练习，希望能考好。","E 当然。我们先坐公交车，然后换地铁。","F 是啊，从南边走到北边要一个小时呢。"];
+const MB9=["A 卡","B 只是","C 网球","D 练习","E 鞋","F 运动会"];
+EX[9]=[
+{t:"1. Chữ Hán: chữ giống nhau & chữ nhiều âm",items:[
+M("你有什么（ ）好？ Chọn chữ đúng:",["爱","受"],0,"“爱好” (àihào) = sở thích. 爱 (yêu) có bộ 爫 ở trên và 友 ở dưới (bạn bè mà yêu nhau). 受 (nhận) chỉ có 又 ở dưới, không có 友."),
+M("我（ ）到姐姐的影响，也喜欢拍照了。 Chọn chữ đúng:",["受","爱"],0,"“受到影响” (shòudào yǐngxiǎng) = chịu ảnh hưởng. 受 có phần dưới là 又. Nhớ: 爱 có 友 (tình bạn), 受 có 又."),
+M("“几”trong 几个 đọc là gì?",["jǐ","jī"],0,"几个 (jǐ gè) = mấy cái / vài cái. Khi chỉ số lượng, 几 đọc jǐ (thanh 3)."),
+M("“几”trong 几乎 đọc là gì?",["jǐ","jī"],1,"几乎 (jīhū) = hầu như, gần như. Trong từ này 几 đọc jī (thanh 1). 天太黑了，我几乎看不见 = trời tối quá, tôi hầu như không thấy.")
+]},
+{t:"2. Từ vựng: chọn từ điền chỗ trống",note:"Từ cho sẵn: 参加、比赛、运动会、运动员、奥运会、成绩、得到、受到、影响、练习、练球、做运动、网球、羽毛球、足球、球场、校园、世界、主要、几乎、只是、卡。Gõ chữ Hán vào ô.",items:[
+F("现在有羽毛球（___），快打开电视看看吧。",["比赛"],"有羽毛球比赛 = đang có trận cầu lông. Muốn xem thì bật TV."),
+F("运动会结束了吗？我们班的（___）怎么样？",["成绩"],"我们班的成绩 = thành tích của lớp mình. 成绩 (chéngjì) = thành tích, điểm số."),
+F("那名（___）觉得不舒服，现在要休息一下。",["运动员"],"那名 là lượng từ (cho người, vận động viên) → 那名运动员 = vận động viên đó."),
+F("下课以后我要去球场（___）球，你也一起去吧。",["练"],"练球 (liàn qiú) = tập bóng. 练 + 球. Ở đây chỉ cần điền 练."),
+F("我最喜欢看网球比赛，你喜欢看什么（___）比赛？",["球"],"什么球比赛 / 什么球的比赛 = trận bóng gì. Hỏi môn bóng yêu thích, câu trước đã nói 网球比赛.")
+]},
+{t:"3. Đọc hiểu: ghép câu hỏi với câu trả lời",items:[
+M("11. 你们的校园真大啊！",MA9,5,"Khen khuôn viên trường rộng → đáp đồng tình “Đúng, đi từ phía nam sang phía bắc mất một tiếng đấy.”"),
+M("12. 大家都去上体育课了，你怎么没去？",MA9,0,"Hỏi sao không đi học thể dục → lý do: “Mình hơi khó chịu nên về trước.” 有点儿不舒服 = hơi không khỏe."),
+M("13. 小李最近经常迟到，你知道怎么回事吗？",MA9,2,"Hỏi sao Tiểu Lý hay đến muộn → “Anh ấy chuyển nhà rồi, chỗ ở bây giờ cách công ty rất xa.”"),
+M("14. 菜点好了，你想喝点儿什么？来瓶啤酒？",MA9,1,"Mời uống bia → từ chối: “Tối còn phải lái xe, cho tôi ly nước ngọt thôi.” 饮料 = đồ uống."),
+M("15. 如果你这次考试能得到好成绩，我就送你一个相机。",MA9,3,"Hứa tặng máy ảnh nếu thi tốt → phản ứng “Thật à? Vậy mình làm thêm bài tập, hy vọng thi tốt.” 希望能考好.")
+]},
+{t:"4. Đọc hiểu: chọn từ điền chỗ trống",note:"Từ cho sẵn: A 卡 · B 只是 · C 网球 · D 练习 · E 鞋 · F 运动会 (E 鞋 không dùng).",items:[
+M("16. 老师让我们参加完（ ）回教室。",MB9,5,"参加完运动会 = tham gia xong hội thao rồi về lớp. 参加 + 运动会."),
+M("17. 我听得懂中国人说话，（ ）看不懂汉字。",MB9,1,"只是 = chỉ là (nhưng). “Nghe hiểu người Trung Quốc nói, chỉ là không đọc được chữ Hán.” Có ý chuyển ngoặt nhẹ."),
+M("18. 很多事情都是这样：（ ）得越多，得到的成绩就会越好。",MB9,3,"练习得越多，成绩越好 = luyện tập càng nhiều, thành tích càng tốt. 越…越…"),
+M("19. A：你会打（ ）吗？ B：我不会打，但是我经常去看比赛。",MB9,2,"打网球 = đánh tennis. Động từ 打 đi với các môn bóng (打网球, 打羽毛球)."),
+M("20. A：张老师，还您公交（ ），谢谢您。 B：别客气。我有两张，如果以后忘带了，就告诉我。",MB9,0,"公交卡 = thẻ xe buýt. A mượn thẻ, nay trả lại; B còn hai thẻ.")
+]},
+{t:"5. Đọc hiểu đoạn văn ngắn",items:[
+M("21. 儿子最近天天上网看电影，影响了学习成绩，我和妻子都很着急。——关于儿子，可以知道什么？",["A 很着急","B 不喜欢看电影","C 最近总是上网"],2,"“天天上网看电影” = ngày nào cũng lên mạng xem phim → C. Người lo là bố mẹ (A sai), cậu con thì thích xem phim (B sai)."),
+M("22. 大家注意，山路越来越难走，都小心一点儿。大家可以穿上大衣，因为越高越冷，别感冒了。——他们在做什么？",["A 爬山","B 看病","C 买大衣"],0,"“山路越来越难走”, “越高越冷” → đang leo núi. 越…越… = càng … càng …"),
+M("23. （为了参加唱歌比赛，妹妹准备了一个多月，每天晚饭后都给我们唱一个小时，我们觉得她唱得好极了。比赛那天，妹妹穿上漂亮的衣服，高高兴兴地去了。晚上我下课回到家，发现妹妹难过得很，我以为她没有得到好成绩，没想到她告诉我，她记错时间了，她到的时候，比赛早就结束了。）关于妹妹，可以知道什么？",["A 没有漂亮的衣服","B 没时间准备比赛","C 每天在家练习唱歌"],2,"Em gái chuẩn bị hơn một tháng, mỗi tối sau cơm hát cho cả nhà nghe → ngày nào cũng luyện hát ở nhà. Cô có váy đẹp (A sai) và có chuẩn bị (B sai)."),
+M("24. （同一段文章）妹妹为什么很难过？",["A 她唱错了","B 比赛迟到了","C 比赛成绩不好"],1,"Cô nhớ nhầm giờ, đến nơi thì cuộc thi “早就结束了” (đã kết thúc từ lâu) → đến muộn. Không phải hát sai hay điểm kém, vì cô chưa thi được.")
+]},
+{t:"6. Viết chữ theo pinyin",note:"Gõ đúng MỘT chữ Hán cho chỗ trống.",items:[
+F("25. 这本书（___）要介绍了中国人的姓名。  (zhǔ)",["主"],"主要 (zhǔyào) = chủ yếu. “Cuốn sách chủ yếu giới thiệu họ tên người Trung Quốc.”"),
+F("26. 你感冒好了吗？会不会影响你（___）加比赛？  (cān)",["参"],"参加 (cānjiā) = tham gia. 参加比赛 = tham gia thi đấu."),
+F("27. （___）界很大，很多人都想走出去看看。  (shì)",["世"],"世界 (shìjiè) = thế giới. 世 gồm 廿 + 一 uốn cong.")
+]},
+{t:"7. Đặt câu với từ cho sẵn",note:"App chỉ kiểm tra bạn có dùng đúng từ không. Câu mẫu do máy soạn, không phải đáp án duy nhất.",items:[
+T("28. (Hình: nhóm bạn reo hò, giơ tay mừng chiến thắng) Dùng 校园 đặt câu.","校园","我们的校园很大，也很漂亮。","校园 (xiàoyuán) = khuôn viên trường. 在校园里 = trong khuôn viên trường."),
+T("29. (Hình: cô gái đang đánh tennis trên sân) Dùng 练习 đặt câu.","练习","她每天下课后都练习打网球。","练习 = luyện tập. 练习 + động từ/danh từ: 练习打网球, 做练习 = làm bài tập."),
+T("30. (Hình: các vận động viên chạy trên đường chạy) Dùng 运动会 đặt câu.","运动会","学校的运动会下个星期开始。","运动会 = hội thao. 参加运动会 = tham gia hội thao.")
+]},
+{t:"8. Tổng hợp cuối bài (giáo trình): chọn từ điền chỗ trống",note:"Nhóm 1 (1-5): A 世界 · B 成绩 · C 球场 · D 参加 · E 影响. Nhóm 2 (6-10): A 只是 · B 几乎 · C 主要 · D 得到 · E 受.",items:[
+M("1. 我的腿不舒服，所以没（ ）这次网球比赛。",["A 世界","B 成绩","C 球场","D 参加","E 影响"],3,"没参加比赛 = không tham gia trận đấu, vì chân khó chịu."),
+M("2. 学校的（ ）上，每天都有很多同学在那儿做运动。",["A 世界","B 成绩","C 球场","D 参加","E 影响"],2,"学校的球场上 = trên sân bóng của trường. Nơi các bạn vận động."),
+M("3. 运动员们为了得到好（ ），每天要练十多个小时。",["A 世界","B 成绩","C 球场","D 参加","E 影响"],1,"得到好成绩 = đạt thành tích tốt. 为了 + mục đích."),
+M("4. 受到天气的（ ），今天的足球比赛要晚两个小时开始。",["A 世界","B 成绩","C 球场","D 参加","E 影响"],4,"受到…的影响 = chịu ảnh hưởng của …. Mẫu quen thuộc của bài này."),
+M("5. 这位运动员觉得（ ）上最重要的运动会就是奥运会。",["A 世界","B 成绩","C 球场","D 参加","E 影响"],0,"世界上 = trên thế giới. “Hội thao quan trọng nhất thế giới là Olympic.”"),
+M("6. A：她游泳游得快吗？ B：她（ ）每天都游，现在游得特别快。",["A 只是","B 几乎","C 主要","D 得到","E 受"],1,"几乎每天都游 = hầu như ngày nào cũng bơi, nên bây giờ bơi rất nhanh."),
+M("7. A：他们以前每年都是第一名，为什么今年成绩这么不好？ B：我觉得（ ）是因为好多老球员病了。",["A 只是","B 几乎","C 主要","D 得到","E 受"],2,"主要是因为… = chủ yếu là vì …. Giải thích nguyên nhân chính."),
+M("8. A：你打得这么好，是羽毛球运动员吗？ B：打羽毛球（ ）我的兴趣，我不是运动员。",["A 只是","B 几乎","C 主要","D 得到","E 受"],0,"只是我的兴趣 = chỉ là sở thích của tôi. “Tôi không phải vận động viên.”"),
+M("9. A：（ ）我爸爸的影响，我十几岁就开始打网球了。 B：现在你也开始影响我，我也喜欢上了打网球。",["A 只是","B 几乎","C 主要","D 得到","E 受"],4,"受 + 到 + 影响 → câu thường là 受到…的影响. Ở đây thiếu 到, nên chỉ cần 受 (受我爸爸的影响). Cũng có thể nói 受到."),
+M("10. A：我听说你参加了学校的运动会？ B：是的。虽然没有（ ）很好的成绩，但是我认识了很多新朋友。",["A 只是","B 几乎","C 主要","D 得到","E 受"],3,"没有得到很好的成绩 = không đạt thành tích tốt. 得到 (dédào) = đạt được.")
+]}
+];
 /* ====== giao diện bài tập ====== */
 const exNorm=s=>String(s||"").replace(/[\s。，、！？,.!?（）()]/g,"");
 function exStore(){S.ex=S.ex||{};return S.ex}
