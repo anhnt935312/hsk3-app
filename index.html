@@ -249,7 +249,7 @@ function vBai(){
   h+=`<div class="card"><h1 style="font-size:16px">Lộ trình theo tuần</h1><table>`+PLAN.map(p=>`<tr><td><b>${p[0]}</b><br><span class="meta">${p[1]}</span></td><td>${p[2]}</td></tr>`).join("")+`</table></div>`;
   $("app").innerHTML=h;bindBanner();if($("rfr"))$("rfr").onclick=async()=>{try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
   document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(W.some(w=>w[3]===n)){curBai=n;vBai()}else alert("Bài "+n+" sắp có, đang được thêm.")})}
-let bdTab="kk",kkS={py:0,tr:0,cz:{}};
+let gvS=0;let bdTab="kk",kkS={py:0,tr:0,cz:{}};
 function vBaiDetail(n){
   const ws=W.filter(w=>w[3]===n),L=LES[n],G=GR[n],hasK=typeof KK!=="undefined"&&KK[n],hasE=typeof EX!=="undefined"&&EX[n];
   let h=`<button class="ghost" id="bk" style="min-height:44px;padding:8px 14px;margin-bottom:10px">‹ Danh sách bài</button><h1>Bài ${n}${L?": <span class='zh tp'>"+zx(L[0])+"</span>":""}</h1>${L?`<p class="meta">${L[1]}</p>`:""}
@@ -259,13 +259,14 @@ function vBaiDetail(n){
   if(exMode)h+=exHtml(n);
   else if(kkMode)h+=kkHtml(n);
   else{
-  if(G){h+=`<h1 style="font-size:17px">Phần giảng ngữ pháp</h1>`+G.map((g,i)=>`<div class="card gp tp"><h3 class="zh">${i+1}. ${zx(g[0])}</h3><p>${zx(g[1])}</p>`+g[2].map(e=>`<div class="ex" data-sp="${e[0]}"><div class="zh">${zx(e[0])} 🔊</div><div class="pyl">${PYS[e[0]]||""}</div><div class="meta">${e[1]}</div><div class="exb"><button class="ghost" data-pyb>Hiện pinyin</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`).join("")+(g[3]?`<div class="tip">💡 ${zx(g[3])}</div>`:"")+`</div>`).join("")}
+  if(G){h+=`<h1 style="font-size:17px">Phần giảng ngữ pháp</h1><div class="row" style="margin:0 0 12px"><button class="ghost" id="gvall">${gvS?"Ẩn":"Hiện"} nghĩa tiếng Việt cả bài</button></div>`+G.map((g,i)=>`<div class="card gp tp"><h3 class="zh">${i+1}. ${zx(g[0])}</h3><p>${zx(g[1])}</p>`+g[2].map(e=>`<div class="ex" data-sp="${e[0]}"><div class="zh">${zx(e[0])} 🔊</div><div class="pyl">${PYS[e[0]]||""}</div><div class="meta gvi" style="display:${gvS?"block":"none"}">${e[1]}</div><div class="exb"><button class="ghost" data-pyb>Hiện pinyin</button><button class="ghost" data-gvb>${gvS?"Ẩn":"Xem"} nghĩa</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`).join("")+(g[3]?`<div class="tip">💡 ${zx(g[3])}</div>`:"")+`</div>`).join("")}
   else h+=`<div class="card"><p class="meta">Phần giảng ngữ pháp Bài ${n} sẽ được chuyển vào đây ở đợt sau. Hiện bạn học từ vựng của bài này trước.</p></div>`;
   h+=`<h1 style="font-size:17px">Từ vựng (${ws.length})</h1><div class="card" style="padding:4px 16px">`+ws.map(w=>`<div class="wrow" data-sp="${w[0]}"><div class="h zh tp" style="font-size:26px;min-width:90px">${zx(w[0])}</div><div class="t"><div>${w[2]}</div><div class="meta">${w[1]} · ${hvOf(w[0])}</div></div></div>`).join("")+`</div>`;
   }
   $("app").innerHTML=h;$("app").classList.toggle("wide",!!kkMode);
   document.querySelectorAll("[data-bd]").forEach(b=>b.onclick=()=>{bdTab=b.dataset.bd;vBaiDetail(n);window.scrollTo(0,0)});
   if(exMode)exBind(n);if(kkMode)kkBind(n);
+  if($("gvall"))$("gvall").onclick=()=>{gvS=gvS?0:1;vBaiDetail(n)};
   $("bk").onclick=()=>{curBai=0;$("app").classList.remove("wide");vBai()};
   $("rv").onclick=()=>{S.lesson=n;save();Q=[];cur=null;tab="the";go()};
   $("tp").onclick=()=>{S.lesson=n;save();gw=null;tab="go";go()};
@@ -575,8 +576,9 @@ function pronCheck(box,sent,btn){
   r.onend=()=>{clearTimeout(tmo);reset();if(!got&&!errd)say("Máy không nghe thấy gì (hoặc không nhận ra giọng). Kiểm tra micro đã bật chưa, đọc to sát micro rồi bấm 🎤 lại.","warn")};
   const tmo=setTimeout(()=>{try{r.stop()}catch(e){}},15000);
   try{r.start()}catch(e){reset();say("Không bật được micro ("+(e&&e.name||"lỗi")+"). Thử bấm lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad")}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mic],[data-pyb]");if(!b)return;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mic],[data-pyb],[data-gvb]");if(!b)return;
   e.stopPropagation();const ex=b.closest(".ex");
+  if(b.dataset.gvb!==undefined){const m=ex.querySelector(".gvi"),on=m.style.display!=="block";m.style.display=on?"block":"none";b.textContent=(on?"Ẩn":"Xem")+" nghĩa";return}
   if(b.dataset.mic!==undefined)pronCheck(ex,ex.dataset.sp,b);
   else{const l=ex.querySelector(".pyl"),on=l.style.display!=="block";l.style.display=on?"block":"none";b.textContent=on?"Ẩn pinyin":"Hiện pinyin"}},true);
 function zx(t){return String(t).replace(HANRE,r=>`<span data-t="${r}">`+[...r].map((c,i)=>`<i class="c" data-i="${i}">${c}</i>`).join("")+`</span>`)}
