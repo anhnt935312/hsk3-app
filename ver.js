@@ -1,1 +1,1 @@
-const APPV='hsk3-v66';
+const APPV='hsk3-v67';

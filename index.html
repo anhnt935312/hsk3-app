@@ -90,6 +90,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8p
 <nav id="nav"></nav>
 <script src="kk.js"></script>
 <script src="ex.js"></script>
+<script src="gx.js"></script>
 <script src="ver.js"></script>
 <script>
 /* ====== DỮ LIỆU: [chữ, pinyin, nghĩa, bài] ====== */
@@ -444,6 +445,82 @@ function rpool(){const ty=S.rvT||"all",L=S.lesson,ls=learnedSet();
 function dueInfo(){const o=S.lesson,t=S.rvT;S.lesson=0;S.rvT="all";const ps=rpool();S.lesson=o;S.rvT=t;
   const d=ps.filter(isDue),nw=ps.filter(isNew);
   return{due:d.length,dw:d.filter(c=>!c.g).length,dg:d.filter(c=>c.g).length,nw:Math.min(10,nw.filter(c=>!c.g).length)+Math.min(6,nw.filter(c=>c.g).length)}}
+/* ====== BÀI TẬP NGỮ PHÁP CHỦ ĐỘNG (xếp câu / điền chỗ trống / dịch Việt→Hán) ====== */
+let gx=null;
+const gxNorm=k=>Array.isArray(k[0])?k:[k];
+function gxPick(w){
+  if(typeof GX==="undefined")return null;
+  const ids=w.id.slice(1).split(".").map(Number),P=GX[ids[0]]&&GX[ids[0]][ids[1]];if(!P)return null;
+  const s=st(w),turn=(s.ok||0)+(s.ng||0),j=w.t==="s"?ids[2]:0;
+  const list=w.t==="p"?(P.t||[]).map(d=>({k:"t",d})):(P.o||[]).map(d=>({k:"o",d})).concat((P.f||[]).map(d=>({k:"f",d})));
+  return list.length?list[(j+turn)%list.length]:null}
+function gxInit(w){
+  if(gx&&gx.w===w)return gx;
+  const it=gxPick(w);if(!it)return null;
+  gx={w,k:it.k,d:it.d,picks:[],order:[],val:"",fin:0,rec:0,hint:0,shown:0,res:null};
+  if(it.k==="o"){const n=it.d[0].length,corr=it.d[0].join("");let o,t=0;do{o=shuffle([...Array(n).keys()]);t++}while(t<12&&o.map(i=>it.d[0][i]).join("")===corr);gx.order=o}
+  return gx}
+function gxRec(ok){const g=gx;if(g.rec)return;g.rec=1;if(ok)good(g.w,!!g.hint);else{bad(g.w);Q.splice(Math.min(3,Q.length),0,g.w)}done++}
+function gxGradeT(d,val){
+  const u=hanOnly(val).join("");
+  if(!u)return{ok:0,html:`<div class="res bad">Bạn chưa gõ gì. Hãy gõ câu bằng chữ Hán rồi bấm Kiểm tra.</div>`};
+  const keys=d[2].map(gxNorm),miss=keys.filter(k=>!k[0].some(a=>u.includes(a))),bd=(d[3]||[]).filter(b=>u.includes(b[0]));
+  const ok=!miss.length&&!bd.length,pct=(keys.length-miss.length)/keys.length;
+  const notes=[];
+  if(miss.length)notes.push("Còn thiếu hoặc sai: "+miss.map(k=>`<b style="font-size:19px">${k[1]||k[0][0]}</b>`).join("、")+".");
+  bd.forEach(b=>notes.push("⚠ "+b[1]));
+  const cls=ok?"good":pct>=0.5?"warn":"bad",head=ok?"✓ Đúng rồi!":pct>=0.5?"≈ Gần đúng, còn lỗi":"✗ Chưa đúng";
+  return{ok,html:`<div class="res ${cls}"><b>${head}</b>${notes.length?"<ul style='margin:6px 0 0 18px;padding:0'>"+notes.map(n=>`<li style="margin:4px 0">${n}</li>`).join("")+"</ul>":""}<div class="meta" style="margin-top:6px">Máy chấm theo từ khóa và mẫu câu nên có thể chưa đúng nếu bạn diễn đạt khác hẳn.</div></div>`}}
+function gxExplain(w){return`<div class="hint" style="background:#f2f0ff"><b class="zh">${zx(w.name)}</b><br>${w.exp}${w.note?`<br><i style="font-size:15px">${w.note}</i>`:""}</div>`}
+function gxView(w){
+  const g=gx,d=g.d,k=g.k;
+  let h=`<div class="hint" style="background:#fff0e8;margin-top:12px">Điểm ngữ pháp: <b class="zh">${zx(w.name)}</b><small>${k==="o"?"Sắp xếp các mảnh thành câu đúng.":k==="f"?"Gõ chữ Hán còn thiếu vào chỗ trống.":"Dịch sang tiếng Trung, dùng đúng mẫu câu này."}</small></div>`;
+  if(g.hint&&!g.fin)h+=gxExplain(w);
+  h+=`<div style="font-size:20px;text-align:center;margin:14px 0 8px;font-weight:600">${k==="t"?d[0]:k==="o"?d[1]:d[2]}</div>`;
+  if(k==="o"){
+    const ch=d[0],used=new Set(g.picks);
+    h+=`<div id="gxa" style="min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">${g.picks.length?g.picks.map((i,p)=>`<button class="chip on zh" style="font-size:22px" data-gp="${p}" ${g.fin?"disabled":""}>${ch[i]}</button>`).join(""):`<span class="meta">Bấm các mảnh bên dưới theo thứ tự</span>`}</div>`;
+    h+=`<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">${g.order.map(i=>`<button class="chip zh" style="font-size:22px;${used.has(i)?"opacity:.3":""}" data-gc="${i}" ${used.has(i)||g.fin?"disabled":""}>${ch[i]}</button>`).join("")}</div>`;
+  }else if(k==="f"){
+    const p=d[0].split("___");
+    h+=`<div class="zh" style="font-size:26px;text-align:center;margin:10px 0;line-height:2">${p[0]}<input id="gxi" class="qi" value="${g.val.replace(/"/g,"")}" ${g.fin?"disabled":""} style="width:4.2em;text-align:center;font-size:24px;border-bottom:2px solid var(--accent)" autocapitalize="off" autocomplete="off" spellcheck="false">${p[1]}</div>${d[3]?`<p class="meta center">Gợi ý: ${d[3]}</p>`:""}`;
+  }else{
+    h+=`<input id="gxi" class="qi" placeholder="Gõ câu bằng chữ Hán…" value="${g.val.replace(/"/g,"")}" ${g.fin?"disabled":""} style="width:100%" autocapitalize="off" autocomplete="off" spellcheck="false">`;
+  }
+  const ans=k==="o"?d[0].join("")+"。":k==="f"?d[0].replace("___",d[1][0]):d[1];
+  const ansHtml=`<div class="hint"><b>Đáp án:</b> <span class="zh tp" style="font-size:21px">${zx(ans)}</span>${k==="t"?"":`<small>${k==="o"?d[1]:d[2]}</small>`}${k==="f"&&d[1].length>1?`<small>Cũng đúng: ${d[1].join("、")}</small>`:""}</div>`;
+  if(g.res)h+=g.res;
+  if(g.fin||g.shown){h+=ansHtml+gxExplain(w)+`<div class="row"><button id="gxn">Tiếp →</button></div>`}
+  else{
+    h+=`<div class="row"><button id="gxk">Kiểm tra</button>${k==="o"?`<button class="ghost" id="gxc">Xóa</button>`:""}</div><div class="row"><button class="ghost" id="gxh" ${g.hint?"disabled":""}>💡 Xem cách dùng</button>${g.res?`<button class="ghost" id="gxs">Xem đáp án</button>`:""}</div>${g.hint?`<p class="meta center">Bạn đã xem gợi ý nên thẻ sẽ không lên bậc.</p>`:""}`;
+  }
+  return h}
+function gxBind(w){
+  const g=gx,d=g.d,k=g.k,rd=()=>{const i=$("gxi");if(i)g.val=i.value};
+  document.querySelectorAll("[data-gc]").forEach(b=>b.onclick=()=>{g.picks.push(+b.dataset.gc);vThe()});
+  document.querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>{g.picks.splice(+b.dataset.gp,1);vThe()});
+  if($("gxc"))$("gxc").onclick=()=>{g.picks=[];g.res=null;vThe()};
+  if($("gxh"))$("gxh").onclick=()=>{rd();g.hint=1;vThe()};
+  if($("gxs"))$("gxs").onclick=()=>{rd();g.shown=1;vThe()};
+  if($("gxn"))$("gxn").onclick=()=>next();
+  const run=()=>{rd();
+    if(k==="o"){
+      if(!g.picks.length){g.res=`<div class="res bad">Hãy bấm các mảnh để ghép câu trước.</div>`;vThe();return}
+      const mine=g.picks.map(i=>d[0][i]).join(""),ok=mine===d[0].join("")||(d[2]||[]).includes(mine);
+      g.fin=1;gxRec(ok);
+      g.res=ok?`<div class="res good"><b>✓ Đúng rồi!</b></div>`:`<div class="res bad"><b>✗ Chưa đúng</b><br>Bạn xếp: <span class="zh">${mine||"—"}</span></div>`;vThe()}
+    else if(k==="f"){
+      const u=hanOnly(g.val).join("");
+      if(!u){g.res=`<div class="res bad">Bạn chưa gõ chữ Hán nào vào chỗ trống.</div>`;vThe();return}
+      const ok=d[1].includes(u);g.fin=1;gxRec(ok);
+      g.res=ok?`<div class="res good"><b>✓ Đúng rồi!</b></div>`:`<div class="res bad"><b>✗ Chưa đúng</b><br>Bạn gõ: <span class="zh">${u}</span></div>`;vThe()}
+    else{
+      const r=gxGradeT(d,g.val);g.res=r.html;
+      if(r.ok){g.fin=1;gxRec(true)}else if(hanOnly(g.val).length)gxRec(false);
+      vThe()}};
+  if($("gxk"))$("gxk").onclick=run;
+  if($("gxi"))$("gxi").addEventListener("keydown",e=>{if(e.key==="Enter")run()})}
+
 let Q=[],cur=null,fl=false,hv1=false,hv2=false,hinted=false,done=0,free=false;
 function buildQ(freeMode){
   free=freeMode;const p=rpool();
@@ -451,7 +528,7 @@ function buildQ(freeMode){
   else{const due=shuffle(p.filter(isDue));const nw=p.filter(isNew);
     Q=due.concat(shuffle(shuffle(nw.filter(c=>!c.g)).slice(0,10).concat(shuffle(nw.filter(c=>c.g)).slice(0,6))))}
   done=0;next()}
-function next(){cur=Q.shift()||null;fl=hv1=hv2=hinted=false;vThe()}
+function next(){cur=Q.shift()||null;fl=hv1=hv2=hinted=false;gx=null;vThe()}
 const hvRuns=s=>{try{return(String(s).match(HANRE)||[]).flatMap(r=>seg(r).map(t=>hvOf(t[2]))).join(" · ")}catch(e){return(String(s).match(HANRE)||[]).map(hvOf).join(" · ")}};
 function vThe(){
   const p=rpool(),due=p.filter(isDue).length,nwW=Math.min(10,p.filter(c=>!c.g&&isNew(c)).length),nwG=Math.min(6,p.filter(c=>c.g&&isNew(c)).length),nw=nwW+nwG,mastered=p.filter(w=>st(w).box>=4).length,ty=S.rvT||"all",ls=learnedSet();
@@ -466,6 +543,8 @@ function vThe(){
     if(!(due+nw))$("s1").disabled=true;if(!p.length)$("s2").disabled=true;return}
   const w=cur;
   h+=`<div class="card"><div class="meta center">Còn ${Q.length+1} thẻ · Bài ${w.g?w.n:w[3]}${w.g?" · "+(w.t==="s"?"Ngữ pháp (câu ví dụ)":"Ngữ pháp (điểm)"):""}</div>`;
+  if(w.g&&gxInit(w)){h+=gxView(w)+`</div>`;$("app").innerHTML=h;bindChips(()=>{Q=[];cur=null;vThe()});bindBanner();
+    document.querySelectorAll("[data-ty]").forEach(b=>b.onclick=()=>{S.rvT=b.dataset.ty;save();Q=[];cur=null;vThe()});gxBind(w);return}
   if(w.g){
     h+=w.t==="s"?`<div class="big zh mid tp" id="bigc" style="font-size:30px;line-height:1.5">${zx(w.s)}</div><div class="center"><button class="ghost" id="sp" style="min-height:44px;padding:8px 16px">🔊 Nghe</button></div>`
       :`<div style="font-size:25px;font-weight:700;text-align:center;margin:14px 0;line-height:1.4" class="zh">${zx(w.name)}</div><p class="meta center">Điểm ngữ pháp: nhớ cách dùng và cho một ví dụ.</p>`;
