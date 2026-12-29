@@ -733,7 +733,14 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
 const refAV=()=>{AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b)};refAV();
 
 go();
-if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}))}
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}
+const APPV="hsk3-v64";
+(function(){const v=document.createElement("div");v.id="appv";v.textContent="Phiên bản "+APPV.replace("hsk3-","");v.style.cssText="position:fixed;left:6px;bottom:2px;font-size:10px;opacity:.45;pointer-events:none;z-index:5";document.body.appendChild(v);
+ const chk=async()=>{try{if(!navigator.onLine)return;const t=await (await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text();const m=t.match(/const C='([^']+)'/);if(!m||m[1]===APPV)return;
+  if(sessionStorage.getItem("fu")===m[1]){v.textContent="Có bản mới "+m[1]+" nhưng chưa tải được — bấm “Cập nhật app” ở trang chủ";v.style.opacity=1;v.style.color="#b00";return}
+  sessionStorage.setItem("fu",m[1]);v.textContent="Đang cập nhật lên "+m[1]+"…";v.style.opacity=1;
+  for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload()}catch(e){}};
+ chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
 </script>
 </body>
 </html>
