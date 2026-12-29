@@ -70,7 +70,7 @@ nav button.on{color:var(--accent);background:var(--soft)}
 .lcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin-bottom:10px;padding:14px}
 .lcard .n{font-size:26px;font-weight:700;color:var(--accent);min-width:38px}
 .lcard.lock{opacity:.5}
-.gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.pyl{display:none;color:var(--accent);font-size:16px;margin:2px 0}.kl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 24px;padding:12px 0}.kl .pr{grid-column:1/-1}.kl .kzh .zh{font-size:22px;line-height:1.6}.kl .kside .exb{margin-top:0;flex-wrap:wrap}.kl .kside .pyl{margin-top:6px}.kl .kside .vi{margin-top:6px;color:#444}@media(min-width:820px){#app.wide{max-width:1040px}#app.wide .kl{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;border-bottom:1px solid var(--line)}#app.wide .kl .kzh .zh{font-size:26px}}.pr.warn{background:#fff6e5;border-radius:10px;padding:8px 10px;margin-top:6px}.pr.warn .x{color:#c26a00}.exb{display:flex;gap:8px;margin-top:6px}.exb button{min-height:38px;padding:6px 12px;font-size:14px}.exb button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}.pr{margin-top:6px;border-radius:12px;font-size:15px}.pr:empty{display:none}.pr.good,.pr.bad{padding:10px 12px}.pr .g{color:var(--ok);font-weight:700}.pr .x{color:var(--bad);font-weight:700}
+.gp{margin-bottom:14px}.gp h3{font-size:18px;margin:0 0 6px}.ex{padding:8px 0;border-bottom:1px dashed var(--line)}.ex .zh{font-size:20px}.pyl{display:none;color:var(--accent);font-size:16px;margin:2px 0}.kl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 24px;padding:12px 0}.kl .pr{grid-column:1/-1}.kl .kzh .zh{font-size:22px;line-height:1.6}.kl .kside .exb{margin-top:0;flex-wrap:wrap}.kl .kside .pyl{margin-top:6px}.kl .kside .vi{margin-top:6px;color:#444}@media(min-width:820px){#app.wide{max-width:1040px}#app.wide .kl{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;border-bottom:1px solid var(--line)}#app.wide .kl .kzh .zh{font-size:26px}}.ra{margin:8px 0;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fffdf8}.ra .ln{padding:4px 8px;border-radius:8px;font-size:24px;line-height:1.7;border-left:4px solid transparent}.ra .ln.cur{background:#eaf3ff;border-left-color:#2a6fdb}.ra .spk{font-size:14px;margin-right:6px;color:#777}.ra .pend{color:#999}.ra .g{color:var(--ok);font-weight:700}.ra .x{color:var(--bad);font-weight:700}.ra .rst{margin-top:10px}.ra .rst .ex{border-bottom:1px dashed var(--line)}.pr.warn{background:#fff6e5;border-radius:10px;padding:8px 10px;margin-top:6px}.pr.warn .x{color:#c26a00}.exb{display:flex;gap:8px;margin-top:6px}.exb button{min-height:38px;padding:6px 12px;font-size:14px}.exb button.rec{background:var(--bad);color:#fff;border-color:var(--bad)}.pr{margin-top:6px;border-radius:12px;font-size:15px}.pr:empty{display:none}.pr.good,.pr.bad{padding:10px 12px}.pr .g{color:var(--ok);font-weight:700}.pr .x{color:var(--bad);font-weight:700}
 .seg{display:flex;gap:8px;margin:0 0 14px}.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:16px}.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}.spk{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}.vi{display:none;margin:4px 0}input.cz{font-family:inherit;font-size:20px;border:0;border-bottom:2px solid var(--accent);background:#fff7f1;text-align:center;padding:2px 2px;margin:0 2px;border-radius:6px 6px 0 0;min-width:44px}input.cz.ok{background:#e3f6e6;border-color:#2e9e4f}input.cz.bad{background:#fde6e3;border-color:#d64533}.qi{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:6px;font-family:inherit}.tip{background:#f2f0ff;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 
@@ -297,7 +297,7 @@ function kkHtml(n){
   <div class="row" style="margin:0 0 12px"><button class="ghost" id="kpy">${kkS.py?"Ẩn":"Hiện"} pinyin cả bài</button><button class="ghost" id="ktr">${kkS.tr?"Ẩn":"Hiện"} dịch cả bài</button></div>`;
   T.forEach((t,ti)=>{const cz=!!kkS.cz[ti];let blanksN=0;
     h+=`<div class="card gp" data-ti="${ti}"><h3 class="zh" style="font-size:20px">${t.title}</h3><p class="meta">${zx(t.ctx)}<br>${t.ctxvi}</p>
-    <div class="row" style="margin:0 0 8px"><button class="ghost" data-all="${ti}">🔊 Nghe cả bài</button><button class="${cz?"":"ghost"}" data-cz="${ti}">✍ Điền từ: ${cz?"đang bật":"tắt"}</button></div>`;
+    <div class="row" style="margin:0 0 8px"><button class="ghost" data-all="${ti}">🔊 Nghe cả bài</button><button class="ghost" data-rall="${ti}">🎤 Đọc cả bài</button><button class="${cz?"":"ghost"}" data-cz="${ti}">✍ Điền từ: ${cz?"đang bật":"tắt"}</button></div><div class="ra" id="ra${ti}" style="display:none"></div>`;
     t.lines.forEach((l,li)=>{
       let zhH;
       if(cz){const hints=[];zhH=kkBlanks(n,l[1]).map(p=>{if(!p[0])return zx(p[1]);blanksN++;const d=D.get(p[1]);hints.push(`<b>${hints.length+1}</b>. ${d?d[1]:""}`);return`<input class="cz" data-a="${p[1]}" placeholder="${hints.length}" size="${Math.max(2,p[1].length*2)}" style="width:${Math.max(2.6,p[1].length*1.5+1.4)}em" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">`}).join("");
@@ -313,6 +313,7 @@ function kkBind(n){
   $("kpy").onclick=()=>{kkS.py=kkS.py?0:1;vBaiDetail(n)};
   $("ktr").onclick=()=>{kkS.tr=kkS.tr?0:1;vBaiDetail(n)};
   A.querySelectorAll("[data-cz]").forEach(b=>b.onclick=()=>{kkS.cz[b.dataset.cz]=!kkS.cz[b.dataset.cz];vBaiDetail(n)});
+  A.querySelectorAll("[data-rall]").forEach(b=>b.onclick=()=>kkReadAll(n,+b.dataset.rall));
   A.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>speak(T[+b.dataset.all].lines.map(l=>l[1]).join("")));
   A.querySelectorAll("[data-spk]").forEach(b=>b.onclick=()=>speak(b.closest(".ex").dataset.sp));
   A.querySelectorAll("[data-vib]").forEach(b=>b.onclick=()=>{const v=b.closest(".ex").querySelector(".vi"),on=v.style.display!=="block";v.style.display=on?"block":"none";b.textContent=(on?"Ẩn":"Xem")+" dịch"});
@@ -325,6 +326,57 @@ function kkBind(n){
     $("cs"+b.dataset.chk).innerHTML=`<b>Đúng ${ok}/${ins.length}</b>${ok===ins.length?" 🎉 Xuất sắc!":" — ô đỏ là chưa đúng, thử lại hoặc bấm “Xem đáp án”."}`});
   A.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{b.closest(".card").querySelectorAll("input.cz").forEach(i=>{i.value=i.dataset.a;i.classList.remove("bad");i.classList.add("ok")})})}
 
+
+/* ====== ĐỌC CẢ BÀI ====== */
+function kkReadAll(n,ti){
+  const box=$("ra"+ti),L=KK[n][ti].lines;
+  if(box.style.display==="block"&&!box.dataset.busy){box.style.display="none";return}
+  if(recNow){try{recNow.abort()}catch(e){}recNow=null}
+  const tg=[],ln=[];L.forEach((l,li)=>hanOnly(l[1]).forEach(c=>{tg.push(c);ln.push(li)}));
+  const cnt=L.map((_,li)=>ln.filter(x=>x===li).length);
+  box.style.display="block";box.dataset.busy="";
+  const MAXS=180;let r=null,running=false,done=[],cur="",t0=0,tmr=null,raf=0,errmsg="";
+  const spoken=()=>hanOnly(done.join("")+cur);
+  const body=m=>{let k=0;return L.map((l,li)=>{const st=hanOnly(l[1]);let h="";
+      for(const ch of l[1]){if(/[\u4e00-\u9fff]/.test(ch)){const i=k++;h+=`<span class="${m?(m.ok[i]?"g":(i<=m.last?"x":(m.fin?"x":"pend"))):"pend"}">${ch}</span>`}else h+=`<span class="pend" style="font-weight:400">${ch}</span>`}
+      return`<div class="ln zh" data-li="${li}">${l[0]?`<span class="spk">${l[0]}</span>`:""}${h}</div>`}).join("")};
+  const calc=fin=>{const m=lcsMark(tg,spoken());let last=-1;m.ok.forEach((v,i)=>{if(v)last=i});m.last=last;m.fin=fin;return m};
+  const draw=(fin)=>{const m=calc(fin),el=box.querySelector(".rtx");if(!el)return;el.innerHTML=body(m);
+    const nxt=Math.min(tg.length-1,m.last+1),cl=ln[nxt];const cEl=el.querySelector(`[data-li="${cl}"]`);
+    if(!fin&&running&&cEl){cEl.classList.add("cur");if(m.last>=0){const rc=cEl.getBoundingClientRect();if(rc.bottom>innerHeight-80||rc.top<60)cEl.scrollIntoView({block:"center",behavior:"smooth"})}}
+    const pct=Math.round(m.n/tg.length*100),st=box.querySelector(".rst0");
+    if(st&&!fin)st.innerHTML=`🎙 <b>Đang nghe…</b> ${Math.round((Date.now()-t0)/1000)}s / ${MAXS}s · đã khớp ${m.n}/${tg.length} chữ (${pct}%). Đọc xong thì bấm <b>Dừng</b>.`;
+    return m};
+  const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(false)})};
+  const finish=why=>{running=false;box.dataset.busy="";clearInterval(tmr);try{r&&r.abort()}catch(e){}if(recNow&&recNow.__ra)recNow=null;
+    cur=cur;done.push(cur);cur="";const m=draw(true),pct=Math.round(m.n/tg.length*100);
+    const per=L.map((l,li)=>{let ok=0;m.ok.forEach((v,i)=>{if(v&&ln[i]===li)ok++});return{li,ok,n:cnt[li],p:cnt[li]?ok/cnt[li]:1}});
+    const worst=per.filter(x=>x.n&&x.p<0.8).sort((a,b)=>a.p-b.p).slice(0,6);
+    const lbl=!spoken().length?"Máy không nghe được chữ nào.":pct>=90?"Rất tốt! 🎉":pct>=70?"Khá ổn.":pct>=40?"Máy nghe được một phần — thử đọc chậm, rõ từng câu.":"Máy nghe khác nhiều so với bài.";
+    box.querySelector(".rst0").innerHTML=`<b style="font-size:18px">${pct}% khớp cả bài</b> (${m.n}/${tg.length} chữ) — ${lbl}${why?`<div class="meta">${why}</div>`:""}${errmsg?`<div class="meta" style="color:var(--bad)">${errmsg}</div>`:""}<div class="meta">Chữ xanh = khớp, chữ đỏ = máy không nghe thấy hoặc nghe khác (có thể do máy nghe nhầm, chỉ để tham khảo).</div>`;
+    box.querySelector(".rst").innerHTML=worst.length?`<b>Các câu nên đọc lại (sai nhiều nhất):</b>`+worst.map(x=>`<div class="ex kl" data-sp="${L[x.li][1]}" style="display:block"><div class="zh" style="font-size:20px">${L[x.li][0]?L[x.li][0]+" ":""}${L[x.li][1]} <span class="meta">(${Math.round(x.p*100)}%)</span></div><div class="exb"><button class="ghost" data-spk2>🔊</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`).join(""):(spoken().length?"<b>Không có câu nào sai nhiều. Làm tốt lắm!</b>":"");
+    box.querySelectorAll("[data-spk2]").forEach(b=>b.onclick=()=>speak(b.closest(".ex").dataset.sp));
+    setBtns(false)};
+  const setBtns=on=>{const s=box.querySelector("[data-rs]"),e=box.querySelector("[data-re]");s.style.display=on?"none":"";e.style.display=on?"":"none"};
+  const startRec=()=>{r=new SR();r.lang="zh-CN";r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+    recNow={abort(){if(running)finish("Đã dừng.")},__ra:1};
+    r.onresult=e=>{let s="";for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;cur=s;schedule()};
+    r.onerror=e=>{if(e.error==="no-speech"||e.error==="aborted")return;errmsg="Lỗi micro: "+e.error+". "+(e.error==="not-allowed"||e.error==="service-not-allowed"?"Cho phép micro, hoặc mở bằng Chrome/Edge thường (không dùng cửa sổ app Claude).":"Thử lại.");if(running)finish("")};
+    r.onend=()=>{if(!running)return;done.push(cur);cur="";if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}
+      setTimeout(()=>{if(!running)return;try{startRec()}catch(e){finish("")}},150)};
+    r.start()};
+  box.innerHTML=`<b>🎤 Đọc cả bài</b> — <span class="meta">đọc to từ đầu đến cuối, nghỉ giữa câu thoải mái. Chữ đỏ/xanh hiện ngay khi bạn đọc. Chỉ hiện chữ Hán, pinyin và dịch vẫn ẩn.</span>
+  <div class="row" style="margin:8px 0"><button data-rs>▶ Bắt đầu đọc</button><button data-re style="display:none;background:var(--bad);border-color:var(--bad)">⏹ Dừng &amp; chấm</button><button class="ghost" data-rx>Đóng</button></div>
+  <div class="rst0 meta"></div><div class="rtx">${body(null)}</div><div class="rst"></div>`;
+  box.querySelector("[data-rx]").onclick=()=>{if(running){running=false;clearInterval(tmr);try{r.abort()}catch(e){}if(recNow&&recNow.__ra)recNow=null}box.style.display="none";box.dataset.busy=""};
+  box.querySelector("[data-re]").onclick=()=>finish("");
+  box.querySelector("[data-rs]").onclick=()=>{
+    if(!SR){box.querySelector(".rst0").innerHTML=`<span style="color:var(--bad)">Trình duyệt này không hỗ trợ nghe giọng nói. Hãy mở <b>${location.origin}${location.pathname}</b> bằng <b>Chrome hoặc Edge</b> trên máy tính.</span>`;return}
+    if(!navigator.onLine){box.querySelector(".rst0").innerHTML=`<span style="color:var(--bad)">Đang không có mạng — chấm phát âm cần mạng.</span>`;return}
+    done=[];cur="";errmsg="";box.querySelector(".rst").innerHTML="";box.querySelector(".rtx").innerHTML=body(null);
+    running=true;box.dataset.busy="1";t0=Date.now();setBtns(true);
+    tmr=setInterval(()=>{if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}draw(false)},1000);
+    try{startRec();draw(false)}catch(e){errmsg="Không bật được micro.";finish("")}}}
 /* ====== CHẤM CÂU TRẢ LỜI ====== */
 const Q_STOP=new Set("的了是在也都就很和跟把被着过吗呢吧他她它我你们这那个有".split(""));
 function qKeys(ans){const out=[];(ans.match(HANRE)||[]).forEach(r=>{seg(r).forEach(t=>{const w=t[2];if([...w].length===1&&Q_STOP.has(w)){out.push(null);return}out.push(w)});out.push(null)});return out}
