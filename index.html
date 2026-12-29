@@ -563,23 +563,29 @@ let recNow=null;
 function pronCheck(box,sent,btn){
   const out=box.querySelector(".pr");
   const say=(h,c)=>{out.className="pr "+(c||"");out.innerHTML=h};
-  if(recNow){try{recNow.abort()}catch(e){}recNow=null}
+  if(recNow){const p=recNow;if(p._btn===btn){if(p._fin)p._fin();return}try{p.abort()}catch(e){}recNow=null}
   if(!SR){say("Cửa sổ/trình duyệt này không hỗ trợ nghe giọng nói. Hãy mở địa chỉ <b>"+location.origin+location.pathname+"</b> bằng <b>Chrome hoặc Edge trên máy tính</b> (iPhone Safari thường không dùng được).","bad");return}
   if(!navigator.onLine){say("Đang không có mạng. Tính năng chấm phát âm cần mạng — bật Wi-Fi/4G rồi thử lại.","bad");return}
-  const r=new SR();r.lang="zh-CN";r.interimResults=true;r.maxAlternatives=5;r.continuous=false;recNow=r;
+  const r=new SR();r.lang="zh-CN";r.interimResults=true;r.maxAlternatives=5;r.continuous=true;recNow=r;r._btn=btn;
   const tg=hanOnly(sent);let got=false,errd=false,t0=Date.now(),ev=[],lastErr="";
   const ua=navigator.userAgent,emb=/Electron|Claude/i.test(ua);
   const dg=()=>`<div class="meta" style="font-size:12px;margin-top:6px;opacity:.75">🔧 Chẩn đoán: SR=${SR===window.SpeechRecognition?"SpeechRecognition":"webkitSpeechRecognition"}; lang=zh-CN; ${emb?"cửa sổ nhúng (Electron/Claude)":"trình duyệt thường"}; lỗi=${lastErr||"không"}; sự kiện=[${ev.join(" → ")||"chưa có"}]; ${Math.round((Date.now()-t0)/1000)}s; ${ua.replace(/Mozilla\/5.0 /,"").slice(0,90)}</div>`;
   const mark=n=>{ev.push(n+"@"+((Date.now()-t0)/1000).toFixed(1))};
-  btn.textContent="🎙 Đang nghe… hãy đọc";btn.classList.add("rec");say("⏳ Đang xin micro… (nếu trình duyệt hỏi, bấm <b>Cho phép</b>)");
+  btn.textContent="⏹ Dừng (bấm khi đọc xong)";btn.classList.add("rec");say("⏳ Đang xin micro… (nếu trình duyệt hỏi, bấm <b>Cho phép</b>)");
   const reset=()=>{btn.textContent="🎤 Đọc thử";btn.classList.remove("rec");if(recNow===r)recNow=null};
   r.onstart=()=>{mark("start");say("🎙 <b>Đang nghe…</b> hãy đọc to cả câu."+dg())};
   r.onaudiostart=()=>{mark("audio");say("🎙 <b>Đang nghe…</b> micro đã bật, hãy đọc to cả câu."+dg())};
   r.onspeechstart=()=>{mark("speech");say("🎙 Máy nghe thấy tiếng bạn, đang nhận dạng…"+dg())};
-  r.onresult=ev=>{mark("result");const last=ev.results[ev.results.length-1];
-    if(!last.isFinal){say("🎙 Đang nhận dạng: <span class=\"zh\">"+last[0].transcript+"</span>"+dg());return}
-    got=true;let best=null;
-    for(const a of last){const h=hanOnly(a.transcript),m=lcsMark(tg,h);if(!best||m.n>best.m.n)best={h,m,raw:a.transcript}}
+  let lastList=null,silT=null,finished=false;
+  const SIL=4000,TOTAL=30000;
+  r._fin=()=>{if(finished)return;finished=true;clearTimeout(silT);say("⏳ Đang chấm…");try{r.stop()}catch(e){}};
+  const arm=()=>{clearTimeout(silT);silT=setTimeout(()=>{if(recNow===r)r._fin()},SIL)};
+  r.onresult=ev=>{mark("result");lastList=ev.results;arm();
+    const txt=[...ev.results].map(x=>x[0].transcript).join("");
+    say("🎙 Đang nghe… <span class=\"zh\">"+txt+"</span><div class=\"meta\">Đọc xong thì bấm <b>⏹ Dừng</b>, hoặc im lặng ~4 giây app sẽ tự chấm.</div>"+dg())};
+  const evaluate=()=>{got=true;let best={h:[],m:{ok:Array(tg.length).fill(false),n:0},raw:""};
+    {let hs=[],raws=[];for(const res of lastList){let b1=null;for(const a of res){const h=hanOnly(a.transcript),m=lcsMark(tg,h);if(!b1||m.n>b1.m.n)b1={h,m,raw:a.transcript}}if(b1){hs=hs.concat(b1.h);raws.push(b1.raw)}}
+     const m=lcsMark(tg,hs);best={h:hs,m,raw:raws.join("")}}
     const pct=Math.round(best.m.n/tg.length*100);
     const shown=tg.map((c,i)=>`<span class="${best.m.ok[i]?"g":"x"}">${c}</span>`).join("");
     const lbl=pct>=90?"Rất tốt! 🎉":pct>=70?"Khá ổn, có vài chữ máy chưa nghe khớp.":pct>=40?"Máy nghe được một phần. Thử đọc chậm, rõ từng chữ.":"Máy nghe gần như khác hẳn câu mẫu. Đây thường là máy nghe nhầm, chưa chắc bạn đọc sai.";
@@ -593,9 +599,9 @@ function pronCheck(box,sent,btn){
       e==="audio-capture"?"Không tìm thấy micro trên máy này. Hãy cắm/bật micro rồi thử lại.":
       e==="language-not-supported"?"Trình duyệt này không nhận giọng tiếng Trung."+APPTIP:
       e==="aborted"?"":"Không nghe được (mã lỗi: "+e+"). Thử lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad");if(e!=="aborted")out.insertAdjacentHTML("beforeend",dg())};
-  r.onnomatch=()=>{if(!got&&!errd){errd=true;say("Máy nghe thấy tiếng nhưng không nhận ra được chữ nào. Đọc chậm, rõ hơn rồi bấm 🎤 lại.","warn")}};
-  r.onend=()=>{mark("end");clearTimeout(tmo);reset();if(!got&&!errd)say("Máy không nghe thấy gì (hoặc không nhận ra giọng). Kiểm tra micro đã bật chưa, đọc to sát micro rồi bấm 🎤 lại."+(ev.some(x=>x.startsWith("start")||x.startsWith("audio"))?"":" <br><b>Micro chưa hề bật</b> (không có sự kiện audio) — thường là cửa sổ này chặn nhận giọng nói; hãy mở bằng Chrome/Edge thường.")+dg(),"warn")};
-  const tmo=setTimeout(()=>{try{r.stop()}catch(e){}},15000);
+  r.onnomatch=()=>{if(false){errd=true;say("Máy nghe thấy tiếng nhưng không nhận ra được chữ nào. Đọc chậm, rõ hơn rồi bấm 🎤 lại.","warn")}};
+  r.onend=()=>{mark("end");clearTimeout(tmo);clearTimeout(silT);finished=true;reset();if(!errd&&lastList&&lastList.length&&hanOnly([...lastList].map(x=>x[0].transcript).join("")).length){evaluate();return}if(!got&&!errd)say("Máy không nghe thấy gì (hoặc không nhận ra giọng). Kiểm tra micro đã bật chưa, đọc to sát micro rồi bấm 🎤 lại."+(ev.some(x=>x.startsWith("start")||x.startsWith("audio"))?"":" <br><b>Micro chưa hề bật</b> (không có sự kiện audio) — thường là cửa sổ này chặn nhận giọng nói; hãy mở bằng Chrome/Edge thường.")+dg(),"warn")};
+  const tmo=setTimeout(()=>{if(recNow===r)r._fin()},TOTAL);
   setTimeout(()=>{if(recNow===r&&!ev.length)say("⚠ Sau 4 giây vẫn chưa nghe được gì từ micro. Có thể trình duyệt đang chờ bạn bấm <b>Cho phép</b> micro, hoặc Chrome đang dùng nhầm micro khác (xem chrome://settings/content/microphone)."+dg(),"warn")},4000);
   try{r.start()}catch(e){reset();say("Không bật được micro ("+(e&&e.name||"lỗi")+"). Thử bấm lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mic],[data-pyb],[data-gvb]");if(!b)return;
