@@ -89,6 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px 8p
 <nav id="nav"></nav>
 <script src="kk.js"></script>
 <script src="ex.js"></script>
+<script src="ver.js"></script>
 <script>
 /* ====== DỮ LIỆU: [chữ, pinyin, nghĩa, bài] ====== */
 const W=[
@@ -255,7 +256,7 @@ const tach=w=>{const cs=[...w[0]];return cs.map(c=>{const hv=HV[c]||"?",e=CC[c],
 /* ====== TAB 0: BÀI HỌC / LỘ TRÌNH ====== */
 function vBai(){
   if(curBai)return vBaiDetail(curBai);
-  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>v61</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
+  let h=banner()+`<h1>Giáo trình HSK3 3.0 — 18 bài</h1><p class="meta">Bấm vào một bài để đọc phần giảng và học từ của bài đó. Từ Bài 4 trở đi có <b>Bài khóa (课文)</b>: bấm vào bài rồi chọn mục “📖 Bài khóa”. Bài 4–18 có thêm mục <b>✏️ Bài tập</b> (chấm đúng/sai + chữa). <b>Mẹo: bấm vào bất kỳ chữ Hán nào trong phần giảng để tra.</b> Phiên bản app: <b>${APPV.replace("hsk3-","")}</b> <button class="ghost" id="rfr" style="min-height:36px;padding:4px 10px;font-size:14px">🔄 Cập nhật app</button></p>`;
   {const di=dueInfo(),tot=di.due+di.nw;h+=`<button class="lcard" id="rt" style="border:2px solid var(--accent)"><span class="n" style="font-size:22px">📇</span><span style="flex:1"><b>Ôn hôm nay</b><br><span class="meta">${tot?`${di.due} thẻ đến hạn (${di.dw} từ + ${di.dg} ngữ pháp)${di.nw?` · ${di.nw} thẻ mới`:""}`:"Chưa có thẻ nào đến hạn 🎉"}</span></span>›</button>`}
   for(let n=1;n<=18;n++){
     const ws=W.filter(w=>w[3]===n),ok=ws.length>0,learned=ws.filter(w=>S.st[key(w)]&&S.st[key(w)].box>=1).length,L=LES[n];
@@ -734,9 +735,8 @@ const refAV=()=>{AV=[...new Set(W.map(w=>w[3]))].sort((a,b)=>a-b)};refAV();
 
 go();
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}
-const APPV="hsk3-v64";
 (function(){const v=document.createElement("div");v.id="appv";v.textContent="Phiên bản "+APPV.replace("hsk3-","");v.style.cssText="position:fixed;left:6px;bottom:2px;font-size:10px;opacity:.45;pointer-events:none;z-index:5";document.body.appendChild(v);
- const chk=async()=>{try{if(!navigator.onLine)return;const t=await (await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text();const m=t.match(/const C='([^']+)'/);if(!m||m[1]===APPV)return;
+ const chk=async()=>{try{if(!navigator.onLine)return;const t=await (await fetch("ver.js?"+Date.now(),{cache:"no-store"})).text();const m=t.match(/APPV='([^']+)'/);if(!m||m[1]===APPV)return;
   if(sessionStorage.getItem("fu")===m[1]){v.textContent="Có bản mới "+m[1]+" nhưng chưa tải được — bấm “Cập nhật app” ở trang chủ";v.style.opacity=1;v.style.color="#b00";return}
   sessionStorage.setItem("fu",m[1]);v.textContent="Đang cập nhật lên "+m[1]+"…";v.style.opacity=1;
   for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k);location.reload()}catch(e){}};
