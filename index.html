@@ -328,56 +328,74 @@ function kkBind(n){
   A.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{b.closest(".card").querySelectorAll("input.cz").forEach(i=>{i.value=i.dataset.a;i.classList.remove("bad");i.classList.add("ok")})})}
 
 
-/* ====== ĐỌC CẢ BÀI ====== */
+/* ====== ĐỌC CẢ BÀI (chấm từng câu, chỉ dùng kết quả final) ====== */
 function kkReadAll(n,ti){
   const box=$("ra"+ti),L=KK[n][ti].lines;
   if(box.style.display==="block"&&!box.dataset.busy){box.style.display="none";return}
   if(recNow){try{recNow.abort()}catch(e){}recNow=null}
-  const tg=[],ln=[];L.forEach((l,li)=>hanOnly(l[1]).forEach(c=>{tg.push(c);ln.push(li)}));
-  const cnt=L.map((_,li)=>ln.filter(x=>x===li).length);
+  const T=L.map(l=>hanOnly(l[1]));
   box.style.display="block";box.dataset.busy="";
-  const MAXS=180;let r=null,running=false,done=[],cur="",t0=0,tmr=null,raf=0,errmsg="";
-  const spoken=()=>hanOnly(done.join("")+cur);
-  const body=m=>{let k=0;return L.map((l,li)=>{const st=hanOnly(l[1]);let h="";
-      for(const ch of l[1]){if(/[\u4e00-\u9fff]/.test(ch)){const i=k++;h+=`<span class="${m?(m.ok[i]?"g":(i<=m.last?"x":(m.fin?"x":"pend"))):"pend"}">${ch}</span>`}else h+=`<span class="pend" style="font-weight:400">${ch}</span>`}
-      return`<div class="ln zh" data-li="${li}">${l[0]?`<span class="spk">${l[0]}</span>`:""}${h}</div>`}).join("")};
-  const calc=fin=>{const m=lcsMark(tg,spoken());let last=-1;m.ok.forEach((v,i)=>{if(v)last=i});m.last=last;m.fin=fin;return m};
-  const draw=(fin)=>{const m=calc(fin),el=box.querySelector(".rtx");if(!el)return;el.innerHTML=body(m);
-    const nxt=Math.min(tg.length-1,m.last+1),cl=ln[nxt];const cEl=el.querySelector(`[data-li="${cl}"]`);
-    if(!fin&&running&&cEl){cEl.classList.add("cur");if(m.last>=0){const rc=cEl.getBoundingClientRect();if(rc.bottom>innerHeight-80||rc.top<60)cEl.scrollIntoView({block:"center",behavior:"smooth"})}}
-    const pct=Math.round(m.n/tg.length*100),st=box.querySelector(".rst0");
-    if(st&&!fin)st.innerHTML=`🎙 <b>Đang nghe…</b> ${Math.round((Date.now()-t0)/1000)}s / ${MAXS}s · đã khớp ${m.n}/${tg.length} chữ (${pct}%). Đọc xong thì bấm <b>Dừng</b>.`;
-    return m};
-  const schedule=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw(false)})};
-  const finish=why=>{running=false;box.dataset.busy="";clearInterval(tmr);try{r&&r.abort()}catch(e){}if(recNow&&recNow.__ra)recNow=null;
-    cur=cur;done.push(cur);cur="";const m=draw(true),pct=Math.round(m.n/tg.length*100);
-    const per=L.map((l,li)=>{let ok=0;m.ok.forEach((v,i)=>{if(v&&ln[i]===li)ok++});return{li,ok,n:cnt[li],p:cnt[li]?ok/cnt[li]:1}});
-    const worst=per.filter(x=>x.n&&x.p<0.8).sort((a,b)=>a.p-b.p).slice(0,6);
-    const lbl=!spoken().length?"Máy không nghe được chữ nào.":pct>=90?"Rất tốt! 🎉":pct>=70?"Khá ổn.":pct>=40?"Máy nghe được một phần — thử đọc chậm, rõ từng câu.":"Máy nghe khác nhiều so với bài.";
-    box.querySelector(".rst0").innerHTML=`<b style="font-size:18px">${pct}% khớp cả bài</b> (${m.n}/${tg.length} chữ) — ${lbl}${why?`<div class="meta">${why}</div>`:""}${errmsg?`<div class="meta" style="color:var(--bad)">${errmsg}</div>`:""}<div class="meta">Chữ xanh = khớp, chữ đỏ = máy không nghe thấy hoặc nghe khác (có thể do máy nghe nhầm, chỉ để tham khảo).</div>`;
-    box.querySelector(".rst").innerHTML=worst.length?`<b>Các câu nên đọc lại (sai nhiều nhất):</b>`+worst.map(x=>`<div class="ex kl" data-sp="${L[x.li][1]}" style="display:block"><div class="zh" style="font-size:20px">${L[x.li][0]?L[x.li][0]+" ":""}${L[x.li][1]} <span class="meta">(${Math.round(x.p*100)}%)</span></div><div class="exb"><button class="ghost" data-spk2>🔊</button><button class="ghost" data-mic>🎤 Đọc thử</button></div><div class="pr"></div></div>`).join(""):(spoken().length?"<b>Không có câu nào sai nhiều. Làm tốt lắm!</b>":"");
-    box.querySelectorAll("[data-spk2]").forEach(b=>b.onclick=()=>speak(b.closest(".ex").dataset.sp));
-    setBtns(false)};
-  const setBtns=on=>{const s=box.querySelector("[data-rs]"),e=box.querySelector("[data-re]");s.style.display=on?"none":"";e.style.display=on?"":"none"};
+  const MAXS=180;let r=null,running=false,buf=[],interim="",idx=0,res=[],t0=0,tmr=null,errmsg="";
+  const lineH=(li)=>{const x=res[li],l=L[li];let k=0,h="";
+    for(const ch of l[1]){if(/[\u4e00-\u9fff]/.test(ch)){const c=k++;h+=x&&x.st==="no"?`<span class="${x.ok[c]?"g":"x"}">${ch}</span>`:x&&x.st==="ok"?`<span class="g">${ch}</span>`:`<span class="pend">${ch}</span>`}else h+=`<span class="pend" style="font-weight:400">${ch}</span>`}
+    const mk=x?(x.st==="ok"?` <span class="g">✓</span>`:` <span class="x">✗</span>`):"";
+    return`<div class="ln zh ${running&&li===idx?"cur":""}" data-li="${li}">${l[0]?`<span class="spk">${l[0]}</span>`:""}${h}${mk}</div>`};
+  const render=()=>{box.querySelector(".rtx").innerHTML=L.map((_,li)=>lineH(li)).join("");
+    const hear=box.querySelector(".hear");if(hear)hear.textContent=interim?"Máy đang nghe: "+interim:"";
+    const c=box.querySelector(".ln.cur");if(c&&running){const rc=c.getBoundingClientRect();if(rc.bottom>innerHeight-90||rc.top<60)c.scrollIntoView({block:"center",behavior:"smooth"})}
+    const st=box.querySelector(".rst0");if(running)st.innerHTML=`🎙 <b>Đang nghe…</b> ${Math.round((Date.now()-t0)/1000)}s / ${MAXS}s · đang ở câu ${Math.min(idx+1,L.length)}/${L.length}. Đọc từng câu theo thứ tự, xong thì bấm <b>Dừng</b>.`};
+  // chấm 1 câu với cửa sổ buf; trả {p,ok,used}
+  const score=(li,win)=>{const m=lcsMark(T[li],win);return{p:m.n/T[li].length,ok:m.ok,m}};
+  const lastMatched=(t,win)=>{ // vị trí cuối trong win khớp với t
+    const n=t.length,mm=win.length,d=Array.from({length:n+1},()=>Array(mm+1).fill(0));
+    for(let a=n-1;a>=0;a--)for(let b=mm-1;b>=0;b--)d[a][b]=t[a]===win[b]?d[a+1][b+1]+1:Math.max(d[a+1][b],d[a][b+1]);
+    let a=0,b=0,last=-1;while(a<n&&b<mm){if(t[a]===win[b]){last=b;a++;b++}else if(d[a+1][b]>=d[a][b+1])a++;else b++}return last+1};
+  const advance=force=>{
+    while(idx<L.length){const t=T[idx];if(!t.length){res[idx]={st:"ok",p:1,ok:[]};idx++;continue}
+      if(!force&&buf.length<Math.ceil(t.length*0.75))break;
+      if(!buf.length)break;
+      const win=buf.slice(0,Math.ceil(t.length*1.4));let sc=score(idx,win),used;
+      if(sc.p<0.7){ // thử xem người học có bỏ qua / đọc nhầm câu này rồi sang câu sau không
+        let hit=-1,hs=null,hw=null,gap=T[idx].length;
+        for(let k=idx+1;k<=Math.min(idx+3,L.length-1)&&hit<0;k++){const tk=T[k];if(tk.length){const w2=buf.slice(0,Math.ceil(tk.length*1.4)+gap),s2=score(k,w2);if(s2.p>=0.75&&s2.p>sc.p+0.2){hit=k;hs=s2;hw=w2}}gap+=tk.length}
+        if(hit>=0){for(let q=idx;q<hit;q++)res[q]=q===idx&&sc.p>=0.3?{st:"no",p:sc.p,ok:sc.ok}:{st:"skip",p:0,ok:[]};
+          const used2=lastMatched(T[hit],hw);res[hit]={st:"ok",p:hs.p,ok:hs.ok};buf=buf.slice(Math.max(used2,1));idx=hit+1;continue}}
+      used=sc.p>=0.5?Math.min(win.length,lastMatched(t,win)):Math.min(buf.length,t.length);
+      res[idx]={st:sc.p>=0.7?"ok":"no",p:sc.p,ok:sc.ok};buf=buf.slice(Math.max(used,1));idx++}};
+  const setBtns=on=>{box.querySelector("[data-rs]").style.display=on?"none":"";box.querySelector("[data-re]").style.display=on?"":"none"};
+  const finish=why=>{if(!running)return;running=false;box.dataset.busy="";clearInterval(tmr);try{r&&r.abort()}catch(e){}if(recNow&&recNow.__ra)recNow=null;
+    if(interim){buf.push(...hanOnly(interim));interim=""}
+    advance(true);setBtns(false);render();
+    const ok=res.filter(x=>x&&x.st==="ok").length,read=res.filter(x=>x&&x.st!=="skip").length;
+    const rows=L.map((l,li)=>{const x=res[li];const lab=!x?`<span class="meta">– chưa đọc tới</span>`:x.st==="ok"?`<span class="g">✓ Đạt</span> <span class="meta">${Math.round(x.p*100)}%</span>`:x.st==="skip"?`<span class="meta">– bỏ qua</span>`:`<span class="x">✗ Chưa khớp</span> <span class="meta">${Math.round(x.p*100)}%</span>`;
+      const again=!x||x.st!=="ok"?`<div class="exb"><button class="ghost" data-spk2>🔊</button><button class="ghost" data-mic>🎤 Đọc thử lại</button></div><div class="pr"></div>`:"";
+      return`<div class="ex" data-sp="${l[1]}" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><div class="zh" style="font-size:18px">${li+1}. ${l[1]}</div><div style="white-space:nowrap">${lab}</div></div>${again}</div>`}).join("");
+    box.querySelector(".rst0").innerHTML=`<b style="font-size:18px">Đạt ${ok}/${L.length} câu</b>${read<L.length?` <span class="meta">(${L.length-read} câu chưa đọc tới hoặc bỏ qua)</span>`:""}${why?`<div class="meta">${why}</div>`:""}${errmsg?`<div class="meta" style="color:var(--bad)">${errmsg}</div>`:""}`;
+    box.querySelector(".rst").innerHTML=`<div class="hint" style="margin:8px 0">⚠ Máy nhận dạng giọng tiếng Trung hay <b>nghe nhầm</b> người học, nên “✗ Chưa khớp” chưa chắc là bạn đọc sai. Kết quả chỉ để tham khảo. Câu nào ✗ thì bấm 🎤 đọc lại riêng từng câu cho chắc.</div>`+rows;
+    box.querySelectorAll("[data-spk2]").forEach(b=>b.onclick=()=>speak(b.closest(".ex").dataset.sp))};
   const startRec=()=>{r=new SR();r.lang="zh-CN";r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
     recNow={abort(){if(running)finish("Đã dừng.")},__ra:1};
-    r.onresult=e=>{let s="";for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;cur=s;schedule()};
+    r.onresult=e=>{let it="";for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i];if(R.isFinal){buf.push(...hanOnly(R[0].transcript));interim=""}else it+=R[0].transcript}
+      if(it)interim=it;advance(false);render()};
     r.onerror=e=>{if(e.error==="no-speech"||e.error==="aborted")return;errmsg="Lỗi micro: "+e.error+". "+(e.error==="not-allowed"||e.error==="service-not-allowed"?"Cho phép micro, hoặc mở bằng Chrome/Edge thường (không dùng cửa sổ app Claude).":"Thử lại.");if(running)finish("")};
-    r.onend=()=>{if(!running)return;done.push(cur);cur="";if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}
+    r.onend=()=>{if(!running)return;if(interim){buf.push(...hanOnly(interim));interim="";advance(false);render()}
+      if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}
       setTimeout(()=>{if(!running)return;try{startRec()}catch(e){finish("")}},150)};
     r.start()};
-  box.innerHTML=`<b>🎤 Đọc cả bài</b> — <span class="meta">đọc to từ đầu đến cuối, nghỉ giữa câu thoải mái. Chữ đỏ/xanh hiện ngay khi bạn đọc. Chỉ hiện chữ Hán, pinyin và dịch vẫn ẩn.</span>
+  box.innerHTML=`<b>🎤 Đọc cả bài</b> — <span class="meta">đọc to từng câu theo thứ tự, nghỉ một nhịp giữa các câu. Câu nào đọc xong sẽ hiện ✓ (xanh) hoặc ✗ (đỏ); câu chưa tới để xám. Chỉ hiện chữ Hán, pinyin và dịch vẫn ẩn.</span>
+  <div class="hint" style="margin:6px 0">Máy nhận dạng có thể nghe nhầm, kết quả chỉ để tham khảo.</div>
   <div class="row" style="margin:8px 0"><button data-rs>▶ Bắt đầu đọc</button><button data-re style="display:none;background:var(--bad);border-color:var(--bad)">⏹ Dừng &amp; chấm</button><button class="ghost" data-rx>Đóng</button></div>
-  <div class="rst0 meta"></div><div class="rtx">${body(null)}</div><div class="rst"></div>`;
+  <div class="rst0 meta"></div><div class="hear meta"></div><div class="rtx"></div><div class="rst"></div>`;
+  render();
   box.querySelector("[data-rx]").onclick=()=>{if(running){running=false;clearInterval(tmr);try{r.abort()}catch(e){}if(recNow&&recNow.__ra)recNow=null}box.style.display="none";box.dataset.busy=""};
   box.querySelector("[data-re]").onclick=()=>finish("");
   box.querySelector("[data-rs]").onclick=()=>{
     if(!SR){box.querySelector(".rst0").innerHTML=`<span style="color:var(--bad)">Trình duyệt này không hỗ trợ nghe giọng nói. Hãy mở <b>${location.origin}${location.pathname}</b> bằng <b>Chrome hoặc Edge</b> trên máy tính.</span>`;return}
     if(!navigator.onLine){box.querySelector(".rst0").innerHTML=`<span style="color:var(--bad)">Đang không có mạng — chấm phát âm cần mạng.</span>`;return}
-    done=[];cur="";errmsg="";box.querySelector(".rst").innerHTML="";box.querySelector(".rtx").innerHTML=body(null);
+    buf=[];interim="";idx=0;res=[];errmsg="";box.querySelector(".rst").innerHTML="";
     running=true;box.dataset.busy="1";t0=Date.now();setBtns(true);
-    tmr=setInterval(()=>{if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}draw(false)},1000);
-    try{startRec();draw(false)}catch(e){errmsg="Không bật được micro.";finish("")}}}
+    tmr=setInterval(()=>{if((Date.now()-t0)/1000>=MAXS){finish("Đã hết "+MAXS+" giây.");return}render()},1000);
+    try{startRec();render()}catch(e){errmsg="Không bật được micro.";finish("")}}}
 /* ====== CHẤM CÂU TRẢ LỜI ====== */
 const Q_STOP=new Set("的了是在也都就很和跟把被着过吗呢吧他她它我你们这那个有".split(""));
 function qKeys(ans){const out=[];(ans.match(HANRE)||[]).forEach(r=>{seg(r).forEach(t=>{const w=t[2];if([...w].length===1&&Q_STOP.has(w)){out.push(null);return}out.push(w)});out.push(null)});return out}
