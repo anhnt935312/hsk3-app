@@ -574,7 +574,7 @@ function pronCheck(box,sent,btn){
     say(`<div class="zh" style="font-size:24px;letter-spacing:2px">${shown}</div><div style="margin-top:6px"><b>${pct}%</b> khớp — ${lbl}</div><div class="meta" style="margin-top:4px">Máy nghe được: <span class="zh">${best.raw||"(không rõ)"}</span></div>${tip}<div class="meta">Chữ xanh = khớp với câu mẫu, chữ cam = máy không nghe thấy hoặc nghe khác. Kết quả chỉ để tham khảo.</div>`,pct>=70?"good":"warn")};
   const APPTIP=`<br><b>Cách sửa:</b> nếu bạn đang mở app trong cửa sổ của ứng dụng Claude, tính năng nghe giọng thường không chạy ở đó. Hãy mở địa chỉ <b>${location.origin}${location.pathname}</b> bằng <b>Chrome hoặc Edge</b> bình thường trên máy tính rồi bấm 🎤 lại. Các nút 🔊, hiện pinyin, dịch, điền từ vẫn dùng bình thường ở mọi nơi.`;
   r.onerror=ev=>{errd=true;const e=ev.error;lastErr=e+(ev.message?" ("+ev.message+")":"");mark("error");
-    say(e==="not-allowed"||e==="service-not-allowed"?"Trình duyệt không cho dùng micro (hoặc cửa sổ này không hỗ trợ nghe giọng). Nếu là Chrome/Edge thường: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → <b>Cho phép micro</b>, rồi bấm 🎤 lại."+APPTIP:
+    say(e==="not-allowed"||e==="service-not-allowed"?"Trình duyệt không cho dùng micro (hoặc cửa sổ này không hỗ trợ nghe giọng). Chrome: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → <b>Micro = Cho phép</b>, tải lại trang (F5), bấm 🎤 lại. Nếu vẫn lỗi, vào <b>chrome://settings/content/microphone</b> kiểm tra micro đang chọn đúng (không phải thiết bị khác với micro bạn dùng nói chuyện với Claude) và địa chỉ anhnt935312.github.io không nằm trong danh sách Chặn; cũng kiểm tra Windows: Cài đặt → Quyền riêng tư → Micro → cho phép ứng dụng trên máy tính."+APPTIP:
       e==="network"?"Không nối được dịch vụ nhận giọng nói của Google. Có thể do mạng, hoặc do cửa sổ này không có dịch vụ nghe giọng."+APPTIP:
       e==="no-speech"?"Không nghe thấy tiếng. Đưa micro gần hơn rồi bấm 🎤 đọc lại.":
       e==="audio-capture"?"Không tìm thấy micro trên máy này. Hãy cắm/bật micro rồi thử lại.":
@@ -583,7 +583,7 @@ function pronCheck(box,sent,btn){
   r.onnomatch=()=>{if(!got&&!errd){errd=true;say("Máy nghe thấy tiếng nhưng không nhận ra được chữ nào. Đọc chậm, rõ hơn rồi bấm 🎤 lại.","warn")}};
   r.onend=()=>{mark("end");clearTimeout(tmo);reset();if(!got&&!errd)say("Máy không nghe thấy gì (hoặc không nhận ra giọng). Kiểm tra micro đã bật chưa, đọc to sát micro rồi bấm 🎤 lại."+(ev.some(x=>x.startsWith("start")||x.startsWith("audio"))?"":" <br><b>Micro chưa hề bật</b> (không có sự kiện audio) — thường là cửa sổ này chặn nhận giọng nói; hãy mở bằng Chrome/Edge thường.")+dg(),"warn")};
   const tmo=setTimeout(()=>{try{r.stop()}catch(e){}},15000);
-  setTimeout(()=>{if(recNow===r&&!ev.length)say("⚠ Sau 4 giây vẫn chưa nghe được gì từ micro. Có thể trình duyệt đang chờ bạn bấm <b>Cho phép</b> micro, hoặc cửa sổ này không hỗ trợ."+dg(),"warn")},4000);
+  setTimeout(()=>{if(recNow===r&&!ev.length)say("⚠ Sau 4 giây vẫn chưa nghe được gì từ micro. Có thể trình duyệt đang chờ bạn bấm <b>Cho phép</b> micro, hoặc Chrome đang dùng nhầm micro khác (xem chrome://settings/content/microphone)."+dg(),"warn")},4000);
   try{r.start()}catch(e){reset();say("Không bật được micro ("+(e&&e.name||"lỗi")+"). Thử bấm lại, hoặc mở bằng Chrome/Edge thường."+APPTIP,"bad")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mic],[data-pyb],[data-gvb]");if(!b)return;
   e.stopPropagation();const ex=b.closest(".ex");
