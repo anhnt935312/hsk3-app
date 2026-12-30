@@ -224,8 +224,8 @@ async function speak(t){
     const vs=await spVoices();
     const zh=vs.filter(v=>/^zh/i.test(v.lang)||/chinese|中文|普通话|huihui|yaoyao|kangkang|xiaoxiao/i.test(v.name));
     if(!zh.length){spMsg("<b>Máy bạn chưa có giọng đọc tiếng Trung"+(vs.length?"":" (trình duyệt chưa tải được giọng nào)")+".</b><br>Cách cài trên Windows: <b>Settings → Time &amp; language → Language &amp; region → Add a language → 中文 (简体)</b>, tick <b>Text-to-speech</b>, cài xong khởi động lại Chrome. (Edge thường có sẵn giọng tiếng Trung, có thể dùng tạm.)<br><small>Giọng hiện có: "+(vs.map(v=>v.name).slice(0,6).join(", ")||"không có")+"</small>");return}
-    const pick=zh.find(v=>/zh-CN/i.test(v.lang)&&v.localService)||zh.find(v=>/zh-CN/i.test(v.lang))||zh[0];
-    const u=new SpeechSynthesisUtterance(t);u.voice=pick;u.lang=pick.lang||"zh-CN";u.rate=.8;
+    const pick=zh.find(v=>/zh-CN/i.test(v.lang)&&/natural|online|xiaoxiao|yunxi/i.test(v.name))||zh.find(v=>/zh-CN/i.test(v.lang)&&v.localService)||zh.find(v=>/zh-CN/i.test(v.lang))||zh[0];
+    const u=new SpeechSynthesisUtterance(t);u.voice=pick;u.lang=pick.lang||"zh-CN";u.rate=.85;u.volume=1;u.pitch=1;
     u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")spMsg("Không phát được tiếng (lỗi: "+e.error+", giọng: "+pick.name+"). Kiểm tra loa/âm lượng của tab (chuột phải tab → không tắt tiếng), rồi thử lại.")};
     speechSynthesis.cancel();speechSynthesis.resume();speechSynthesis.speak(u);
   }catch(e){spMsg("Lỗi phát âm: "+(e&&e.message||e))}}
